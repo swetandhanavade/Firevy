@@ -1,5 +1,6 @@
 export const projects = [
   {
+    slug: "digital-platforms",
     category: "Digital platform",
     title: "Connected experiences, made simpler.",
     client: "Digital product",
@@ -9,6 +10,7 @@ export const projects = [
       "A streamlined platform concept built to bring essential tools and information into one clear experience.",
   },
   {
+    slug: "ai-automation",
     category: "AI & automation",
     title: "Turning complex data into clear decisions.",
     client: "Intelligent systems",
@@ -18,6 +20,7 @@ export const projects = [
       "An intelligent workflow concept designed to reduce repetitive work and surface useful insights.",
   },
   {
+    slug: "case-studies",
     category: "Web application",
     title: "A better way to work, together.",
     client: "Business application",

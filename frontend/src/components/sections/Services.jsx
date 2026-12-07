@@ -1,3 +1,5 @@
+import React from "react";
+import { Link } from "react-router";
 import { ArrowUpRight } from "lucide-react";
 import SectionHead from "../common/SectionHead";
 import { services } from "../../data/services";
@@ -20,7 +22,7 @@ export default function Services() {
           desc="The right mix of strategy, design and engineering to take your next idea from possibility to reality."
         />
         <div className="service-grid">
-          {services.map(({ icon: Icon, n, title, desc, tags }) => (
+          {services.map(({ slug, icon: Icon, n, title, desc, tags }) => (
             <article className="service-card" key={n}>
               <div className="service-top">
                 <span className="service-icon">
@@ -35,13 +37,13 @@ export default function Services() {
                   <span key={tag}>{tag}</span>
                 ))}
               </div>
-              <a
+              <Link
                 className="card-arrow"
-                href="#contact"
-                aria-label={"Discuss " + title}
+                to={`/services/${slug}`}
+                aria-label={"Explore " + title}
               >
                 <ArrowUpRight size={19} />
-              </a>
+              </Link>
             </article>
           ))}
         </div>

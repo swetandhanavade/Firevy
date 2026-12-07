@@ -1,3 +1,5 @@
+import React from "react";
+import { Link } from "react-router";
 import { ArrowUpRight } from "lucide-react";
 import SectionHead from "../common/SectionHead";
 import { projects } from "../../data/projects";
@@ -64,13 +66,13 @@ export default function Work() {
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
                 </div>
-                <a
-                  href="#contact"
+                <Link
+                  to={`/work/${project.slug}`}
                   className="round-arrow"
-                  aria-label="Discuss a similar project"
+                  aria-label={"Explore " + project.category}
                 >
                   <ArrowUpRight />
-                </a>
+                </Link>
               </div>
             </article>
           ))}
@@ -78,9 +80,9 @@ export default function Work() {
 
         <div className="work-note">
           <span>Have a challenge in mind?</span>
-          <a href="#contact">
+          <Link to="/contact">
             Let's make something useful <ArrowUpRight size={17} />
-          </a>
+          </Link>
         </div>
       </div>
     </section>

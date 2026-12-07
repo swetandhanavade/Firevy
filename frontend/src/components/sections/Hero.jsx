@@ -1,3 +1,5 @@
+import React from "react";
+import { Link } from "react-router";
 import { ArrowUpRight, ArrowRight, Code2, Sparkles } from "lucide-react";
 
 /**
@@ -22,12 +24,12 @@ export default function Hero() {
             software and technology that moves businesses forward.
           </p>
           <div className="hero-actions">
-            <a className="btn btn-primary" href="#contact">
+            <Link className="btn btn-primary" to="/contact">
               Start a project <ArrowUpRight size={18} />
-            </a>
-            <a className="text-link" href="#work">
+            </Link>
+            <Link className="text-link" to="/work">
               Explore our work <ArrowRight size={17} />
-            </a>
+            </Link>
           </div>
           <div className="hero-proof">
             <div className="proof-avatars">
