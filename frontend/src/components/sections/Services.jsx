@@ -1,0 +1,51 @@
+import { ArrowUpRight } from "lucide-react";
+import SectionHead from "../common/SectionHead";
+import { services } from "../../data/services";
+
+/**
+ * Services overview section showcasing core engineering capabilities.
+ */
+export default function Services() {
+  return (
+    <section className="section services-section" id="services">
+      <div className="container">
+        <SectionHead
+          eyebrow="WHAT WE DO"
+          title={
+            <>
+              Technology with a<br />
+              <span>clear purpose.</span>
+            </>
+          }
+          desc="The right mix of strategy, design and engineering to take your next idea from possibility to reality."
+        />
+        <div className="service-grid">
+          {services.map(({ icon: Icon, n, title, desc, tags }) => (
+            <article className="service-card" key={n}>
+              <div className="service-top">
+                <span className="service-icon">
+                  <Icon size={22} />
+                </span>
+                <span className="service-number">{n}</span>
+              </div>
+              <h3>{title}</h3>
+              <p>{desc}</p>
+              <div className="tag-list">
+                {tags.map((tag) => (
+                  <span key={tag}>{tag}</span>
+                ))}
+              </div>
+              <a
+                className="card-arrow"
+                href="#contact"
+                aria-label={"Discuss " + title}
+              >
+                <ArrowUpRight size={19} />
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
