@@ -4,17 +4,17 @@
 ========================================= */
 
 .firevy-header {
-  --header-bg: #ffffff;
-  --header-border: #edf0f4;
-  --logo-color: #172b45;
-  --logo-accent: #1769c2;
-  --nav-color: #26384d;
-  --mobile-panel-bg: #ffffff;
-  --mobile-text: #172b45;
-  --mobile-subtext: #64748b;
-  --menu-bg: #ffffff;
-  --menu-color: #172b45;
-  --menu-border: #e5eaf0;
+  --header-bg: var(--header-surface);
+  --header-border: var(--line);
+  --logo-color: var(--navy);
+  --logo-accent: var(--blue);
+  --nav-color: var(--header-nav);
+  --mobile-panel-bg: var(--header-panel);
+  --mobile-text: var(--navy);
+  --mobile-subtext: var(--muted);
+  --menu-bg: var(--header-surface);
+  --menu-color: var(--navy);
+  --menu-border: var(--line);
 
   width: 100%;
   max-width: none;
@@ -24,6 +24,7 @@
   z-index: 1000;
   background: var(--header-bg);
   border-bottom: 1px solid var(--header-border);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
   border-radius: 0;
   box-shadow: 0 0 0 rgba(4, 15, 29, 0);
   backdrop-filter: blur(0);
@@ -31,6 +32,12 @@
   will-change: width, top, border-radius, background-color, backdrop-filter,
     box-shadow;
   overflow: visible;
+}
+
+.firevy-header.scrolled {
+  --header-bg: var(--header-glass);
+  --header-border: var(--header-glass-border);
+  --mobile-panel-bg: var(--header-panel-glass);
 }
 
 .firevy-navbar {
@@ -139,6 +146,39 @@
   transition: transform 0.3s ease;
 }
 
+.firevy-theme-toggle {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--menu-border);
+  border-radius: 6px;
+  background: var(--menu-bg);
+  color: var(--menu-color);
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.firevy-theme-toggle:hover {
+  background: var(--theme-button-hover);
+  color: #1769c2;
+  border-color: #1769c2;
+  transform: translateY(-1px);
+}
+
+.firevy-theme-toggle:focus-visible,
+.firevy-menu-btn:focus-visible,
+.mobile-nav-title:focus-visible {
+  outline: 3px solid #1769c2;
+  outline-offset: 3px;
+}
+
 .firevy-nav-item.active .firevy-nav-link svg {
   transform: rotate(180deg);
 }
@@ -163,8 +203,8 @@
   gap: 25px;
 
   padding: 30px;
-  background: #ffffff;
-  border: 1px solid #e8edf3;
+  background: var(--dropdown-bg);
+  border: 1px solid var(--line);
   border-radius: 13px;
   box-shadow: 0 18px 50px rgba(25, 50, 80, 0.13);
 
@@ -191,7 +231,7 @@
 
 .dropdown-intro {
   padding: 8px 15px 8px 5px;
-  border-right: 1px solid #e9edf2;
+  border-right: 1px solid var(--line);
 }
 
 .dropdown-intro > span {
@@ -203,14 +243,14 @@
 
 .dropdown-intro h3 {
   margin: 15px 0 10px;
-  color: #172b45;
+  color: var(--navy);
   font-size: 25px;
   font-weight: 750;
 }
 
 .dropdown-intro p {
   margin: 0;
-  color: #718096;
+  color: var(--muted);
   font-size: 13px;
   line-height: 1.8;
 }
@@ -232,7 +272,7 @@
   padding: 12px 10px;
   border-radius: 6px;
 
-  color: #34465b;
+  color: var(--dropdown-link);
   font-size: 13px;
   font-weight: 550;
   text-decoration: none;
@@ -257,7 +297,7 @@
 
 .dropdown-items a:hover {
   color: #1769c2;
-  background: #f0f6fd;
+  background: var(--theme-button-hover);
   padding-left: 16px;
 }
 
@@ -333,13 +373,13 @@
 }
 
 .firevy-menu-btn:hover {
-  background: #f0f6fd;
+  background: var(--theme-button-hover);
   color: #1769c2;
   border-color: #1769c2;
 }
 
 .firevy-header.scrolled .firevy-menu-btn:hover {
-  background: #edf4fb;
+  background: var(--theme-button-hover);
   color: #1769c2;
   border-color: #1769c2;
 }
@@ -393,6 +433,10 @@
   .firevy-desktop-nav,
   .firevy-contact-btn {
     display: none;
+  }
+
+  .firevy-theme-toggle {
+    margin-left: auto;
   }
 
   .firevy-menu-btn {
@@ -614,4 +658,19 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+:root[data-theme="dark"] .firevy-nav-link:hover,
+:root[data-theme="dark"] .firevy-nav-link.active,
+:root[data-theme="dark"] .firevy-nav-item.active .firevy-nav-link,
+:root[data-theme="dark"] .firevy-theme-toggle:hover,
+:root[data-theme="dark"] .dropdown-intro > span,
+:root[data-theme="dark"] .dropdown-items a:hover,
+:root[data-theme="dark"] .mobile-submenu a:hover,
+:root[data-theme="dark"] .mobile-direct-link:hover {
+  color: var(--blue);
+}
+
+:root[data-theme="dark"] .firevy-nav-link::after {
+  background: var(--blue);
 }

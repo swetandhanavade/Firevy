@@ -1,6 +1,13 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router";
-import { Menu, X, ChevronDown, ArrowUpRight } from "lucide-react";
+import {
+  Menu,
+  X,
+  ChevronDown,
+  ArrowUpRight,
+  Moon,
+  Sun,
+} from "lucide-react";
 import gsap from "gsap";
 import { headerNavigation } from "../../data/navigation";
 import "../../styles/Header.css";
@@ -12,6 +19,9 @@ export default function Header() {
   const [active, setActive] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [theme, setTheme] = useState(
+    () => document.documentElement.dataset.theme || "light"
+  );
   const { pathname } = useLocation();
 
   const navbarRef = useRef(null);
@@ -50,17 +60,6 @@ export default function Header() {
           width: window.innerWidth <= 600 ? "92%" : "94%",
           top: 12,
           borderRadius: mobileOpen ? 24 : 999,
-          "--header-bg": "rgba(255, 255, 255, 0.84)",
-          "--header-border": "rgba(23, 43, 69, 0.12)",
-          "--logo-color": "#172b45",
-          "--logo-accent": "#1769c2",
-          "--nav-color": "#26384d",
-          "--mobile-panel-bg": "rgba(255, 255, 255, 0.92)",
-          "--mobile-text": "#172b45",
-          "--mobile-subtext": "#526277",
-          "--menu-bg": "rgba(255, 255, 255, 0.72)",
-          "--menu-color": "#172b45",
-          "--menu-border": "rgba(23, 43, 69, 0.18)",
           backdropFilter: "blur(16px)",
           boxShadow: "0 10px 32px rgba(4, 15, 29, 0.28)",
         },
@@ -92,17 +91,6 @@ export default function Header() {
           width: "100%",
           top: 0,
           borderRadius: 0,
-          "--header-bg": "#ffffff",
-          "--header-border": "#edf0f4",
-          "--logo-color": "#172b45",
-          "--logo-accent": "#1769c2",
-          "--nav-color": "#26384d",
-          "--mobile-panel-bg": "#ffffff",
-          "--mobile-text": "#172b45",
-          "--mobile-subtext": "#64748b",
-          "--menu-bg": "#ffffff",
-          "--menu-color": "#172b45",
-          "--menu-border": "#e5eaf0",
           backdropFilter: "blur(0px)",
           boxShadow: "0 0 0 rgba(4, 15, 29, 0)",
         },
@@ -146,6 +134,26 @@ export default function Header() {
   const closeMenu = () => {
     setActive(null);
     setMobileOpen(false);
+  };
+
+  const toggleTheme = () => {
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    document.documentElement.dataset.theme = nextTheme;
+    document.documentElement.style.colorScheme = nextTheme;
+    try {
+      window.localStorage.setItem("firevy-theme", nextTheme);
+    } catch {
+      // The selected theme remains active for this page even if storage is unavailable.
+    }
+
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) {
+      themeColor.setAttribute(
+        "content",
+        nextTheme === "dark" ? "#111821" : "#ffffff"
+      );
+    }
   };
 
   const isSectionActive = (basePath) =>
@@ -234,6 +242,17 @@ export default function Header() {
             About Us
           </Link>
         </nav>
+
+        <button
+          type="button"
+          className="firevy-theme-toggle"
+          onClick={toggleTheme}
+          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+          aria-pressed={theme === "dark"}
+          title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+        >
+          {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
+        </button>
 
         {/* CONTACT BUTTON */}
         <Link
