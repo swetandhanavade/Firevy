@@ -1,0 +1,569 @@
+
+/* =========================================
+   FIREVY HEADER - MAIN
+========================================= */
+
+.firevy-header {
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #ffffff;
+  border-bottom: 1px solid #edf0f4;
+  transition: box-shadow 0.35s ease;
+}
+
+.firevy-header.scrolled {
+  box-shadow: 0 8px 30px rgba(20, 45, 75, 0.08);
+}
+
+.firevy-navbar {
+  width: 100%;
+  max-width: 1440px;
+  min-height: 88px;
+  margin: auto;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+/* =========================================
+   LOGO
+========================================= */
+
+.firevy-logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  font-size: 30px;
+  font-weight: 850;
+  letter-spacing: -1.5px;
+  color: #172b45;
+  text-decoration: none;
+}
+
+.firevy-logo span {
+  color: #1769c2;
+}
+
+/* =========================================
+   DESKTOP NAVIGATION
+========================================= */
+
+.firevy-desktop-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+}
+
+.firevy-nav-item {
+  position: relative;
+  height: 88px;
+  display: flex;
+  align-items: center;
+}
+
+.firevy-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 0;
+  border: none;
+  background: transparent;
+  color: #26384d;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.firevy-nav-link:hover,
+.firevy-nav-item.active .firevy-nav-link {
+  color: #1769c2;
+}
+
+.firevy-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  width: 0;
+  height: 2px;
+  background: #1769c2;
+  transition: width 0.3s ease;
+}
+
+.firevy-nav-link:hover::after {
+  width: 100%;
+}
+
+.firevy-nav-link svg {
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.firevy-nav-item.active .firevy-nav-link svg {
+  transform: rotate(180deg);
+}
+
+.direct-link {
+  height: auto;
+}
+
+/* =========================================
+   DESKTOP DROPDOWN
+========================================= */
+
+.firevy-dropdown {
+  position: absolute;
+  top: 76px;
+  left: -35px;
+  width: 570px;
+  padding-top: 13px;
+
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 25px;
+
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e8edf3;
+  border-radius: 13px;
+  box-shadow: 0 18px 50px rgba(25, 50, 80, 0.13);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(12px);
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0.3s ease;
+}
+
+.firevy-nav-item:hover .firevy-dropdown,
+.firevy-nav-item.active .firevy-dropdown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* DROPDOWN INTRO */
+
+.dropdown-intro {
+  padding: 8px 15px 8px 5px;
+  border-right: 1px solid #e9edf2;
+}
+
+.dropdown-intro > span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #1769c2;
+}
+
+.dropdown-intro h3 {
+  margin: 15px 0 10px;
+  color: #172b45;
+  font-size: 25px;
+  font-weight: 750;
+}
+
+.dropdown-intro p {
+  margin: 0;
+  color: #718096;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* DROPDOWN LINKS */
+
+.dropdown-items {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.dropdown-items a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding: 12px 10px;
+  border-radius: 6px;
+
+  color: #34465b;
+  font-size: 13px;
+  font-weight: 550;
+  text-decoration: none;
+
+  opacity: 0;
+  transform: translateY(8px);
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    padding 0.25s ease,
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.firevy-nav-item:hover .dropdown-items a,
+.firevy-nav-item.active .dropdown-items a {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(var(--i) * 45ms);
+}
+
+.dropdown-items a:hover {
+  color: #1769c2;
+  background: #f0f6fd;
+  padding-left: 16px;
+}
+
+.dropdown-items a svg {
+  color: #1769c2;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.dropdown-items a:hover svg {
+  opacity: 1;
+}
+
+/* =========================================
+   CONTACT BUTTON
+========================================= */
+
+.firevy-contact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  flex-shrink: 0;
+  padding: 14px 21px;
+
+  background: #1769c2;
+  border: 1px solid #1769c2;
+  border-radius: 5px;
+
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.firevy-contact-btn:hover {
+  background: #12549c;
+  border-color: #12549c;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(23, 105, 194, 0.22);
+}
+
+/* =========================================
+   MOBILE MENU BUTTON
+========================================= */
+
+.firevy-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  border: 1px solid #e5eaf0;
+  border-radius: 6px;
+  background: #ffffff;
+
+  color: #172b45;
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.firevy-menu-btn:hover {
+  background: #f0f6fd;
+  color: #1769c2;
+  border-color: #1769c2;
+}
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+.firevy-mobile-nav {
+  display: none;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+  .firevy-navbar {
+    padding: 0 4%;
+    gap: 18px;
+  }
+
+  .firevy-desktop-nav {
+    gap: 15px;
+  }
+
+  .firevy-nav-link {
+    font-size: 13px;
+  }
+
+  .firevy-logo {
+    font-size: 27px;
+  }
+
+  .firevy-contact-btn {
+    padding: 12px 15px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+  .firevy-navbar {
+    min-height: 76px;
+    padding: 0 5%;
+  }
+
+  .firevy-desktop-nav,
+  .firevy-contact-btn {
+    display: none;
+  }
+
+  .firevy-menu-btn {
+    display: inline-flex;
+  }
+
+  .firevy-mobile-nav {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+
+    padding: 0 5%;
+
+    background: #ffffff;
+    border-top: 1px solid transparent;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+      max-height 0.45s ease,
+      padding 0.35s ease,
+      opacity 0.3s ease,
+      visibility 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .firevy-mobile-nav.show {
+    max-height: 85vh;
+    overflow-y: auto;
+
+    padding-top: 15px;
+    padding-bottom: 25px;
+
+    opacity: 1;
+    visibility: visible;
+
+    border-top-color: #edf0f4;
+    box-shadow: 0 15px 30px rgba(20, 45, 75, 0.08);
+  }
+
+  /* MOBILE GROUP */
+
+  .mobile-nav-group {
+    border-bottom: 1px solid #edf0f4;
+  }
+
+  .mobile-nav-title {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 17px 0;
+
+    border: none;
+    background: transparent;
+
+    color: #172b45;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 650;
+
+    cursor: pointer;
+  }
+
+  .mobile-nav-title svg {
+    transition: transform 0.3s ease;
+  }
+
+  .mobile-nav-title svg.rotated {
+    transform: rotate(180deg);
+  }
+
+  /* MOBILE SUBMENU */
+
+  .mobile-submenu {
+    display: flex;
+    flex-direction: column;
+
+    max-height: 0;
+    overflow: hidden;
+
+    padding-left: 15px;
+
+    opacity: 0;
+
+    transition:
+      max-height 0.35s ease,
+      opacity 0.3s ease,
+      padding 0.35s ease;
+  }
+
+  .mobile-submenu.expanded {
+    max-height: 350px;
+    padding-bottom: 12px;
+    opacity: 1;
+  }
+
+  .mobile-submenu a {
+    padding: 10px 0;
+
+    color: #64748b;
+    font-size: 14px;
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+  }
+
+  .mobile-submenu a:hover {
+    color: #1769c2;
+  }
+
+  /* MOBILE DIRECT LINKS */
+
+  .mobile-direct-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 17px 0;
+
+    border-bottom: 1px solid #edf0f4;
+
+    color: #172b45;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: color 0.25s ease;
+  }
+
+  .mobile-direct-link:hover {
+    color: #1769c2;
+  }
+
+  /* MOBILE CONTACT */
+
+  .mobile-contact-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin-top: 22px;
+    padding: 15px;
+
+    background: #1769c2;
+    border-radius: 5px;
+
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 650;
+    text-decoration: none;
+
+    transition:
+      background 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  .mobile-contact-btn:hover {
+    background: #12549c;
+    transform: translateY(-2px);
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .firevy-navbar {
+    min-height: 70px;
+    padding: 0 5%;
+  }
+
+  .firevy-logo {
+    font-size: 25px;
+  }
+
+  .firevy-menu-btn {
+    width: 41px;
+    height: 41px;
+  }
+
+  .firevy-mobile-nav.show {
+    max-height: 85vh;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .firevy-header *,
+  .firevy-header *::before,
+  .firevy-header *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
