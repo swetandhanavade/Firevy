@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router";
 import { Menu, X, ChevronDown, ArrowUpRight } from "lucide-react";
+import gsap from "gsap";
 import { headerNavigation } from "../../data/navigation";
 import "../../styles/Header.css";
 
@@ -13,12 +14,124 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
 
+  const navbarRef = useRef(null);
+  const headerRef = useRef(null);
+  const logoRef = useRef(null);
+  const navRef = useRef(null);
+  const contactRef = useRef(null);
+
+  /* Animate the glass capsule while keeping navigation visible. */
+  useEffect(() => {
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const tl = gsap.timeline({
+      defaults: {
+        duration: reducedMotion ? 0 : 0.55,
+        ease: "power3.out",
+        overwrite: "auto",
+      },
+    });
+    const expandedHeight =
+      window.innerWidth <= 480 ? 70 : window.innerWidth <= 900 ? 76 : 88;
+    const expandedLogoSize =
+      window.innerWidth <= 480 ? 25 : window.innerWidth <= 1100 ? 27 : 30;
+    const navbarPadding =
+      window.innerWidth <= 900
+        ? "0 5%"
+        : window.innerWidth <= 1100
+          ? "0 4%"
+          : "0 6%";
+
+    if (scrolled) {
+      tl.to(
+        headerRef.current,
+        {
+          width: window.innerWidth <= 600 ? "92%" : "94%",
+          top: 12,
+          borderRadius: mobileOpen ? 24 : 999,
+          "--header-bg": "rgba(255, 255, 255, 0.84)",
+          "--header-border": "rgba(23, 43, 69, 0.12)",
+          "--logo-color": "#172b45",
+          "--logo-accent": "#1769c2",
+          "--nav-color": "#26384d",
+          "--mobile-panel-bg": "rgba(255, 255, 255, 0.92)",
+          "--mobile-text": "#172b45",
+          "--mobile-subtext": "#526277",
+          "--menu-bg": "rgba(255, 255, 255, 0.72)",
+          "--menu-color": "#172b45",
+          "--menu-border": "rgba(23, 43, 69, 0.18)",
+          backdropFilter: "blur(16px)",
+          boxShadow: "0 10px 32px rgba(4, 15, 29, 0.28)",
+        },
+        0
+      )
+        .to(
+          navbarRef.current,
+          {
+            minHeight: window.innerWidth <= 480 ? 62 : 66,
+            padding: navbarPadding,
+          },
+          0
+        )
+        .to(logoRef.current, { fontSize: 22, letterSpacing: -1 }, 0)
+        .to(
+          navRef.current,
+          { y: -2, scale: 0.97, transformOrigin: "center" },
+          0
+        )
+        .to(
+          contactRef.current,
+          { scale: 0.92, transformOrigin: "center" },
+          0
+        );
+    } else {
+      tl.to(
+        headerRef.current,
+        {
+          width: "100%",
+          top: 0,
+          borderRadius: 0,
+          "--header-bg": "#ffffff",
+          "--header-border": "#edf0f4",
+          "--logo-color": "#172b45",
+          "--logo-accent": "#1769c2",
+          "--nav-color": "#26384d",
+          "--mobile-panel-bg": "#ffffff",
+          "--mobile-text": "#172b45",
+          "--mobile-subtext": "#64748b",
+          "--menu-bg": "#ffffff",
+          "--menu-color": "#172b45",
+          "--menu-border": "#e5eaf0",
+          backdropFilter: "blur(0px)",
+          boxShadow: "0 0 0 rgba(4, 15, 29, 0)",
+        },
+        0
+      )
+        .to(
+          navbarRef.current,
+          { minHeight: expandedHeight, padding: navbarPadding },
+          0
+        )
+        .to(
+          logoRef.current,
+          { fontSize: expandedLogoSize, letterSpacing: -1.5 },
+          0
+        )
+        .to(navRef.current, { y: 0, scale: 1 }, 0)
+        .to(contactRef.current, { scale: 1 }, 0);
+    }
+
+    return () => tl.kill();
+  }, [scrolled, mobileOpen]);
+
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
 
     window.addEventListener("scroll", handleScroll);
+    handleScroll();
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -39,14 +152,19 @@ export default function Header() {
     pathname === basePath || pathname.startsWith(`${basePath}/`);
 
   return (
-    <header className={`firevy-header ${scrolled ? "scrolled" : ""}`}>
-      <div className="firevy-navbar">
-        <Link to="/" className="firevy-logo" onClick={closeMenu}>
+    <header
+      className={`firevy-header ${scrolled ? "scrolled" : ""} ${
+        mobileOpen ? "menu-open" : ""
+      }`}
+      ref={headerRef}
+    >
+      <div className="firevy-navbar" ref={navbarRef}>
+        <Link to="/" className="firevy-logo" ref={logoRef} onClick={closeMenu}>
           firevy<span>.</span>
         </Link>
 
         {/* DESKTOP NAVIGATION */}
-        <nav className="firevy-desktop-nav">
+        <nav className="firevy-desktop-nav" ref={navRef}>
           {headerNavigation.map((item, index) => (
             <div
               className={`firevy-nav-item ${
@@ -118,7 +236,12 @@ export default function Header() {
         </nav>
 
         {/* CONTACT BUTTON */}
-        <Link to="/contact" className="firevy-contact-btn" onClick={closeMenu}>
+        <Link
+          to="/contact"
+          className="firevy-contact-btn"
+          ref={contactRef}
+          onClick={closeMenu}
+        >
           Contact <ArrowUpRight size={17} />
         </Link>
 
@@ -127,7 +250,8 @@ export default function Header() {
           type="button"
           className="firevy-menu-btn"
           onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
         >
           {mobileOpen ? <X size={25} /> : <Menu size={25} />}
         </button>

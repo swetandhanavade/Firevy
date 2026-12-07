@@ -4,17 +4,33 @@
 ========================================= */
 
 .firevy-header {
+  --header-bg: #ffffff;
+  --header-border: #edf0f4;
+  --logo-color: #172b45;
+  --logo-accent: #1769c2;
+  --nav-color: #26384d;
+  --mobile-panel-bg: #ffffff;
+  --mobile-text: #172b45;
+  --mobile-subtext: #64748b;
+  --menu-bg: #ffffff;
+  --menu-color: #172b45;
+  --menu-border: #e5eaf0;
+
   width: 100%;
+  max-width: none;
+  margin: 0 auto;
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: #ffffff;
-  border-bottom: 1px solid #edf0f4;
-  transition: box-shadow 0.35s ease;
-}
-
-.firevy-header.scrolled {
-  box-shadow: 0 8px 30px rgba(20, 45, 75, 0.08);
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--header-border);
+  border-radius: 0;
+  box-shadow: 0 0 0 rgba(4, 15, 29, 0);
+  backdrop-filter: blur(0);
+  -webkit-backdrop-filter: blur(0);
+  will-change: width, top, border-radius, background-color, backdrop-filter,
+    box-shadow;
+  overflow: visible;
 }
 
 .firevy-navbar {
@@ -22,6 +38,7 @@
   max-width: 1440px;
   min-height: 88px;
   margin: auto;
+  will-change: min-height;
   padding: 0 6%;
   display: flex;
   align-items: center;
@@ -40,12 +57,12 @@
   font-size: 30px;
   font-weight: 850;
   letter-spacing: -1.5px;
-  color: #172b45;
+  color: var(--logo-color);
   text-decoration: none;
 }
 
 .firevy-logo span {
-  color: #1769c2;
+  color: var(--logo-accent);
 }
 
 /* =========================================
@@ -61,7 +78,7 @@
 
 .firevy-nav-item {
   position: relative;
-  height: 88px;
+  height: 100%;
   display: flex;
   align-items: center;
 }
@@ -75,7 +92,7 @@
   padding: 12px 0;
   border: none;
   background: transparent;
-  color: #26384d;
+  color: var(--nav-color);
   font-family: inherit;
   font-size: 14px;
   font-weight: 600;
@@ -89,6 +106,16 @@
 .firevy-nav-link.active,
 .firevy-nav-item.active .firevy-nav-link {
   color: #1769c2;
+}
+
+.firevy-header.scrolled .firevy-nav-link:hover,
+.firevy-header.scrolled .firevy-nav-link.active,
+.firevy-header.scrolled .firevy-nav-item.active .firevy-nav-link {
+  color: #1769c2;
+}
+
+.firevy-header.scrolled .firevy-nav-link::after {
+  background: #1769c2;
 }
 
 .firevy-nav-link::after {
@@ -292,11 +319,11 @@
   width: 44px;
   height: 44px;
 
-  border: 1px solid #e5eaf0;
+  border: 1px solid var(--menu-border);
   border-radius: 6px;
-  background: #ffffff;
+  background: var(--menu-bg);
 
-  color: #172b45;
+  color: var(--menu-color);
   cursor: pointer;
 
   transition:
@@ -307,6 +334,12 @@
 
 .firevy-menu-btn:hover {
   background: #f0f6fd;
+  color: #1769c2;
+  border-color: #1769c2;
+}
+
+.firevy-header.scrolled .firevy-menu-btn:hover {
+  background: #edf4fb;
   color: #1769c2;
   border-color: #1769c2;
 }
@@ -373,13 +406,17 @@
     left: 0;
 
     width: 100%;
+    box-sizing: border-box;
     max-height: 0;
     overflow: hidden;
 
     padding: 0 5%;
 
-    background: #ffffff;
+    background: var(--mobile-panel-bg);
     border-top: 1px solid transparent;
+    border-radius: 0 0 22px 22px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
 
     opacity: 0;
     visibility: hidden;
@@ -402,14 +439,18 @@
     opacity: 1;
     visibility: visible;
 
-    border-top-color: #edf0f4;
+    border-top-color: var(--header-border);
     box-shadow: 0 15px 30px rgba(20, 45, 75, 0.08);
+  }
+
+  .firevy-header.scrolled.menu-open {
+    border-radius: 22px 22px 0 0;
   }
 
   /* MOBILE GROUP */
 
   .mobile-nav-group {
-    border-bottom: 1px solid #edf0f4;
+    border-bottom: 1px solid var(--header-border);
   }
 
   .mobile-nav-title {
@@ -424,7 +465,7 @@
     border: none;
     background: transparent;
 
-    color: #172b45;
+    color: var(--mobile-text);
     font-family: inherit;
     font-size: 16px;
     font-weight: 650;
@@ -468,7 +509,7 @@
   .mobile-submenu a {
     padding: 10px 0;
 
-    color: #64748b;
+    color: var(--mobile-subtext);
     font-size: 14px;
     text-decoration: none;
 
@@ -488,9 +529,9 @@
 
     padding: 17px 0;
 
-    border-bottom: 1px solid #edf0f4;
+    border-bottom: 1px solid var(--header-border);
 
-    color: #172b45;
+    color: var(--mobile-text);
     font-size: 15px;
     font-weight: 600;
     text-decoration: none;
@@ -499,6 +540,11 @@
   }
 
   .mobile-direct-link:hover {
+    color: #1769c2;
+  }
+
+  .firevy-header.scrolled .mobile-submenu a:hover,
+  .firevy-header.scrolled .mobile-direct-link:hover {
     color: #1769c2;
   }
 
