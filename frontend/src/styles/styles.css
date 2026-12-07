@@ -1641,6 +1641,7 @@ p {
   }
 }
 
+<<<<<<< HEAD
 /* Dark theme: neutral ink surfaces with the existing blue brand accents. */
 :root[data-theme="dark"] body,
 :root[data-theme="dark"] .services-section,
@@ -1873,3 +1874,69 @@ p {
   border-top-color: var(--line);
   color: #9aabbe;
 }
+=======
+/* Firevy Logo */
+
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo-image {
+  display: block;
+  width: 190px;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 680px) {
+  .logo-image {
+    width: 145px;
+  }
+}
+/* Firevy logo size fix - active Header */
+
+.header .nav-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.header .nav-wrap .firevy-logo-link {
+  display: inline-flex !important;
+  width: 155px !important;
+  min-width: 155px !important;
+  max-width: 155px !important;
+  height: 48px !important;
+  flex: 0 0 155px !important;
+  align-items: center;
+  overflow: hidden;
+}
+
+.header .nav-wrap .firevy-logo-image {
+  display: block !important;
+  width: 155px !important;
+  min-width: 155px !important;
+  max-width: 155px !important;
+  height: 48px !important;
+  max-height: 48px !important;
+  object-fit: contain !important;
+  object-position: left center;
+}
+
+@media (max-width: 768px) {
+  .header .nav-wrap .firevy-logo-link {
+    width: 125px !important;
+    min-width: 125px !important;
+    max-width: 125px !important;
+    flex-basis: 125px !important;
+  }
+
+  .header .nav-wrap .firevy-logo-image {
+    width: 125px !important;
+    min-width: 125px !important;
+    max-width: 125px !important;
+  }
+}
+>>>>>>> e213746bd729f1596bdded26694fe8cf60f3011c

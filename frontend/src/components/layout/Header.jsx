@@ -1,5 +1,7 @@
-import React, { useState, useEffect, useRef } from "react";
+
+import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router";
+<<<<<<< HEAD
 import {
   Menu,
   X,
@@ -9,29 +11,28 @@ import {
   Sun,
 } from "lucide-react";
 import gsap from "gsap";
+=======
+import { Menu, X, ChevronDown, ArrowUpRight } from "lucide-react";
+>>>>>>> e213746bd729f1596bdded26694fe8cf60f3011c
 import { headerNavigation } from "../../data/navigation";
+import Logo from "../common/Logo";
 import "../../styles/Header.css";
 
-/**
- * Sticky site navigation header opening dedicated pages via react-router Link.
- */
 export default function Header() {
   const [active, setActive] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+<<<<<<< HEAD
   const [theme, setTheme] = useState(
     () => document.documentElement.dataset.theme || "light"
   );
+=======
+
+>>>>>>> e213746bd729f1596bdded26694fe8cf60f3011c
   const { pathname } = useLocation();
 
-  const navbarRef = useRef(null);
-  const headerRef = useRef(null);
-  const logoRef = useRef(null);
-  const navRef = useRef(null);
-  const contactRef = useRef(null);
-
-  /* Animate the glass capsule while keeping navigation visible. */
   useEffect(() => {
+<<<<<<< HEAD
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
@@ -118,12 +119,11 @@ export default function Header() {
       setScrolled(window.scrollY > 20);
     };
 
+=======
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+>>>>>>> e213746bd729f1596bdded26694fe8cf60f3011c
     window.addEventListener("scroll", handleScroll);
-    handleScroll();
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
@@ -160,24 +160,16 @@ export default function Header() {
     pathname === basePath || pathname.startsWith(`${basePath}/`);
 
   return (
-    <header
-      className={`firevy-header ${scrolled ? "scrolled" : ""} ${
-        mobileOpen ? "menu-open" : ""
-      }`}
-      ref={headerRef}
-    >
-      <div className="firevy-navbar" ref={navbarRef}>
-        <Link to="/" className="firevy-logo" ref={logoRef} onClick={closeMenu}>
-          firevy<span>.</span>
-        </Link>
+    <header className={`firevy-header ${scrolled ? "scrolled" : ""}`}>
+      <div className="firevy-navbar">
+        <div className="firevy-brand" onClick={closeMenu}>
+          <Logo />
+        </div>
 
-        {/* DESKTOP NAVIGATION */}
-        <nav className="firevy-desktop-nav" ref={navRef}>
+        <nav className="firevy-desktop-nav">
           {headerNavigation.map((item, index) => (
             <div
-              className={`firevy-nav-item ${
-                active === index ? "active" : ""
-              }`}
+              className={`firevy-nav-item ${active === index ? "active" : ""}`}
               key={item.name}
               onMouseEnter={() => setActive(index)}
               onMouseLeave={() => setActive(null)}
@@ -200,9 +192,7 @@ export default function Header() {
                 <div className="dropdown-intro">
                   <span>EXPLORE FIREVY</span>
                   <h3>{item.name}</h3>
-                  <p>
-                    Discover our ideas, capabilities and digital experiences.
-                  </p>
+                  <p>Discover our ideas, capabilities and digital experiences.</p>
                 </div>
 
                 <div className="dropdown-items">
@@ -243,6 +233,7 @@ export default function Header() {
           </Link>
         </nav>
 
+<<<<<<< HEAD
         <button
           type="button"
           className="firevy-theme-toggle"
@@ -261,22 +252,23 @@ export default function Header() {
           ref={contactRef}
           onClick={closeMenu}
         >
+=======
+        <Link to="/contact" className="firevy-contact-btn" onClick={closeMenu}>
+>>>>>>> e213746bd729f1596bdded26694fe8cf60f3011c
           Contact <ArrowUpRight size={17} />
         </Link>
 
-        {/* MOBILE MENU BUTTON */}
         <button
           type="button"
           className="firevy-menu-btn"
           onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-label="Toggle menu"
           aria-expanded={mobileOpen}
         >
           {mobileOpen ? <X size={25} /> : <Menu size={25} />}
         </button>
       </div>
 
-      {/* MOBILE NAVIGATION */}
       <div className={`firevy-mobile-nav ${mobileOpen ? "show" : ""}`}>
         {headerNavigation.map((item, index) => (
           <div className="mobile-nav-group" key={item.name}>
@@ -286,18 +278,13 @@ export default function Header() {
               onClick={() => setActive(active === index ? null : index)}
             >
               {item.name}
-
               <ChevronDown
                 size={18}
                 className={active === index ? "rotated" : ""}
               />
             </button>
 
-            <div
-              className={`mobile-submenu ${
-                active === index ? "expanded" : ""
-              }`}
-            >
+            <div className={`mobile-submenu ${active === index ? "expanded" : ""}`}>
               {item.items.map(([label, to]) => (
                 <Link to={to} key={label} onClick={closeMenu}>
                   {label}
