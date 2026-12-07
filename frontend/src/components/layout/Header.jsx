@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router";
 import { Menu, X, ChevronDown, ArrowUpRight } from "lucide-react";
-import { headerNavigation } from "../../data/navigation";
+import { headerNavigation, aboutNavigation } from "../../data/navigation";
 import "../../styles/Header.css";
 
 /**
@@ -38,6 +38,29 @@ export default function Header() {
   const isSectionActive = (basePath) =>
     pathname === basePath || pathname.startsWith(`${basePath}/`);
 
+  const renderDropdownPanel = (item) => (
+    <div
+      className={`firevy-dropdown ${
+        item.alignRight ? "dropdown-align-right" : ""
+      }`}
+    >
+      <div className="dropdown-intro">
+        <span>EXPLORE FIREVY</span>
+        <h3>{item.name}</h3>
+        <p>Discover our ideas, capabilities and digital experiences.</p>
+      </div>
+
+      <div className="dropdown-items">
+        {item.items.map(([label, to], i) => (
+          <Link to={to} key={label} style={{ "--i": i }} onClick={closeMenu}>
+            {label}
+            <ArrowUpRight size={16} />
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+
   return (
     <header className={`firevy-header ${scrolled ? "scrolled" : ""}`}>
       <div className="firevy-navbar">
@@ -47,13 +70,13 @@ export default function Header() {
 
         {/* DESKTOP NAVIGATION */}
         <nav className="firevy-desktop-nav">
-          {headerNavigation.map((item, index) => (
+          {headerNavigation.map((item) => (
             <div
               className={`firevy-nav-item ${
-                active === index ? "active" : ""
+                active === item.name ? "active" : ""
               }`}
               key={item.name}
-              onMouseEnter={() => setActive(index)}
+              onMouseEnter={() => setActive(item.name)}
               onMouseLeave={() => setActive(null)}
             >
               <Link
@@ -70,29 +93,7 @@ export default function Header() {
                 <ChevronDown size={15} />
               </Link>
 
-              <div className="firevy-dropdown">
-                <div className="dropdown-intro">
-                  <span>EXPLORE FIREVY</span>
-                  <h3>{item.name}</h3>
-                  <p>
-                    Discover our ideas, capabilities and digital experiences.
-                  </p>
-                </div>
-
-                <div className="dropdown-items">
-                  {item.items.map(([label, to], i) => (
-                    <Link
-                      to={to}
-                      key={label}
-                      style={{ "--i": i }}
-                      onClick={closeMenu}
-                    >
-                      {label}
-                      <ArrowUpRight size={16} />
-                    </Link>
-                  ))}
-                </div>
-              </div>
+              {renderDropdownPanel(item)}
             </div>
           ))}
 
@@ -106,15 +107,41 @@ export default function Header() {
             Our Work
           </Link>
 
-          <Link
-            to="/about"
-            className={`firevy-nav-link direct-link ${
-              pathname === "/about" ? "active" : ""
+          <div
+            className={`firevy-nav-item ${
+              active === aboutNavigation.name ? "active" : ""
             }`}
-            onClick={closeMenu}
+            onMouseEnter={() => setActive(aboutNavigation.name)}
+            onMouseLeave={() => setActive(null)}
           >
-            About Us
-          </Link>
+            <div className="firevy-nav-split">
+              <Link
+                to={aboutNavigation.basePath}
+                className={`firevy-nav-link ${
+                  pathname === "/about" ? "active" : ""
+                }`}
+                onClick={closeMenu}
+              >
+                {aboutNavigation.name}
+              </Link>
+              <button
+                type="button"
+                className="firevy-nav-chevron"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setActive(
+                    active === aboutNavigation.name ? null : aboutNavigation.name
+                  );
+                }}
+                aria-expanded={active === aboutNavigation.name}
+                aria-label="Toggle About Us dropdown"
+              >
+                <ChevronDown size={15} />
+              </button>
+            </div>
+
+            {renderDropdownPanel(aboutNavigation)}
+          </div>
         </nav>
 
         {/* CONTACT BUTTON */}
@@ -135,24 +162,27 @@ export default function Header() {
 
       {/* MOBILE NAVIGATION */}
       <div className={`firevy-mobile-nav ${mobileOpen ? "show" : ""}`}>
-        {headerNavigation.map((item, index) => (
+        {headerNavigation.map((item) => (
           <div className="mobile-nav-group" key={item.name}>
             <button
               type="button"
               className="mobile-nav-title"
-              onClick={() => setActive(active === index ? null : index)}
+              onClick={() =>
+                setActive(active === item.name ? null : item.name)
+              }
+              aria-expanded={active === item.name}
             >
               {item.name}
 
               <ChevronDown
                 size={18}
-                className={active === index ? "rotated" : ""}
+                className={active === item.name ? "rotated" : ""}
               />
             </button>
 
             <div
               className={`mobile-submenu ${
-                active === index ? "expanded" : ""
+                active === item.name ? "expanded" : ""
               }`}
             >
               {item.items.map(([label, to]) => (
@@ -168,9 +198,45 @@ export default function Header() {
           Our Work <ArrowUpRight size={17} />
         </Link>
 
-        <Link to="/about" className="mobile-direct-link" onClick={closeMenu}>
-          About Us <ArrowUpRight size={17} />
-        </Link>
+        <div className="mobile-nav-group">
+          <div className="mobile-nav-title mobile-nav-split">
+            <Link
+              to={aboutNavigation.basePath}
+              className="mobile-nav-link"
+              onClick={closeMenu}
+            >
+              {aboutNavigation.name}
+            </Link>
+            <button
+              type="button"
+              className="mobile-nav-chevron"
+              onClick={() =>
+                setActive(
+                  active === aboutNavigation.name ? null : aboutNavigation.name
+                )
+              }
+              aria-expanded={active === aboutNavigation.name}
+              aria-label="Toggle About Us submenu"
+            >
+              <ChevronDown
+                size={18}
+                className={active === aboutNavigation.name ? "rotated" : ""}
+              />
+            </button>
+          </div>
+
+          <div
+            className={`mobile-submenu ${
+              active === aboutNavigation.name ? "expanded" : ""
+            }`}
+          >
+            {aboutNavigation.items.map(([label, to]) => (
+              <Link to={to} key={label} onClick={closeMenu}>
+                {label}
+              </Link>
+            ))}
+          </div>
+        </div>
 
         <Link to="/contact" className="mobile-contact-btn" onClick={closeMenu}>
           Contact Us <ArrowUpRight size={18} />

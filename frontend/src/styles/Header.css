@@ -87,7 +87,10 @@
 
 .firevy-nav-link:hover,
 .firevy-nav-link.active,
-.firevy-nav-item.active .firevy-nav-link {
+.firevy-nav-item.active .firevy-nav-link,
+.firevy-nav-item.active .firevy-nav-chevron,
+.firevy-nav-split:hover .firevy-nav-link,
+.firevy-nav-split:hover .firevy-nav-chevron {
   color: #1769c2;
 }
 
@@ -107,13 +110,33 @@
   width: 100%;
 }
 
-.firevy-nav-link svg {
+.firevy-nav-link svg,
+.firevy-nav-chevron svg {
   flex-shrink: 0;
   transition: transform 0.3s ease;
 }
 
-.firevy-nav-item.active .firevy-nav-link svg {
+.firevy-nav-item.active .firevy-nav-link svg,
+.firevy-nav-item.active .firevy-nav-chevron svg {
   transform: rotate(180deg);
+}
+
+.firevy-nav-split {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.firevy-nav-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 2px;
+  border: none;
+  background: transparent;
+  color: #26384d;
+  cursor: pointer;
+  transition: color 0.3s ease;
 }
 
 .direct-link {
@@ -158,6 +181,11 @@
   visibility: visible;
   pointer-events: auto;
   transform: translateY(0);
+}
+
+.firevy-dropdown.dropdown-align-right {
+  left: auto;
+  right: -35px;
 }
 
 /* DROPDOWN INTRO */
@@ -438,6 +466,34 @@
 
   .mobile-nav-title svg.rotated {
     transform: rotate(180deg);
+  }
+
+  .mobile-nav-split {
+    padding: 0;
+    cursor: default;
+  }
+
+  .mobile-nav-link {
+    flex: 1;
+    padding: 17px 0;
+    color: #172b45;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .mobile-nav-link:hover {
+    color: #1769c2;
+  }
+
+  .mobile-nav-chevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 0 15px 14px;
+    border: none;
+    background: transparent;
+    color: #172b45;
+    cursor: pointer;
   }
 
   /* MOBILE SUBMENU */

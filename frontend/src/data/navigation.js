@@ -49,3 +49,16 @@ export const headerNavigation = [
     ],
   },
 ];
+
+export const aboutNavigation = {
+  name: "About Us",
+  basePath: "/about",
+  alignRight: true,
+  items: [
+    ["About Firevy.Co", "/company/about-firevy"],
+    ["CEO Message", "/company/ceo-message"],
+    ["Our Team", "/company/our-team"],
+    ["Events & Activities", "/company/events-activities"],
+    ["Brochure", "/company/brochure"],
+  ],
+};
