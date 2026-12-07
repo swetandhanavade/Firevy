@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-=======
-
->>>>>>> caf0bef4654b786de889cf4aea9ca1cfc427bcd1
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router";
 import {
@@ -13,11 +9,7 @@ import {
   Sun,
 } from "lucide-react";
 import gsap from "gsap";
-<<<<<<< HEAD
 import { headerNavigation, aboutNavigation } from "../../data/navigation";
-=======
-import { headerNavigation } from "../../data/navigation";
->>>>>>> caf0bef4654b786de889cf4aea9ca1cfc427bcd1
 import Logo from "../common/Logo";
 import "../../styles/Header.css";
 
@@ -34,21 +26,13 @@ export default function Header() {
   );
   const { pathname } = useLocation();
 
-<<<<<<< HEAD
   const headerRef = useRef(null);
   const navbarRef = useRef(null);
-=======
-  const navbarRef = useRef(null);
-  const headerRef = useRef(null);
->>>>>>> caf0bef4654b786de889cf4aea9ca1cfc427bcd1
   const logoRef = useRef(null);
   const navRef = useRef(null);
   const contactRef = useRef(null);
 
-<<<<<<< HEAD
   /* Animate the glass capsule while keeping navigation visible. */
-=======
->>>>>>> caf0bef4654b786de889cf4aea9ca1cfc427bcd1
   useEffect(() => {
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -62,6 +46,8 @@ export default function Header() {
     });
     const expandedHeight =
       window.innerWidth <= 480 ? 70 : window.innerWidth <= 900 ? 76 : 88;
+    const expandedLogoSize =
+      window.innerWidth <= 480 ? 25 : window.innerWidth <= 1100 ? 27 : 30;
     const navbarPadding =
       window.innerWidth <= 900
         ? "0 5%"
@@ -89,11 +75,7 @@ export default function Header() {
           },
           0
         )
-        .to(
-          logoRef.current,
-          { scale: 0.9, transformOrigin: "left center" },
-          0
-        )
+        .to(logoRef.current, { fontSize: 22, letterSpacing: -1 }, 0)
         .to(
           navRef.current,
           { y: -2, scale: 0.97, transformOrigin: "center" },
@@ -121,7 +103,11 @@ export default function Header() {
           { minHeight: expandedHeight, padding: navbarPadding },
           0
         )
-        .to(logoRef.current, { scale: 1, transformOrigin: "left center" }, 0)
+        .to(
+          logoRef.current,
+          { fontSize: expandedLogoSize, letterSpacing: -1.5 },
+          0
+        )
         .to(navRef.current, { y: 0, scale: 1 }, 0)
         .to(contactRef.current, { scale: 1 }, 0);
     }
@@ -133,10 +119,6 @@ export default function Header() {
     const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
     handleScroll();
-<<<<<<< HEAD
-=======
-
->>>>>>> caf0bef4654b786de889cf4aea9ca1cfc427bcd1
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -208,14 +190,9 @@ export default function Header() {
           <Logo />
         </div>
 
-<<<<<<< HEAD
         {/* DESKTOP NAVIGATION */}
         <nav className="firevy-desktop-nav" ref={navRef}>
           {headerNavigation.map((item) => (
-=======
-        <nav className="firevy-desktop-nav" ref={navRef}>
-          {headerNavigation.map((item, index) => (
->>>>>>> caf0bef4654b786de889cf4aea9ca1cfc427bcd1
             <div
               className={`firevy-nav-item ${
                 active === item.name ? "active" : ""
