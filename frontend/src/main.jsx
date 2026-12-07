@@ -6,6 +6,7 @@ import {
   Linkedin, Instagram, Github, Mail, Phone, MapPin, MoveUpRight
 } from "lucide-react";
 import "./styles.css";
+import Header from "./components/Header";
 
 const services = [
   { icon: Code2, n: "01", title: "Custom Software", desc: "Purpose-built software that simplifies complex workflows and helps your business move faster.", tags: ["Web platforms", "Enterprise apps", "SaaS products"] },
@@ -33,15 +34,7 @@ function Logo() {
   return <a className="logo" href="#home" aria-label="Firevy home"><span className="logo-mark">f</span><span>firevy<span className="logo-dot">.</span></span></a>;
 }
 
-function Header() {
-  const [open, setOpen] = useState(false);
-  const links = [["Services", "#services"], ["Work", "#work"], ["About", "#about"], ["Process", "#process"]];
-  return <header className="header"><div className="container nav-wrap"><Logo />
-    <nav className={open ? "nav open" : "nav"}>{links.map(([label, href]) => <a key={label} href={href} onClick={() => setOpen(false)}>{label}</a>)}</nav>
-    <a className="nav-cta" href="#contact">Let's talk <ArrowUpRight size={16}/></a>
-    <button className="menu-btn" onClick={() => setOpen(!open)} aria-label="Toggle menu">{open ? <X/> : <Menu/>}</button>
-  </div></header>;
-}
+
 
 function Hero() {
   return <section className="hero" id="home"><div className="hero-grid"></div><div className="container hero-inner">
