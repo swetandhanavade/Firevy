@@ -1641,7 +1641,6 @@ p {
   }
 }
 
-<<<<<<< HEAD
 /* Dark theme: neutral ink surfaces with the existing blue brand accents. */
 :root[data-theme="dark"] body,
 :root[data-theme="dark"] .services-section,
@@ -1874,7 +1873,7 @@ p {
   border-top-color: var(--line);
   color: #9aabbe;
 }
-=======
+
 /* Firevy Logo */
 
 
@@ -1939,4 +1938,3 @@ p {
     max-width: 125px !important;
   }
 }
->>>>>>> e213746bd729f1596bdded26694fe8cf60f3011c

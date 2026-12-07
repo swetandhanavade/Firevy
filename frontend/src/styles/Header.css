@@ -660,7 +660,6 @@
   }
 }
 
-<<<<<<< HEAD
 :root[data-theme="dark"] .firevy-nav-link:hover,
 :root[data-theme="dark"] .firevy-nav-link.active,
 :root[data-theme="dark"] .firevy-nav-item.active .firevy-nav-link,
@@ -674,7 +673,7 @@
 
 :root[data-theme="dark"] .firevy-nav-link::after {
   background: var(--blue);
-=======
+}
 
 /* Firevy image logo */
 
@@ -756,5 +755,4 @@
     width: 140px !important;
     max-width: 140px !important;
   }
->>>>>>> e213746bd729f1596bdded26694fe8cf60f3011c
 }

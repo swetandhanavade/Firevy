@@ -1,7 +1,6 @@
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router";
-<<<<<<< HEAD
 import {
   Menu,
   X,
@@ -11,9 +10,6 @@ import {
   Sun,
 } from "lucide-react";
 import gsap from "gsap";
-=======
-import { Menu, X, ChevronDown, ArrowUpRight } from "lucide-react";
->>>>>>> e213746bd729f1596bdded26694fe8cf60f3011c
 import { headerNavigation } from "../../data/navigation";
 import Logo from "../common/Logo";
 import "../../styles/Header.css";
@@ -22,17 +18,18 @@ export default function Header() {
   const [active, setActive] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-<<<<<<< HEAD
   const [theme, setTheme] = useState(
     () => document.documentElement.dataset.theme || "light"
   );
-=======
-
->>>>>>> e213746bd729f1596bdded26694fe8cf60f3011c
   const { pathname } = useLocation();
 
+  const navbarRef = useRef(null);
+  const headerRef = useRef(null);
+  const logoRef = useRef(null);
+  const navRef = useRef(null);
+  const contactRef = useRef(null);
+
   useEffect(() => {
-<<<<<<< HEAD
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
@@ -45,8 +42,6 @@ export default function Header() {
     });
     const expandedHeight =
       window.innerWidth <= 480 ? 70 : window.innerWidth <= 900 ? 76 : 88;
-    const expandedLogoSize =
-      window.innerWidth <= 480 ? 25 : window.innerWidth <= 1100 ? 27 : 30;
     const navbarPadding =
       window.innerWidth <= 900
         ? "0 5%"
@@ -74,7 +69,11 @@ export default function Header() {
           },
           0
         )
-        .to(logoRef.current, { fontSize: 22, letterSpacing: -1 }, 0)
+        .to(
+          logoRef.current,
+          { scale: 0.9, transformOrigin: "left center" },
+          0
+        )
         .to(
           navRef.current,
           { y: -2, scale: 0.97, transformOrigin: "center" },
@@ -102,11 +101,7 @@ export default function Header() {
           { minHeight: expandedHeight, padding: navbarPadding },
           0
         )
-        .to(
-          logoRef.current,
-          { fontSize: expandedLogoSize, letterSpacing: -1.5 },
-          0
-        )
+        .to(logoRef.current, { scale: 1, transformOrigin: "left center" }, 0)
         .to(navRef.current, { y: 0, scale: 1 }, 0)
         .to(contactRef.current, { scale: 1 }, 0);
     }
@@ -115,14 +110,10 @@ export default function Header() {
   }, [scrolled, mobileOpen]);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-
-=======
     const handleScroll = () => setScrolled(window.scrollY > 20);
->>>>>>> e213746bd729f1596bdded26694fe8cf60f3011c
     window.addEventListener("scroll", handleScroll);
+    handleScroll();
+
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -160,13 +151,18 @@ export default function Header() {
     pathname === basePath || pathname.startsWith(`${basePath}/`);
 
   return (
-    <header className={`firevy-header ${scrolled ? "scrolled" : ""}`}>
-      <div className="firevy-navbar">
-        <div className="firevy-brand" onClick={closeMenu}>
+    <header
+      className={`firevy-header ${scrolled ? "scrolled" : ""} ${
+        mobileOpen ? "menu-open" : ""
+      }`}
+      ref={headerRef}
+    >
+      <div className="firevy-navbar" ref={navbarRef}>
+        <div className="firevy-brand" ref={logoRef} onClick={closeMenu}>
           <Logo />
         </div>
 
-        <nav className="firevy-desktop-nav">
+        <nav className="firevy-desktop-nav" ref={navRef}>
           {headerNavigation.map((item, index) => (
             <div
               className={`firevy-nav-item ${active === index ? "active" : ""}`}
@@ -233,7 +229,6 @@ export default function Header() {
           </Link>
         </nav>
 
-<<<<<<< HEAD
         <button
           type="button"
           className="firevy-theme-toggle"
@@ -252,9 +247,6 @@ export default function Header() {
           ref={contactRef}
           onClick={closeMenu}
         >
-=======
-        <Link to="/contact" className="firevy-contact-btn" onClick={closeMenu}>
->>>>>>> e213746bd729f1596bdded26694fe8cf60f3011c
           Contact <ArrowUpRight size={17} />
         </Link>
 
@@ -262,7 +254,7 @@ export default function Header() {
           type="button"
           className="firevy-menu-btn"
           onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
         >
           {mobileOpen ? <X size={25} /> : <Menu size={25} />}
