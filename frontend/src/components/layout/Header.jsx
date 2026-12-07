@@ -1,16 +1,16 @@
+
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router";
 import { Menu, X, ChevronDown, ArrowUpRight } from "lucide-react";
 import { headerNavigation } from "../../data/navigation";
+import Logo from "../common/Logo";
 import "../../styles/Header.css";
 
-/**
- * Sticky site navigation header opening dedicated pages via react-router Link.
- */
 export default function Header() {
   const [active, setActive] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -41,9 +41,10 @@ export default function Header() {
   return (
     <header className={`firevy-header ${scrolled ? "scrolled" : ""}`}>
       <div className="firevy-navbar">
-        <Link to="/" className="firevy-logo" onClick={closeMenu}>
-          firevy<span>.</span>
-        </Link>
+
+        <div className="firevy-brand" onClick={closeMenu}>
+          <Logo />
+        </div>
 
         {/* DESKTOP NAVIGATION */}
         <nav className="firevy-desktop-nav">
@@ -60,7 +61,8 @@ export default function Header() {
                 to={item.basePath}
                 className={`firevy-nav-link ${
                   isSectionActive(item.basePath) ||
-                  (item.name === "Company" && pathname.startsWith("/company"))
+                  (item.name === "Company" &&
+                    pathname.startsWith("/company"))
                     ? "active"
                     : ""
                 }`}
@@ -118,7 +120,11 @@ export default function Header() {
         </nav>
 
         {/* CONTACT BUTTON */}
-        <Link to="/contact" className="firevy-contact-btn" onClick={closeMenu}>
+        <Link
+          to="/contact"
+          className="firevy-contact-btn"
+          onClick={closeMenu}
+        >
           Contact <ArrowUpRight size={17} />
         </Link>
 
@@ -128,6 +134,7 @@ export default function Header() {
           className="firevy-menu-btn"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
+          aria-expanded={mobileOpen}
         >
           {mobileOpen ? <X size={25} /> : <Menu size={25} />}
         </button>
@@ -140,7 +147,9 @@ export default function Header() {
             <button
               type="button"
               className="mobile-nav-title"
-              onClick={() => setActive(active === index ? null : index)}
+              onClick={() =>
+                setActive(active === index ? null : index)
+              }
             >
               {item.name}
 
@@ -164,15 +173,27 @@ export default function Header() {
           </div>
         ))}
 
-        <Link to="/work" className="mobile-direct-link" onClick={closeMenu}>
+        <Link
+          to="/work"
+          className="mobile-direct-link"
+          onClick={closeMenu}
+        >
           Our Work <ArrowUpRight size={17} />
         </Link>
 
-        <Link to="/about" className="mobile-direct-link" onClick={closeMenu}>
+        <Link
+          to="/about"
+          className="mobile-direct-link"
+          onClick={closeMenu}
+        >
           About Us <ArrowUpRight size={17} />
         </Link>
 
-        <Link to="/contact" className="mobile-contact-btn" onClick={closeMenu}>
+        <Link
+          to="/contact"
+          className="mobile-contact-btn"
+          onClick={closeMenu}
+        >
           Contact Us <ArrowUpRight size={18} />
         </Link>
       </div>

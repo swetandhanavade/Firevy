@@ -569,3 +569,86 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Firevy image logo */
+
+.firevy-brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.firevy-logo-link {
+  display: inline-flex;
+  align-items: center;
+  width: 190px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.firevy-logo-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 65px;
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .firevy-logo-link {
+    width: 145px;
+  }
+}
+
+
+/* Fix Firevy logo size and alignment */
+
+.firevy-logo-link {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  width: 175px !important;
+  height: 55px;
+  max-width: 175px !important;
+  flex: 0 0 175px;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.firevy-logo-image {
+  display: block !important;
+  width: 175px !important;
+  max-width: 175px !important;
+  height: auto !important;
+  max-height: 55px !important;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.firevy-navbar {
+  display: flex;
+  align-items: center;
+}
+
+.firevy-brand {
+  display: flex;
+  align-items: center;
+  flex: 0 0 175px;
+  width: 175px;
+  min-width: 175px;
+}
+
+@media (max-width: 768px) {
+  .firevy-logo-link,
+  .firevy-brand {
+    width: 140px !important;
+    max-width: 140px !important;
+    flex-basis: 140px;
+  }
+
+  .firevy-logo-image {
+    width: 140px !important;
+    max-width: 140px !important;
+  }
+}
