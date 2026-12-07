@@ -1,0 +1,386 @@
+
+/* =====================================
+   FIREVY DYNAMIC HERO ANIMATIONS
+===================================== */
+
+.firevy-animated-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Background glow */
+
+.firevy-animated-hero .hero-bg-glow {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: rgba(48, 126, 220, 0.10);
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: -1;
+  animation: heroGlowMove 9s ease-in-out infinite alternate;
+}
+
+.firevy-animated-hero .hero-bg-glow-one {
+  top: -150px;
+  right: 5%;
+}
+
+.firevy-animated-hero .hero-bg-glow-two {
+  bottom: -200px;
+  left: 10%;
+  animation-delay: 2s;
+}
+
+/* Animated background grid */
+
+.firevy-animated-hero .hero-grid {
+  animation: heroGridMove 18s linear infinite;
+}
+
+/* Text entrance */
+
+.firevy-animated-hero .hero-animate {
+  opacity: 0;
+  animation: heroTextReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.firevy-animated-hero .hero-delay-1 {
+  animation-delay: 0.15s;
+}
+
+.firevy-animated-hero .hero-delay-2 {
+  animation-delay: 0.35s;
+}
+
+.firevy-animated-hero .hero-delay-3 {
+  animation-delay: 0.55s;
+}
+
+.firevy-animated-hero .hero-delay-4 {
+  animation-delay: 0.75s;
+}
+
+.firevy-animated-hero .hero-delay-5 {
+  animation-delay: 0.95s;
+}
+
+/* Heading gradient animation */
+
+.firevy-animated-hero .hero-copy h1 span {
+  background: linear-gradient(
+    100deg,
+    #1769c2,
+    #48a4f5,
+    #1455a4,
+    #1769c2
+  );
+
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: heroGradient 5s linear infinite;
+}
+
+/* Visual orbit animations */
+
+.firevy-animated-hero .visual-orbit {
+  will-change: opacity, filter;
+}
+
+.firevy-animated-hero .orbit-one {
+  animation: heroOrbitGlow 4s ease-in-out infinite;
+}
+
+.firevy-animated-hero .orbit-two {
+  animation: heroOrbitGlow 4s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+/* Center core */
+
+.firevy-animated-hero .visual-core {
+  animation: heroCoreFloat 4s ease-in-out infinite;
+  will-change: translate;
+}
+
+.firevy-animated-hero .core-symbol {
+  animation: heroCorePulse 3s ease-in-out infinite;
+}
+
+.firevy-animated-hero .core-symbol span {
+  animation: heroDotPulse 1.5s ease-in-out infinite;
+}
+
+/* Floating cards */
+
+.firevy-animated-hero .float-card {
+  animation: heroCardFloat 4s ease-in-out infinite;
+  will-change: translate;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.firevy-animated-hero .card-bottom {
+  animation-delay: 1.5s;
+}
+
+.firevy-animated-hero .float-card:hover {
+  box-shadow: 0 18px 45px rgba(31, 105, 190, 0.18);
+  border-color: rgba(38, 123, 215, 0.4);
+}
+
+/* Particles */
+
+.firevy-animated-hero .hero-particle {
+  position: absolute;
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #3d91e8;
+  box-shadow: 0 0 18px rgba(61, 145, 232, 0.65);
+  pointer-events: none;
+}
+
+.firevy-animated-hero .particle-one {
+  top: 15%;
+  left: 28%;
+  animation: heroParticle 4s ease-in-out infinite;
+}
+
+.firevy-animated-hero .particle-two {
+  top: 72%;
+  left: 15%;
+  width: 6px;
+  height: 6px;
+  animation: heroParticle 5s ease-in-out infinite 1s;
+}
+
+.firevy-animated-hero .particle-three {
+  top: 25%;
+  right: 12%;
+  width: 7px;
+  height: 7px;
+  animation: heroParticle 4.5s ease-in-out infinite 0.5s;
+}
+
+.firevy-animated-hero .particle-four {
+  bottom: 15%;
+  right: 24%;
+  width: 5px;
+  height: 5px;
+  animation: heroParticle 5s ease-in-out infinite 2s;
+}
+
+/* Orbit pulse */
+
+.firevy-animated-hero .hero-orbit-pulse {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border: 1px solid rgba(51, 133, 220, 0.25);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  animation: heroRipple 3.5s ease-out infinite;
+  pointer-events: none;
+}
+
+/* Buttons */
+
+.firevy-animated-hero .hero-main-btn {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.firevy-animated-hero .hero-main-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(27, 105, 196, 0.25);
+}
+
+.firevy-animated-hero .hero-main-btn svg,
+.firevy-animated-hero .hero-explore-link svg {
+  transition: transform 0.3s ease;
+}
+
+.firevy-animated-hero .hero-main-btn:hover svg,
+.firevy-animated-hero .hero-explore-link:hover svg {
+  transform: translate(3px, -3px);
+}
+
+/* Bottom keywords */
+
+.firevy-animated-hero .hero-bottom {
+  animation: heroBottomReveal 1s ease 1.1s both;
+}
+
+/* =====================================
+   KEYFRAMES
+===================================== */
+
+@keyframes heroTextReveal {
+  from {
+    opacity: 0;
+    translate: 0 35px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes heroGradient {
+  to {
+    background-position: 250% center;
+  }
+}
+
+@keyframes heroGlowMove {
+  from {
+    translate: -25px 0;
+    scale: 0.9;
+    opacity: 0.6;
+  }
+
+  to {
+    translate: 35px 30px;
+    scale: 1.2;
+    opacity: 1;
+  }
+}
+
+@keyframes heroGridMove {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 80px 80px;
+  }
+}
+
+@keyframes heroOrbitGlow {
+  0%, 100% {
+    opacity: 0.45;
+    filter: drop-shadow(0 0 2px rgba(42, 123, 215, 0.15));
+  }
+
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 12px rgba(42, 123, 215, 0.35));
+  }
+}
+
+@keyframes heroCoreFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+@keyframes heroCorePulse {
+  0%, 100% {
+    scale: 1;
+  }
+
+  50% {
+    scale: 1.08;
+  }
+}
+
+@keyframes heroDotPulse {
+  0%, 100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes heroCardFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -13px;
+  }
+}
+
+@keyframes heroParticle {
+  0%, 100% {
+    translate: 0 0;
+    scale: 0.8;
+    opacity: 0.45;
+  }
+
+  50% {
+    translate: 12px -20px;
+    scale: 1.4;
+    opacity: 1;
+  }
+}
+
+@keyframes heroRipple {
+  0% {
+    scale: 0.75;
+    opacity: 0.7;
+  }
+
+  100% {
+    scale: 1.8;
+    opacity: 0;
+  }
+}
+
+@keyframes heroBottomReveal {
+  from {
+    opacity: 0;
+    translate: 0 15px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .firevy-animated-hero .hero-bg-glow {
+    width: 240px;
+    height: 240px;
+  }
+
+  .firevy-animated-hero .hero-particle {
+    width: 6px;
+    height: 6px;
+  }
+
+  .firevy-animated-hero .hero-orbit-pulse {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .firevy-animated-hero *,
+  .firevy-animated-hero *::before,
+  .firevy-animated-hero *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

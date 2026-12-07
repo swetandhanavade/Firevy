@@ -1107,6 +1107,60 @@
 }
 
 /* =========================================
+   DARK THEME SUPPORT (MATCHING SITE TOGGLE)
+   ========================================= */
+
+:root[data-theme="dark"] .about-page,
+:root[data-theme="dark"] .about-story-section,
+:root[data-theme="dark"] .about-team-section,
+:root[data-theme="dark"] .about-why-section,
+:root[data-theme="dark"] .about-cta-section {
+  background: var(--surface);
+}
+
+:root[data-theme="dark"] .about-page-hero {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-muted) 100%);
+}
+
+:root[data-theme="dark"] .about-hero-stamp,
+:root[data-theme="dark"] .story-visual-card,
+:root[data-theme="dark"] .approach-row.is-active,
+:root[data-theme="dark"] .approach-row-toggle,
+:root[data-theme="dark"] .testimonial-nav-btn,
+:root[data-theme="dark"] .testimonial-stage,
+:root[data-theme="dark"] .portrait-avatar-ring {
+  background: var(--surface-raised);
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .about-placeholder-block,
+:root[data-theme="dark"] .team-placeholder-note {
+  background: var(--surface-raised);
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .placeholder-badge,
+:root[data-theme="dark"] .approach-focus-tag,
+:root[data-theme="dark"] .testimonial-quote-icon {
+  background: #24374c;
+  border-color: #354e6b;
+}
+
+:root[data-theme="dark"] .story-visual-canvas,
+:root[data-theme="dark"] .team-portrait-placeholder {
+  background: var(--surface-muted);
+}
+
+:root[data-theme="dark"] .about-cta-panel {
+  background: linear-gradient(135deg, var(--surface-raised) 0%, #1f2e40 100%);
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .why-pillar:hover {
+  background: var(--surface-raised);
+}
+
+/* =========================================
    ACCESSIBILITY
    ========================================= */
 
