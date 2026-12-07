@@ -1,3 +1,4 @@
+import React from "react";
 import { ArrowUpRight } from "lucide-react";
 import SectionHead from "../common/SectionHead";
 import { processSteps } from "../../data/process";

@@ -2,6 +2,7 @@
   font-family: "DM Sans", sans-serif;
   color: #17283e;
   background: #fff;
+  color-scheme: light;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   --blue: #1768d5;
@@ -9,6 +10,45 @@
   --muted: #66768a;
   --line: #e5ebf2;
   --pale: #f5f8fc;
+  --surface: #fff;
+  --surface-raised: #fff;
+  --surface-muted: #f6f9fd;
+  --surface-subtle: #f3f7fc;
+  --text-subtle: #8290a1;
+  --header-surface: #fff;
+  --header-glass: rgba(255, 255, 255, 0.84);
+  --header-glass-border: rgba(23, 43, 69, 0.12);
+  --header-panel: #fff;
+  --header-panel-glass: rgba(255, 255, 255, 0.92);
+  --header-nav: #26384d;
+  --theme-button-hover: #f0f6fd;
+  --dropdown-bg: #fff;
+  --dropdown-link: #34465b;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  color: #e7edf5;
+  background: #121a24;
+  --blue: #75b1ff;
+  --navy: #e6edf6;
+  --muted: #aab8c8;
+  --line: #344253;
+  --pale: #1b2633;
+  --surface: #121a24;
+  --surface-raised: #1b2633;
+  --surface-muted: #18222e;
+  --surface-subtle: #202b38;
+  --text-subtle: #9aaabd;
+  --header-surface: #151e29;
+  --header-glass: rgba(21, 29, 39, 0.88);
+  --header-glass-border: rgba(214, 225, 238, 0.13);
+  --header-panel: #151e29;
+  --header-panel-glass: rgba(21, 29, 39, 0.96);
+  --header-nav: #d3deeb;
+  --theme-button-hover: #243344;
+  --dropdown-bg: #1b2633;
+  --dropdown-link: #d3deeb;
 }
 
 * {
@@ -22,6 +62,8 @@ html {
 
 body {
   margin: 0;
+  background: var(--surface);
+  color: var(--navy);
 }
 
 a {
@@ -1598,3 +1640,303 @@ p {
     display: none;
   }
 }
+
+<<<<<<< HEAD
+/* Dark theme: neutral ink surfaces with the existing blue brand accents. */
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .services-section,
+:root[data-theme="dark"] .contact-section {
+  background-color: var(--surface);
+}
+
+:root[data-theme="dark"] .header {
+  background: rgba(21, 30, 41, 0.94);
+  border-bottom-color: var(--line);
+}
+
+:root[data-theme="dark"] .logo,
+:root[data-theme="dark"] .nav-cta,
+:root[data-theme="dark"] .menu-btn {
+  color: var(--navy);
+}
+
+:root[data-theme="dark"] .nav a {
+  color: #c3cfdd;
+}
+
+:root[data-theme="dark"] .nav-cta {
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .nav-cta:hover {
+  background: var(--theme-button-hover);
+  border-color: #52749a;
+}
+
+:root[data-theme="dark"] .hero {
+  background: linear-gradient(115deg, #121a24 0%, #121a24 50%, #1a2634 100%);
+}
+
+:root[data-theme="dark"] .hero-grid {
+  background-image:
+    linear-gradient(#273748 1px, transparent 1px),
+    linear-gradient(90deg, #273748 1px, transparent 1px);
+}
+
+:root[data-theme="dark"] .hero-proof small,
+:root[data-theme="dark"] .float-card small,
+:root[data-theme="dark"] .dropdown-intro p,
+:root[data-theme="dark"] .dropdown-items a {
+  color: var(--muted);
+}
+
+:root[data-theme="dark"] .proof-avatars span {
+  border-color: #121a24;
+}
+
+:root[data-theme="dark"] .visual-orbit {
+  border-color: #344b63;
+}
+
+:root[data-theme="dark"] .visual-core {
+  background: linear-gradient(145deg, #202e3d, #172637);
+  border-color: #354d66;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.22);
+}
+
+:root[data-theme="dark"] .core-caption,
+:root[data-theme="dark"] .visual-tag {
+  color: #a4b9d1;
+}
+
+:root[data-theme="dark"] .float-card,
+:root[data-theme="dark"] .service-card,
+:root[data-theme="dark"] .project-card,
+:root[data-theme="dark"] .contact-form {
+  background: var(--surface-raised);
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .service-card:hover {
+  border-color: #55769b;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.22);
+}
+
+:root[data-theme="dark"] .service-icon,
+:root[data-theme="dark"] .contact-detail > span {
+  background: #24374c;
+}
+
+:root[data-theme="dark"] .service-number,
+:root[data-theme="dark"] .card-arrow {
+  color: #9aacc1;
+}
+
+:root[data-theme="dark"] .tag-list span {
+  color: #bdc9d7;
+  background: #263443;
+}
+
+:root[data-theme="dark"] .work-section,
+:root[data-theme="dark"] .process-section {
+  background: var(--surface-muted);
+}
+
+:root[data-theme="dark"] .project-info h3,
+:root[data-theme="dark"] .contact-detail a,
+:root[data-theme="dark"] .contact-detail b,
+:root[data-theme="dark"] .form-heading,
+:root[data-theme="dark"] .success-state h3,
+:root[data-theme="dark"] .footer-cta h3 {
+  color: var(--navy);
+}
+
+:root[data-theme="dark"] .project-info p,
+:root[data-theme="dark"] .about-body,
+:root[data-theme="dark"] .success-state p {
+  color: var(--muted);
+}
+
+:root[data-theme="dark"] .round-arrow,
+:root[data-theme="dark"] .socials a {
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .work-note,
+:root[data-theme="dark"] .process-grid,
+:root[data-theme="dark"] .process-item {
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .about-stamp {
+  background: var(--surface-raised);
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .about-stamp span,
+:root[data-theme="dark"] .about-values span {
+  color: #b1bfd0;
+}
+
+:root[data-theme="dark"] .industries-section {
+  background: #1a2837;
+}
+
+:root[data-theme="dark"] .industry-list > div {
+  color: #e0e8f2;
+}
+
+:root[data-theme="dark"] .contact-detail small,
+:root[data-theme="dark"] .contact-form label,
+:root[data-theme="dark"] .footer-col a {
+  color: #b4c1d0;
+}
+
+:root[data-theme="dark"] .contact-form input,
+:root[data-theme="dark"] .contact-form select,
+:root[data-theme="dark"] .contact-form textarea {
+  color: #e7edf5;
+  background: #141e29;
+  border-color: #3a4a5b;
+}
+
+:root[data-theme="dark"] .contact-form input::placeholder,
+:root[data-theme="dark"] .contact-form textarea::placeholder {
+  color: #8999ab;
+}
+
+:root[data-theme="dark"] .contact-form input:focus,
+:root[data-theme="dark"] .contact-form select:focus,
+:root[data-theme="dark"] .contact-form textarea:focus {
+  border-color: #6da8ed;
+  box-shadow: 0 0 0 3px rgba(76, 142, 216, 0.2);
+}
+
+:root[data-theme="dark"] .form-dot {
+  box-shadow: 0 0 0 5px #214239;
+}
+
+:root[data-theme="dark"] .success-icon {
+  background: #1d4439;
+  color: #69d6a8;
+}
+
+:root[data-theme="dark"] .success-state button {
+  color: #a9cfff;
+}
+
+:root[data-theme="dark"] .footer {
+  background: #18222e;
+  border-top-color: var(--line);
+}
+
+:root[data-theme="dark"] .socials a {
+  color: #bac7d6;
+}
+
+:root[data-theme="dark"] .footer-col b,
+:root[data-theme="dark"] .footer-cta > span,
+:root[data-theme="dark"] .footer-bottom {
+  color: #a1afc0;
+}
+
+:root[data-theme="dark"] .footer-cta {
+  background: #223246;
+}
+
+:root[data-theme="dark"] .footer-bottom {
+  border-top-color: var(--line);
+}
+
+:root[data-theme="dark"] .footer-bottom a {
+  color: #a9cfff;
+}
+
+:root[data-theme="dark"] .btn-primary,
+:root[data-theme="dark"] .firevy-contact-btn,
+:root[data-theme="dark"] .mobile-contact-btn {
+  background: #1768d5;
+  border-color: #1768d5;
+}
+
+:root[data-theme="dark"] .btn-primary:hover,
+:root[data-theme="dark"] .firevy-contact-btn:hover,
+:root[data-theme="dark"] .mobile-contact-btn:hover {
+  background: #1058bc;
+  border-color: #1058bc;
+}
+
+:root[data-theme="dark"] .round-arrow:hover {
+  color: #fff;
+}
+
+:root[data-theme="dark"] .hero-bottom {
+  border-top-color: var(--line);
+  color: #9aabbe;
+}
+=======
+/* Firevy Logo */
+
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo-image {
+  display: block;
+  width: 190px;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 680px) {
+  .logo-image {
+    width: 145px;
+  }
+}
+/* Firevy logo size fix - active Header */
+
+.header .nav-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.header .nav-wrap .firevy-logo-link {
+  display: inline-flex !important;
+  width: 155px !important;
+  min-width: 155px !important;
+  max-width: 155px !important;
+  height: 48px !important;
+  flex: 0 0 155px !important;
+  align-items: center;
+  overflow: hidden;
+}
+
+.header .nav-wrap .firevy-logo-image {
+  display: block !important;
+  width: 155px !important;
+  min-width: 155px !important;
+  max-width: 155px !important;
+  height: 48px !important;
+  max-height: 48px !important;
+  object-fit: contain !important;
+  object-position: left center;
+}
+
+@media (max-width: 768px) {
+  .header .nav-wrap .firevy-logo-link {
+    width: 125px !important;
+    min-width: 125px !important;
+    max-width: 125px !important;
+    flex-basis: 125px !important;
+  }
+
+  .header .nav-wrap .firevy-logo-image {
+    width: 125px !important;
+    min-width: 125px !important;
+    max-width: 125px !important;
+  }
+}
+>>>>>>> e213746bd729f1596bdded26694fe8cf60f3011c

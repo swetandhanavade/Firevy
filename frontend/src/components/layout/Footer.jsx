@@ -1,3 +1,5 @@
+import React from "react";
+import { Link } from "react-router";
 import { Linkedin, Instagram, Github, MoveUpRight } from "lucide-react";
 import Logo from "../common/Logo";
 import { services } from "../../data/services";
@@ -26,33 +28,33 @@ export default function Footer() {
               Meaningful progress.
             </p>
             <div className="socials">
-              <a href="#contact" aria-label="LinkedIn">
+              <Link to="/contact" aria-label="LinkedIn">
                 <Linkedin size={17} />
-              </a>
-              <a href="#contact" aria-label="Instagram">
+              </Link>
+              <Link to="/contact" aria-label="Instagram">
                 <Instagram size={17} />
-              </a>
-              <a href="#contact" aria-label="GitHub">
+              </Link>
+              <Link to="/contact" aria-label="GitHub">
                 <Github size={17} />
-              </a>
+              </Link>
             </div>
           </div>
 
           <div className="footer-col">
             <b>EXPLORE</b>
-            {navLinks.map(({ label, href }) => (
-              <a key={label} href={href}>
+            {navLinks.map(({ label, to }) => (
+              <Link key={label} to={to}>
                 {footerNavLabels[label] ?? label}
-              </a>
+              </Link>
             ))}
           </div>
 
           <div className="footer-col">
             <b>CAPABILITIES</b>
             {services.slice(0, 4).map((service) => (
-              <a key={service.n} href="#services">
+              <Link key={service.n} to="/services">
                 {service.title}
-              </a>
+              </Link>
             ))}
           </div>
 
@@ -63,16 +65,24 @@ export default function Footer() {
               <br />
               what's next.
             </h3>
-            <a href="#contact">
+            <Link to="/contact">
               Start a conversation <MoveUpRight size={17} />
-            </a>
+            </Link>
           </div>
         </div>
 
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Firevy. All rights reserved.</span>
           <span>Made with purpose.</span>
-          <a href="#home">Back to top ↑</a>
+          <a
+            href="#top"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+          >
+            Back to top ↑
+          </a>
         </div>
       </div>
     </footer>

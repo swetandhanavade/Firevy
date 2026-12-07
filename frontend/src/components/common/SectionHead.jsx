@@ -1,3 +1,5 @@
+import React from "react";
+
 /**
  * Reusable section heading with eyebrow label, title, and optional description.
  */

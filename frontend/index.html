@@ -6,6 +6,19 @@
     <meta name="theme-color" content="#ffffff" />
     <meta name="description" content="Firevy builds thoughtful digital products, software platforms and technology experiences for ambitious businesses." />
     <title>Firevy — Build what's next</title>
+    <script>
+      try {
+        if (localStorage.getItem("firevy-theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+          document.documentElement.style.colorScheme = "dark";
+          document
+            .querySelector('meta[name="theme-color"]')
+            .setAttribute("content", "#121a24");
+        }
+      } catch {
+        // The app defaults to light theme when browser storage is unavailable.
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">

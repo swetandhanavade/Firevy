@@ -1,3 +1,5 @@
+import React from "react";
+import { Link } from "react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import SectionHead from "../common/SectionHead";
 
@@ -51,9 +53,9 @@ export default function About() {
             complexity. No technology for technology's sake. Just focused
             collaboration and work that makes a difference.
           </p>
-          <a className="text-link" href="#contact">
+          <Link className="text-link" to="/contact">
             Get to know our approach <ArrowRight size={17} />
-          </a>
+          </Link>
           <div className="about-values">
             <div>
               <b>01</b>

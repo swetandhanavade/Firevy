@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { ArrowRight, ArrowUpRight, Check, Mail, MapPin } from "lucide-react";
 import SectionHead from "../common/SectionHead";
 import { services } from "../../data/services";
