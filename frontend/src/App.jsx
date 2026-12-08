@@ -63,11 +63,8 @@ export default function App() {
           {/* RESOURCES */}
           <Route path="/resources" element={<ResourcesPage />} />
           <Route path="/resources/:slug" element={<ResourcesPage />} />
-
-          <Route path="/company" element={<Navigate to="/company/about-firevy" replace />} />
-
           {/* COMPANY */}
-
+          <Route path="/company" element={<Navigate to="/company/about-firevy" replace />} />
           <Route path="/company/:slug" element={<CompanyPage />} />
 
           {/* CONTACT */}
