@@ -30,6 +30,7 @@ export default function App() {
           <Route path="/process" element={<ProcessPage />} />
           <Route path="/resources" element={<ResourcesPage />} />
           <Route path="/resources/:slug" element={<ResourcesPage />} />
+          <Route path="/company" element={<Navigate to="/company/about-firevy" replace />} />
           <Route path="/company/:slug" element={<CompanyPage />} />
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/contact" element={<ContactPage />} />

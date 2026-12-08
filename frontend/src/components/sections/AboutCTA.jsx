@@ -1,36 +1,42 @@
 import React from "react";
 import { Link } from "react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { aboutCtaContent } from "../../data/aboutData";
 
 /**
- * Section 7: Closing call-to-action linking directly to the /contact route.
+ * Section 7: MadeByShape-style closing CTA band ("Do you like what you see? /
+ * Let's build what's next") with pill CTA and lime icon circle.
  */
 export default function AboutCTA() {
   return (
-    <section className="section about-cta-section" id="about-cta">
-      <div className="container">
-        <div className="about-cta-panel">
-          <div className="about-cta-copy">
-            <div className="eyebrow">
-              <span className="eyebrow-line" />
-              LET&apos;S COLLABORATE
-            </div>
-            <h2>
-              Have an idea?
-              <br />
-              <span>Let&apos;s make it happen.</span>
-            </h2>
-            <p>Let&apos;s discuss your next digital project.</p>
-          </div>
+    <section className="ab-closing" id="about-cta">
+      <div className="ab-shell">
+        <div className="ab-label">
+          <span className="ab-dot" aria-hidden="true" />
+          {aboutCtaContent.eyebrow}
+        </div>
 
-          <div className="about-cta-actions">
-            <Link className="btn btn-primary" to="/contact">
-              Start a project <ArrowUpRight size={18} />
-            </Link>
-            <Link className="text-link about-cta-secondary" to="/contact">
-              Contact us <ArrowRight size={17} />
-            </Link>
-          </div>
+        <h2 className="ab-closing-title">
+          {aboutCtaContent.titleLines.map((line, index) => (
+            <span key={line}>
+              {line}
+              {index < aboutCtaContent.titleLines.length - 1 && <br />}
+            </span>
+          ))}
+        </h2>
+
+        <div className="ab-closing-actions">
+          <Link className="ab-pill-btn" to={aboutCtaContent.primaryAction.to}>
+            {aboutCtaContent.primaryAction.label}
+            <span className="ab-pill-icon" aria-hidden="true">
+              <ArrowUpRight size={15} />
+            </span>
+          </Link>
+
+          <Link className="ab-text-link" to={aboutCtaContent.secondaryAction.to}>
+            {aboutCtaContent.secondaryAction.label}
+            <ArrowRight size={16} />
+          </Link>
         </div>
       </div>
     </section>
