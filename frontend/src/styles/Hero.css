@@ -42,7 +42,14 @@
 .firevy-home button,
 .firevy-home blockquote,
 .firevy-home dt,
-.firevy-home dd {
+.firevy-home dd,
+.firevy-home strong,
+.firevy-home b,
+.firevy-home small,
+.firevy-home label,
+.firevy-home input,
+.firevy-home select,
+.firevy-home textarea {
   font-family: "Oldschool Grotesk", "DM Sans", sans-serif;
 }
 
@@ -1327,4 +1334,82 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+/* =========================================
+   LOWER LANDING SECTIONS — MATCHING OLDSCHOOL GROTESK TYPOGRAPHY
+   ========================================= */
+
+.hm-editorial-tail,
+.hm-editorial-tail h1,
+.hm-editorial-tail h2,
+.hm-editorial-tail h3,
+.hm-editorial-tail p,
+.hm-editorial-tail span,
+.hm-editorial-tail a,
+.hm-editorial-tail li,
+.hm-editorial-tail button,
+.hm-editorial-tail strong,
+.hm-editorial-tail b,
+.hm-editorial-tail small,
+.hm-editorial-tail label,
+.hm-editorial-tail input,
+.hm-editorial-tail select,
+.hm-editorial-tail textarea {
+  font-family: "Oldschool Grotesk", "DM Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hm-editorial-tail {
+  letter-spacing: -0.02em;
+}
+
+.hm-editorial-tail .section-head h2,
+.hm-editorial-tail .industries-wrap h2,
+.hm-editorial-tail .contact-hero-title {
+  font-family: "Oldschool Grotesk", "DM Sans", sans-serif;
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.hm-editorial-tail .about-big-type,
+.hm-editorial-tail .art-title {
+  font-family: "Oldschool Grotesk", "DM Sans", sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+}
+
+.hm-editorial-tail .service-card h3,
+.hm-editorial-tail .project-info h3,
+.hm-editorial-tail .process-item h3,
+.hm-editorial-tail .success-state h3,
+.hm-editorial-tail .about-stamp b {
+  font-family: "Oldschool Grotesk", "DM Sans", sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.hm-editorial-tail .section-head > p,
+.hm-editorial-tail .industries-wrap > div > p,
+.hm-editorial-tail .about-body,
+.hm-editorial-tail .contact-lead,
+.hm-editorial-tail .service-card p,
+.hm-editorial-tail .project-info p,
+.hm-editorial-tail .process-item p {
+  font-weight: 350;
+  letter-spacing: -0.015em;
+}
+
+.hm-editorial-tail .eyebrow,
+.hm-editorial-tail .contact-eyebrow,
+.hm-editorial-tail .project-category,
+.hm-editorial-tail .service-number,
+.hm-editorial-tail .process-number,
+.hm-editorial-tail .industry-list > div,
+.hm-editorial-tail .work-note a,
+.hm-editorial-tail .text-link,
+.hm-editorial-tail .form-submit {
+  font-family: "Oldschool Grotesk", "DM Sans", sans-serif;
+  font-weight: 500;
 }
