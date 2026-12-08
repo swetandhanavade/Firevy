@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
 import {
   Menu,
@@ -8,9 +8,14 @@ import {
   ArrowUpRight,
   Moon,
   Sun,
+  Sparkles,
 } from "lucide-react";
 
-import { headerNavigation } from "../../data/navigation";
+import {
+  headerNavigation,
+  aboutNavigation,
+} from "../../data/navigation";
+
 import Logo from "../common/Logo";
 import "../../styles/Header.css";
 
@@ -27,13 +32,12 @@ export default function Header() {
         "light"
       );
     } catch {
-      return document.documentElement.dataset.theme || "light";
+      return "light";
     }
   });
 
   const { pathname } = useLocation();
 
-  // Apply theme
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
@@ -41,7 +45,7 @@ export default function Header() {
     try {
       localStorage.setItem("firevy-theme", theme);
     } catch {
-      // Theme remains active for this page.
+      // Theme still works without local storage.
     }
 
     const themeColor = document.querySelector(
@@ -51,31 +55,34 @@ export default function Header() {
     if (themeColor) {
       themeColor.setAttribute(
         "content",
-        theme === "dark" ? "#111821" : "#ffffff"
+        theme === "dark" ? "#101426" : "#ffffff"
       );
     }
   }, [theme]);
 
-  // Header scroll effect
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 15);
     };
 
     handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
-    window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close menu when route changes
   useEffect(() => {
     setActive(null);
     setMobileOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
 
   const closeMenu = () => {
     setActive(null);
@@ -83,217 +90,320 @@ export default function Header() {
   };
 
   const toggleTheme = () => {
-    setTheme((currentTheme) =>
-      currentTheme === "dark" ? "light" : "dark"
+    setTheme((current) =>
+      current === "dark" ? "light" : "dark"
     );
+  };
+
+  const toggleDropdown = (name) => {
+    setActive((current) => current === name ? null : name);
   };
 
   const isSectionActive = (basePath) =>
     pathname === basePath || pathname.startsWith(`${basePath}/`);
 
-  return (
-    <header className={`firevy-header ${scrolled ? "scrolled" : ""}`}>
-      <div className="firevy-navbar">
-
-        {/* LOGO */}
-        <div className="firevy-brand" onClick={closeMenu}>
-          <Logo />
+  const renderDropdownPanel = (item) => (
+    <div
+      className={`firevy-dropdown ${
+        item.alignRight ? "dropdown-align-right" : ""
+      }`}
+    >
+      <div className="dropdown-intro">
+        <div className="dropdown-label">
+          <Sparkles size={13} />
+          EXPLORE FIREVY
         </div>
 
-        {/* DESKTOP NAVIGATION */}
-        <nav className="firevy-desktop-nav">
-          {headerNavigation.map((item, index) => (
-            <div
-              className={`firevy-nav-item ${
-                active === index ? "active" : ""
-              }`}
-              key={item.name}
-              onMouseEnter={() => setActive(index)}
-              onMouseLeave={() => setActive(null)}
-            >
-              <Link
-                to={item.basePath}
-                className={`firevy-nav-link ${
-                  isSectionActive(item.basePath) ||
-                  (item.name === "Company" &&
-                    pathname.startsWith("/company"))
-                    ? "active"
-                    : ""
-                }`}
-                onClick={closeMenu}
-              >
-                {item.name}
-                <ChevronDown size={15} />
-              </Link>
+        <h3>{item.name}</h3>
 
-              <div className="firevy-dropdown">
-                <div className="dropdown-intro">
-                  <span>EXPLORE FIREVY</span>
-                  <h3>{item.name}</h3>
-                  <p>
-                    Discover our ideas, capabilities and digital
-                    experiences.
-                  </p>
+        <p>
+          Discover our ideas, capabilities and digital experiences.
+        </p>
+
+        <Link to={item.basePath} onClick={closeMenu}>
+          Explore section <ArrowUpRight size={15} />
+        </Link>
+      </div>
+
+      <div className="dropdown-items">
+        {item.items.map(([label, to], index) => (
+          <Link
+            to={to}
+            key={label}
+            style={{ "--item-index": index }}
+            onClick={closeMenu}
+          >
+            <span className="dropdown-item-number">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+
+            <span>{label}</span>
+
+            <ArrowUpRight size={15} />
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+
+  return (
+    <>
+      <header
+        className={`firevy-header ${
+          scrolled ? "scrolled" : ""
+        } ${mobileOpen ? "menu-open" : ""}`}
+      >
+        <div className="firevy-navbar">
+          {/* BRAND */}
+          <Link
+            to="/"
+            className="firevy-brand"
+            onClick={closeMenu}
+            aria-label="Firevy home"
+          >
+            <Logo />
+          </Link>
+
+          {/* DESKTOP NAVIGATION */}
+          <nav className="firevy-desktop-nav" aria-label="Main navigation">
+            {headerNavigation.map((item) => (
+              <div
+                className={`firevy-nav-item ${
+                  active === item.name ? "active" : ""
+                }`}
+                key={item.name}
+                onMouseEnter={() => setActive(item.name)}
+                onMouseLeave={() => setActive(null)}
+              >
+                <div className="firevy-nav-trigger">
+                  <Link
+                    to={item.basePath}
+                    className={`firevy-nav-link ${
+                      isSectionActive(item.basePath) ? "active" : ""
+                    }`}
+                    onClick={closeMenu}
+                  >
+                    {item.name}
+                  </Link>
+
+                  <button
+                    type="button"
+                    className="firevy-nav-chevron"
+                    onClick={() => toggleDropdown(item.name)}
+                    aria-label={`Toggle ${item.name} menu`}
+                    aria-expanded={active === item.name}
+                  >
+                    <ChevronDown size={14} />
+                  </button>
                 </div>
 
-                <div className="dropdown-items">
-                  {item.items.map(([label, to], i) => (
-                    <Link
-                      to={to}
-                      key={label}
-                      style={{ "--i": i }}
-                      onClick={closeMenu}
-                    >
+                {renderDropdownPanel(item)}
+              </div>
+            ))}
+
+            <Link
+              to="/work"
+              className={`firevy-nav-link direct-link ${
+                isSectionActive("/work") ? "active" : ""
+              }`}
+              onClick={closeMenu}
+            >
+              Our Work
+            </Link>
+
+            {/* ABOUT */}
+            <div
+              className={`firevy-nav-item ${
+                active === aboutNavigation.name ? "active" : ""
+              }`}
+              onMouseEnter={() => setActive(aboutNavigation.name)}
+              onMouseLeave={() => setActive(null)}
+            >
+              <div className="firevy-nav-trigger">
+                <Link
+                  to={aboutNavigation.basePath}
+                  className={`firevy-nav-link ${
+                    isSectionActive("/about") ? "active" : ""
+                  }`}
+                  onClick={closeMenu}
+                >
+                  {aboutNavigation.name}
+                </Link>
+
+                <button
+                  type="button"
+                  className="firevy-nav-chevron"
+                  onClick={() => toggleDropdown(aboutNavigation.name)}
+                  aria-label="Toggle About menu"
+                  aria-expanded={active === aboutNavigation.name}
+                >
+                  <ChevronDown size={14} />
+                </button>
+              </div>
+
+              {renderDropdownPanel(aboutNavigation)}
+            </div>
+          </nav>
+
+          {/* RIGHT ACTIONS */}
+          <div className="firevy-header-actions">
+            <button
+              type="button"
+              className="firevy-theme-toggle"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${
+                theme === "dark" ? "light" : "dark"
+              } mode`}
+              aria-pressed={theme === "dark"}
+            >
+              {theme === "dark" ? (
+                <Sun size={18} />
+              ) : (
+                <Moon size={18} />
+              )}
+            </button>
+
+            <Link
+              to="/contact"
+              className="firevy-contact-btn"
+              onClick={closeMenu}
+            >
+              Let's Talk
+              <span>
+                <ArrowUpRight size={17} />
+              </span>
+            </Link>
+
+            <button
+              type="button"
+              className="firevy-menu-btn"
+              onClick={() => setMobileOpen((open) => !open)}
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+            >
+              {mobileOpen ? <X size={23} /> : <Menu size={23} />}
+            </button>
+          </div>
+        </div>
+
+        {/* MOBILE NAVIGATION */}
+        <div className={`firevy-mobile-nav ${mobileOpen ? "show" : ""}`}>
+          <div className="mobile-nav-inner">
+            <div className="mobile-nav-caption">
+              <span>MENU</span>
+              <span>EXPLORE FIREVY</span>
+            </div>
+
+            {headerNavigation.map((item, index) => (
+              <div className="mobile-nav-group" key={item.name}>
+                <button
+                  type="button"
+                  className="mobile-nav-title"
+                  onClick={() => toggleDropdown(item.name)}
+                  aria-expanded={active === item.name}
+                >
+                  <span className="mobile-nav-index">
+                    0{index + 1}
+                  </span>
+
+                  <span>{item.name}</span>
+
+                  <ChevronDown
+                    size={18}
+                    className={active === item.name ? "rotated" : ""}
+                  />
+                </button>
+
+                <div
+                  className={`mobile-submenu ${
+                    active === item.name ? "expanded" : ""
+                  }`}
+                >
+                  {item.items.map(([label, to]) => (
+                    <Link to={to} key={label} onClick={closeMenu}>
                       {label}
-                      <ArrowUpRight size={16} />
+                      <ArrowUpRight size={15} />
                     </Link>
                   ))}
                 </div>
               </div>
+            ))}
+
+            <Link
+              to="/work"
+              className="mobile-direct-link"
+              onClick={closeMenu}
+            >
+              <span className="mobile-nav-index">04</span>
+              Our Work
+              <ArrowUpRight size={18} />
+            </Link>
+
+            <div className="mobile-nav-group">
+              <button
+                type="button"
+                className="mobile-nav-title"
+                onClick={() => toggleDropdown(aboutNavigation.name)}
+                aria-expanded={active === aboutNavigation.name}
+              >
+                <span className="mobile-nav-index">05</span>
+                <span>{aboutNavigation.name}</span>
+                <ChevronDown
+                  size={18}
+                  className={
+                    active === aboutNavigation.name ? "rotated" : ""
+                  }
+                />
+              </button>
+
+              <div
+                className={`mobile-submenu ${
+                  active === aboutNavigation.name ? "expanded" : ""
+                }`}
+              >
+                {aboutNavigation.items.map(([label, to]) => (
+                  <Link to={to} key={label} onClick={closeMenu}>
+                    {label}
+                    <ArrowUpRight size={15} />
+                  </Link>
+                ))}
+              </div>
             </div>
-          ))}
 
-          <Link
-            to="/work"
-            className={`firevy-nav-link direct-link ${
-              isSectionActive("/work") ? "active" : ""
-            }`}
-            onClick={closeMenu}
-          >
-            Our Work
-          </Link>
+            <Link
+              to="/contact"
+              className="mobile-contact-btn"
+              onClick={closeMenu}
+            >
+              Start a project
+              <ArrowUpRight size={19} />
+            </Link>
 
-          <Link
-            to="/about"
-            className={`firevy-nav-link direct-link ${
-              pathname === "/about" ? "active" : ""
-            }`}
-            onClick={closeMenu}
-          >
-            About Us
-          </Link>
-        </nav>
-
-        {/* THEME TOGGLE */}
-        <button
-          type="button"
-          className="firevy-theme-toggle"
-          onClick={toggleTheme}
-          aria-label={`Switch to ${
-            theme === "dark" ? "light" : "dark"
-          } mode`}
-          aria-pressed={theme === "dark"}
-          title={`Switch to ${
-            theme === "dark" ? "light" : "dark"
-          } mode`}
-        >
-          {theme === "dark" ? (
-            <Sun size={19} />
-          ) : (
-            <Moon size={19} />
-          )}
-        </button>
-
-        {/* CONTACT BUTTON */}
-        <Link
-          to="/contact"
-          className="firevy-contact-btn"
-          onClick={closeMenu}
-        >
-          Contact <ArrowUpRight size={17} />
-        </Link>
-
-        {/* MOBILE MENU BUTTON */}
-        <button
-          type="button"
-          className="firevy-menu-btn"
-          onClick={() => setMobileOpen((open) => !open)}
-          aria-label="Toggle menu"
-          aria-expanded={mobileOpen}
-        >
-          {mobileOpen ? <X size={25} /> : <Menu size={25} />}
-        </button>
-      </div>
-
-      {/* MOBILE NAVIGATION */}
-      <div
-        className={`firevy-mobile-nav ${
-          mobileOpen ? "show" : ""
-        }`}
-      >
-        {headerNavigation.map((item, index) => (
-          <div className="mobile-nav-group" key={item.name}>
             <button
               type="button"
-              className="mobile-nav-title"
-              onClick={() =>
-                setActive(active === index ? null : index)
-              }
+              className="mobile-theme-button"
+              onClick={toggleTheme}
             >
-              {item.name}
-
-              <ChevronDown
-                size={18}
-                className={active === index ? "rotated" : ""}
-              />
+              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+              {theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
             </button>
 
-            <div
-              className={`mobile-submenu ${
-                active === index ? "expanded" : ""
-              }`}
-            >
-              {item.items.map(([label, to]) => (
-                <Link
-                  to={to}
-                  key={label}
-                  onClick={closeMenu}
-                >
-                  {label}
-                </Link>
-              ))}
+            <div className="mobile-nav-footer">
+              <span>CREATIVE THINKING. SMART TECHNOLOGY.</span>
+              <span>© FIREVY</span>
             </div>
           </div>
-        ))}
+        </div>
+      </header>
 
-        <Link
-          to="/work"
-          className="mobile-direct-link"
-          onClick={closeMenu}
-        >
-          Our Work <ArrowUpRight size={17} />
-        </Link>
-
-        <Link
-          to="/about"
-          className="mobile-direct-link"
-          onClick={closeMenu}
-        >
-          About Us <ArrowUpRight size={17} />
-        </Link>
-
-        <Link
-          to="/contact"
-          className="mobile-contact-btn"
-          onClick={closeMenu}
-        >
-          Contact Us <ArrowUpRight size={18} />
-        </Link>
-
-        {/* MOBILE THEME TOGGLE */}
+      {mobileOpen && (
         <button
           type="button"
-          className="firevy-theme-toggle"
-          onClick={toggleTheme}
-        >
-          {theme === "dark" ? (
-            <Sun size={19} />
-          ) : (
-            <Moon size={19} />
-          )}
-          {theme === "dark" ? "Light Mode" : "Dark Mode"}
-        </button>
-      </div>
-    </header>
+          className="firevy-mobile-backdrop"
+          onClick={closeMenu}
+          aria-label="Close navigation menu"
+        />
+      )}
+    </>
   );
 }
