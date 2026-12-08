@@ -12,7 +12,12 @@ export default function ServicesExpertise() {
   return (
     <div className="sp-expertise">
       {expertiseGroups.map((group) => (
-        <section className="sp-group" id={group.id} key={group.id}>
+        <section
+          className="sp-group"
+          id={group.id}
+          key={group.id}
+          aria-label={group.name}
+        >
           <div className="sp-shell">
             <div className="sp-rule" aria-hidden="true" />
 
