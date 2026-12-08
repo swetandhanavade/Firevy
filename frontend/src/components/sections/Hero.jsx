@@ -811,7 +811,7 @@ export default function Hero() {
                     }
                     aria-label="Previous client review"
                   >
-                    <ArrowUpRight size={15} className="mbs-flip-left" />
+                    <ArrowLeft size={15} />
                   </button>
                   <span className="mbs-review-count">
                     {String(activeReview + 1).padStart(2, "0")} /{" "}
@@ -825,7 +825,7 @@ export default function Hero() {
                     }
                     aria-label="Next client review"
                   >
-                    <ArrowUpRight size={15} />
+                    <ArrowRight size={15} />
                   </button>
                 </div>
               </div>
