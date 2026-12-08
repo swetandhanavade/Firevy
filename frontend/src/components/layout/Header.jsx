@@ -38,6 +38,7 @@ export default function Header() {
 
   const { pathname } = useLocation();
 
+  // THEME MANAGEMENT
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
@@ -60,22 +61,30 @@ export default function Header() {
     }
   }, [theme]);
 
+  // SCROLL POPUP NAVBAR
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 15);
     };
 
     handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
+  // CLOSE MENU WHEN ROUTE CHANGES
   useEffect(() => {
     setActive(null);
     setMobileOpen(false);
   }, [pathname]);
 
+  // PREVENT BACKGROUND SCROLL ON MOBILE
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
 
@@ -96,12 +105,21 @@ export default function Header() {
   };
 
   const toggleDropdown = (name) => {
-    setActive((current) => current === name ? null : name);
+    setActive((current) =>
+      current === name ? null : name
+    );
   };
 
-  const isSectionActive = (basePath) =>
-    pathname === basePath || pathname.startsWith(`${basePath}/`);
+  const isSectionActive = (basePath) => {
+    if (!basePath) return false;
 
+    return (
+      pathname === basePath ||
+      pathname.startsWith(`${basePath}/`)
+    );
+  };
+
+  // DESKTOP DROPDOWN
   const renderDropdownPanel = (item) => (
     <div
       className={`firevy-dropdown ${
@@ -117,16 +135,18 @@ export default function Header() {
         <h3>{item.name}</h3>
 
         <p>
-          Discover our ideas, capabilities and digital experiences.
+          Discover our ideas, capabilities and digital
+          experiences.
         </p>
 
-        <Link to={item.basePath} onClick={closeMenu}>
-          Explore section <ArrowUpRight size={15} />
+        <Link to={item.basePath || "/"} onClick={closeMenu}>
+          Explore section
+          <ArrowUpRight size={15} />
         </Link>
       </div>
 
       <div className="dropdown-items">
-        {item.items.map(([label, to], index) => (
+        {(item.items || []).map(([label, to], index) => (
           <Link
             to={to}
             key={label}
@@ -165,8 +185,11 @@ export default function Header() {
           </Link>
 
           {/* DESKTOP NAVIGATION */}
-          <nav className="firevy-desktop-nav" aria-label="Main navigation">
-            {headerNavigation.map((item) => (
+          <nav
+            className="firevy-desktop-nav"
+            aria-label="Main navigation"
+          >
+            {(headerNavigation || []).map((item) => (
               <div
                 className={`firevy-nav-item ${
                   active === item.name ? "active" : ""
@@ -179,7 +202,9 @@ export default function Header() {
                   <Link
                     to={item.basePath}
                     className={`firevy-nav-link ${
-                      isSectionActive(item.basePath) ? "active" : ""
+                      isSectionActive(item.basePath)
+                        ? "active"
+                        : ""
                     }`}
                     onClick={closeMenu}
                   >
@@ -201,6 +226,7 @@ export default function Header() {
               </div>
             ))}
 
+            {/* OUR WORK */}
             <Link
               to="/work"
               className={`firevy-nav-link direct-link ${
@@ -216,7 +242,10 @@ export default function Header() {
               className={`firevy-nav-item ${
                 active === aboutNavigation.name ? "active" : ""
               }`}
-              onMouseEnter={() => setActive(aboutNavigation.name)}
+              key="about-navigation"
+              onMouseEnter={() =>
+                setActive(aboutNavigation.name)
+              }
               onMouseLeave={() => setActive(null)}
             >
               <div className="firevy-nav-trigger">
@@ -233,9 +262,13 @@ export default function Header() {
                 <button
                   type="button"
                   className="firevy-nav-chevron"
-                  onClick={() => toggleDropdown(aboutNavigation.name)}
+                  onClick={() =>
+                    toggleDropdown(aboutNavigation.name)
+                  }
                   aria-label="Toggle About menu"
-                  aria-expanded={active === aboutNavigation.name}
+                  aria-expanded={
+                    active === aboutNavigation.name
+                  }
                 >
                   <ChevronDown size={14} />
                 </button>
@@ -269,33 +302,50 @@ export default function Header() {
               onClick={closeMenu}
             >
               Let's Talk
+
               <span>
                 <ArrowUpRight size={17} />
               </span>
             </Link>
 
+            {/* MOBILE MENU BUTTON */}
             <button
               type="button"
               className="firevy-menu-btn"
-              onClick={() => setMobileOpen((open) => !open)}
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              onClick={() =>
+                setMobileOpen((open) => !open)
+              }
+              aria-label={
+                mobileOpen ? "Close menu" : "Open menu"
+              }
               aria-expanded={mobileOpen}
             >
-              {mobileOpen ? <X size={23} /> : <Menu size={23} />}
+              {mobileOpen ? (
+                <X size={23} />
+              ) : (
+                <Menu size={23} />
+              )}
             </button>
           </div>
         </div>
 
         {/* MOBILE NAVIGATION */}
-        <div className={`firevy-mobile-nav ${mobileOpen ? "show" : ""}`}>
+        <div
+          className={`firevy-mobile-nav ${
+            mobileOpen ? "show" : ""
+          }`}
+        >
           <div className="mobile-nav-inner">
             <div className="mobile-nav-caption">
               <span>MENU</span>
               <span>EXPLORE FIREVY</span>
             </div>
 
-            {headerNavigation.map((item, index) => (
-              <div className="mobile-nav-group" key={item.name}>
+            {(headerNavigation || []).map((item, index) => (
+              <div
+                className="mobile-nav-group"
+                key={item.name}
+              >
                 <button
                   type="button"
                   className="mobile-nav-title"
@@ -303,14 +353,16 @@ export default function Header() {
                   aria-expanded={active === item.name}
                 >
                   <span className="mobile-nav-index">
-                    0{index + 1}
+                    {String(index + 1).padStart(2, "0")}
                   </span>
 
                   <span>{item.name}</span>
 
                   <ChevronDown
                     size={18}
-                    className={active === item.name ? "rotated" : ""}
+                    className={
+                      active === item.name ? "rotated" : ""
+                    }
                   />
                 </button>
 
@@ -319,8 +371,12 @@ export default function Header() {
                     active === item.name ? "expanded" : ""
                   }`}
                 >
-                  {item.items.map(([label, to]) => (
-                    <Link to={to} key={label} onClick={closeMenu}>
+                  {(item.items || []).map(([label, to]) => (
+                    <Link
+                      to={to}
+                      key={label}
+                      onClick={closeMenu}
+                    >
                       {label}
                       <ArrowUpRight size={15} />
                     </Link>
@@ -329,6 +385,7 @@ export default function Header() {
               </div>
             ))}
 
+            {/* OUR WORK */}
             <Link
               to="/work"
               className="mobile-direct-link"
@@ -339,37 +396,55 @@ export default function Header() {
               <ArrowUpRight size={18} />
             </Link>
 
+            {/* ABOUT */}
             <div className="mobile-nav-group">
               <button
                 type="button"
                 className="mobile-nav-title"
-                onClick={() => toggleDropdown(aboutNavigation.name)}
-                aria-expanded={active === aboutNavigation.name}
+                onClick={() =>
+                  toggleDropdown(aboutNavigation.name)
+                }
+                aria-expanded={
+                  active === aboutNavigation.name
+                }
               >
                 <span className="mobile-nav-index">05</span>
+
                 <span>{aboutNavigation.name}</span>
+
                 <ChevronDown
                   size={18}
                   className={
-                    active === aboutNavigation.name ? "rotated" : ""
+                    active === aboutNavigation.name
+                      ? "rotated"
+                      : ""
                   }
                 />
               </button>
 
               <div
                 className={`mobile-submenu ${
-                  active === aboutNavigation.name ? "expanded" : ""
+                  active === aboutNavigation.name
+                    ? "expanded"
+                    : ""
                 }`}
               >
-                {aboutNavigation.items.map(([label, to]) => (
-                  <Link to={to} key={label} onClick={closeMenu}>
-                    {label}
-                    <ArrowUpRight size={15} />
-                  </Link>
-                ))}
+                {(aboutNavigation.items || []).map(
+                  ([label, to]) => (
+                    <Link
+                      to={to}
+                      key={label}
+                      onClick={closeMenu}
+                    >
+                      {label}
+                      <ArrowUpRight size={15} />
+                    </Link>
+                  )
+                )}
               </div>
             </div>
 
+            {/* MOBILE CONTACT */}
             <Link
               to="/contact"
               className="mobile-contact-btn"
@@ -379,23 +454,35 @@ export default function Header() {
               <ArrowUpRight size={19} />
             </Link>
 
+            {/* MOBILE THEME */}
             <button
               type="button"
               className="mobile-theme-button"
               onClick={toggleTheme}
             >
-              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-              {theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+              {theme === "dark" ? (
+                <Sun size={18} />
+              ) : (
+                <Moon size={18} />
+              )}
+
+              {theme === "dark"
+                ? "Switch to Light Mode"
+                : "Switch to Dark Mode"}
             </button>
 
             <div className="mobile-nav-footer">
-              <span>CREATIVE THINKING. SMART TECHNOLOGY.</span>
+              <span>
+                CREATIVE THINKING. SMART TECHNOLOGY.
+              </span>
+
               <span>© FIREVY</span>
             </div>
           </div>
         </div>
       </header>
 
+      {/* MOBILE BACKDROP */}
       {mobileOpen && (
         <button
           type="button"
