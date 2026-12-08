@@ -1439,10 +1439,16 @@ p {
 }
 
 /* Footer */
+.footer,
+.footer * {
+  font-family: "Oldschool Grotesk", "DM Sans", sans-serif;
+}
+
 .footer {
   background: #f3f7fc;
   border-top: 1px solid #e5edf5;
   padding: 65px 0 22px;
+  letter-spacing: -0.02em;
 }
 
 .footer-main {
@@ -1510,8 +1516,8 @@ p {
 }
 
 .footer-cta h3 {
-  font: 800 28px / 1.1 "Oldschool Grotesk", "DM Sans", sans-serif;
-  letter-spacing: -1px;
+  font: 400 32px / 1.04 "Oldschool Grotesk", "DM Sans", sans-serif;
+  letter-spacing: -0.04em;
   color: var(--navy);
   margin: 14px 0;
 }

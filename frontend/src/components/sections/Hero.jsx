@@ -1,88 +1,120 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import {
+  ArrowRight,
   ArrowUpRight,
   Code2,
-  Sparkles,
-  Layers3,
-  Zap,
-  Database,
-  Globe2,
-  Smartphone,
-  CheckCircle2,
-  MoveDown,
+  Minus,
   Palette,
-  ShoppingBag,
-  Search,
-  Play,
-  MousePointer2,
-  Cpu,
+  Plus,
+  Quote,
   Rocket,
+  Search,
+  ShoppingBag,
+  Smartphone,
+  Sparkles,
 } from "lucide-react";
-
-
+import { motion } from "framer-motion";
 import "../../styles/Hero.css";
 
+const heroPrinciples = [
+  { number: "01", label: "Ideas into impact" },
+  { number: "02", label: "Creative minds" },
+  { number: "03", label: "Real results" },
+];
 
 const brands = [
-  { name: "Google", Icon: null, color: "#4285F4" },
-  { name: "Microsoft", Icon: null, color: "#5E5E5E" },
-  { name: "Amazon", Icon: null, color: "#232F3E" },
-  { name: "Meta", Icon: null, color: "#0866FF" },
-  { name: "Adobe", Icon: null, color: "#FF0000" },
-  { name: "IBM", Icon: null, color: "#052FAD" },
-  { name: "NVIDIA", Icon: null, color: "#76B900" },
-  { name: "Oracle", Icon: null, color: "#F80000" },
-  { name: "Salesforce", Icon: null, color: "#00A1E0" },
+  { name: "Google" },
+  { name: "Microsoft" },
+  { name: "Amazon" },
+  { name: "Meta" },
+  { name: "Adobe" },
+  { name: "IBM" },
+  { name: "NVIDIA" },
+  { name: "Oracle" },
+  { name: "Salesforce" },
+];
+
+const whoWeAreNotes = [
+  {
+    label: "Strategy first",
+    value: "Every decision starts with your business goals.",
+  },
+  {
+    label: "Design that connects",
+    value: "Thoughtful experiences made for real people.",
+  },
+  {
+    label: "Technology that scales",
+    value: "Flexible digital foundations for future growth.",
+  },
 ];
 
 const services = [
   {
     number: "01",
+    slug: "custom-software",
     icon: Code2,
     title: "Web Development",
-    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85",
-    description: "Fast, scalable and high-performing websites built to turn visitors into customers.",
+    image:
+      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85",
+    description:
+      "Fast, scalable and high-performing websites built to turn visitors into customers.",
     tags: ["React", "Node.js", "Next.js"],
   },
   {
     number: "02",
+    slug: "web-mobile-apps",
     icon: Smartphone,
     title: "App Development",
-    image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=85",
-    description: "Powerful mobile experiences designed around your users and business goals.",
+    image:
+      "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=85",
+    description:
+      "Powerful mobile experiences designed around your users and business goals.",
     tags: ["Mobile Apps", "Cross Platform"],
   },
   {
     number: "03",
+    slug: "product-ux-design",
     icon: Palette,
     title: "UI/UX Design",
-    image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=900&q=85",
-    description: "Beautiful, intuitive digital experiences that make every interaction feel effortless.",
+    image:
+      "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=900&q=85",
+    description:
+      "Beautiful, intuitive digital experiences that make every interaction feel effortless.",
     tags: ["Product Design", "Prototyping"],
   },
   {
     number: "04",
+    slug: "custom-software",
     icon: ShoppingBag,
     title: "E-Commerce",
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=85",
-    description: "Conversion-focused online stores that make shopping simple and seamless.",
+    image:
+      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=85",
+    description:
+      "Conversion-focused online stores that make shopping simple and seamless.",
     tags: ["Online Stores", "Payments"],
   },
   {
     number: "05",
+    slug: "technical-seo",
     icon: Search,
     title: "Digital Growth",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85",
-    description: "Smart digital strategies that improve visibility, reach and business growth.",
+    image:
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85",
+    description:
+      "Smart digital strategies that improve visibility, reach and business growth.",
     tags: ["SEO", "Marketing"],
   },
   {
     number: "06",
+    slug: "ai-automation",
     icon: Sparkles,
     title: "AI Solutions",
-    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=85",
-    description: "Practical AI-powered tools that automate workflows and unlock new possibilities.",
+    image:
+      "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=85",
+    description:
+      "Practical AI-powered tools that automate workflows and unlock new possibilities.",
     tags: ["Automation", "AI"],
   },
 ];
@@ -92,22 +124,28 @@ const projects = [
     number: "01",
     category: "Brand Experience",
     title: "Digital experiences that inspire",
-    description: "A modern digital presence built to make brands stand out.",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85",
+    description:
+      "A modern digital presence built to make brands stand out.",
+    image:
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85",
   },
   {
     number: "02",
     category: "E-Commerce",
     title: "Shopping made effortless",
-    description: "A seamless shopping experience focused on simplicity and speed.",
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=85",
+    description:
+      "A seamless shopping experience focused on simplicity and speed.",
+    image:
+      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=85",
   },
   {
     number: "03",
     category: "Web Application",
     title: "Technology with purpose",
-    description: "A scalable platform designed to solve real business challenges.",
-    image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=85",
+    description:
+      "A scalable platform designed to solve real business challenges.",
+    image:
+      "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=85",
   },
 ];
 
@@ -115,69 +153,55 @@ const processSteps = [
   {
     number: "01",
     title: "Discover",
-    image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85",
-    description: "We understand your business, audience and goals before planning the right solution.",
+    summary:
+      "We understand your business, audience and goals before planning the right solution.",
+    detail:
+      "Every engagement begins with clarity—mapping user needs, constraints, and measurable outcomes so we solve the right problem.",
+    focus: "Discovery & Strategy",
     icon: Search,
   },
   {
     number: "02",
     title: "Design",
-    image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=900&q=85",
-    description: "We create thoughtful interfaces and experiences that bring your ideas to life.",
+    summary:
+      "We create thoughtful interfaces and experiences that bring your ideas to life.",
+    detail:
+      "Structured wireframes, design systems, and prototypes ensure every interaction feels clear, consistent, and effortless.",
+    focus: "UX & Visual Craft",
     icon: Palette,
   },
   {
     number: "03",
     title: "Develop",
-    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85",
-    description: "Our team builds scalable, responsive and reliable digital products.",
+    summary:
+      "Our team builds scalable, responsive and reliable digital products.",
+    detail:
+      "Modern React, Node.js, cloud, and mobile engineering backed by thorough testing and security best practices.",
+    focus: "Engineering & Quality",
     icon: Code2,
   },
   {
     number: "04",
     title: "Deliver",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=85",
-    description: "We launch, test and optimize your product for long-term success.",
+    summary:
+      "We launch, test and optimize your product for long-term success.",
+    detail:
+      "Launch is the start of real-world learning—we stay engaged to refine performance and support your next stage of growth.",
+    focus: "Launch & Evolution",
     icon: Rocket,
   },
 ];
 
 const industries = [
-  "Technology", "Healthcare", "E-Commerce", "Education",
-  "Finance", "Real Estate", "Travel", "Startups",
+  "Technology",
+  "Healthcare",
+  "E-Commerce",
+  "Education",
+  "Finance",
+  "Real Estate",
+  "Travel",
+  "Startups",
 ];
-
-function MagneticLink({ children, to, className = "" }) {
-  const linkRef = useRef(null);
-
-  const handleMove = (event) => {
-    if (window.matchMedia("(pointer: coarse)").matches) return;
-
-    const rect = linkRef.current.getBoundingClientRect();
-    const x = event.clientX - rect.left - rect.width / 2;
-    const y = event.clientY - rect.top - rect.height / 2;
-
-    linkRef.current.style.transform = `translate(${x * 0.12}px, ${y * 0.12}px)`;
-  };
-
-  const resetMove = () => {
-    if (linkRef.current) {
-      linkRef.current.style.transform = "translate(0, 0)";
-    }
-  };
-
-  return (
-    <Link
-      ref={linkRef}
-      to={to}
-      className={`magnetic-link ${className}`}
-      onMouseMove={handleMove}
-      onMouseLeave={resetMove}
-    >
-      {children}
-    </Link>
-  );
-}
 
 function Counter({ value, suffix = "", label }) {
   const ref = useRef(null);
@@ -188,8 +212,6 @@ function Counter({ value, suffix = "", label }) {
     if (!element) return;
 
     let animationFrame;
-    let observer;
-
     const animate = () => {
       const duration = 1400;
       const start = performance.now();
@@ -197,7 +219,6 @@ function Counter({ value, suffix = "", label }) {
       const update = (now) => {
         const progress = Math.min((now - start) / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 4);
-
         setCount(Math.floor(eased * value));
 
         if (progress < 1) {
@@ -208,566 +229,589 @@ function Counter({ value, suffix = "", label }) {
       animationFrame = requestAnimationFrame(update);
     };
 
-    observer = new IntersectionObserver(
+    const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           animate();
           observer.disconnect();
         }
       },
-      { threshold: 0.5 }
+      { threshold: 0.4 }
     );
 
     observer.observe(element);
 
     return () => {
-      observer?.disconnect();
+      observer.disconnect();
       cancelAnimationFrame(animationFrame);
     };
   }, [value]);
 
   return (
-    <div className="counter-item">
-      <strong ref={ref}>{count}{suffix}</strong>
+    <div className="hm-metric-item">
+      <strong ref={ref}>
+        {count}
+        {suffix}
+      </strong>
       <span>{label}</span>
     </div>
   );
 }
 
+function HomeLabel({ children }) {
+  return (
+    <div className="hm-label">
+      <span className="hm-dot" aria-hidden="true" />
+      {children}
+    </div>
+  );
+}
+
 export default function Hero() {
-  const heroRef = useRef(null);
-  const [cursor, setCursor] = useState({ x: 0, y: 0 });
-
-  useEffect(() => {
-    const elements = document.querySelectorAll(".hero-reveal");
-
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    elements.forEach((element) => revealObserver.observe(element));
-
-    const handleMouseMove = (event) => {
-      if (!heroRef.current) return;
-
-      const rect = heroRef.current.getBoundingClientRect();
-
-      setCursor({
-        x: event.clientX - rect.left,
-        y: event.clientY - rect.top,
-      });
-
-      if (window.matchMedia("(pointer: coarse)").matches) return;
-
-      const x = (event.clientX / window.innerWidth - 0.5) * 12;
-      const y = (event.clientY / window.innerHeight - 0.5) * 12;
-
-      heroRef.current.style.setProperty("--parallax-x", `${x}px`);
-      heroRef.current.style.setProperty("--parallax-y", `${y}px`);
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-
-    return () => {
-      revealObserver.disconnect();
-      window.removeEventListener("mousemove", handleMouseMove);
-    };
-  }, []);
+  const [activeStep, setActiveStep] = useState(0);
 
   return (
     <main className="firevy-home">
-      <section className="hero-section" id="home" ref={heroRef}>
-        <div className="hero-grid-bg" />
-        <div className="hero-glow hero-glow-one" />
-        <div className="hero-glow hero-glow-two" />
+      {/* SECTION 1: HERO & STUDIO SHOWCASE (AboutHero layout) */}
+      <section className="hm-hero" id="home">
+        <div className="hm-shell">
+          <HomeLabel>Digital innovation studio</HomeLabel>
 
-        <div
-          className="hero-cursor-glow"
-          style={{ left: cursor.x, top: cursor.y }}
-        />
-
-        <div className="hero-container">
-          <div className="hero-content">
-            <div className="hero-status hero-reveal">
-              <span className="status-dot" />
-              <span>Digital innovation studio</span>
-              <ArrowUpRight size={14} />
-            </div>
-
-            <h1 className="hero-title hero-reveal">
-              Build what's next.
+          <motion.h1
+            className="hm-hero-title"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <span>
+              Build what&rsquo;s next.
               <br />
-              <span>Make it matter.</span>
-            </h1>
+            </span>
+            <span>Make it matter.</span>
+          </motion.h1>
 
-            <p className="hero-description hero-reveal">
-              We design and develop digital experiences that help ambitious
-              brands grow, connect and lead in a changing world.
-            </p>
-
-            <div className="hero-actions hero-reveal">
-              <MagneticLink to="/contact" className="primary-button">
-                Start a project <ArrowUpRight size={18} />
-              </MagneticLink>
-
-              <MagneticLink to="/work" className="secondary-button">
-                <span className="play-icon">
-                  <Play size={13} fill="currentColor" />
-                </span>
-                Explore our work
-              </MagneticLink>
+          <div className="hm-hero-split">
+            <div className="hm-hero-principles" aria-label="Studio principles">
+              {heroPrinciples.map((item) => (
+                <div className="hm-principle-item" key={item.number}>
+                  <span className="hm-principle-num">{item.number}</span>
+                  <span aria-hidden="true">/</span>
+                  <span className="hm-principle-label">{item.label}</span>
+                </div>
+              ))}
             </div>
 
-            <div className="hero-trust hero-reveal">
-              <div className="trust-avatars">
-                <span>F</span><span>D</span><span>W</span><span>+</span>
+            <motion.div
+              className="hm-hero-lead-col"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.55,
+                delay: 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
+              <p className="hm-hero-lead">
+                We design and develop digital experiences that help ambitious
+                brands grow, connect and lead in a changing world.
+              </p>
+              <p className="hm-hero-body">
+                Firevy is an independent digital innovation studio bringing
+                strategy, creative thinking, and dependable engineering together
+                for products built to last.
+              </p>
+
+              <div className="hm-hero-actions">
+                <Link className="hm-pill-btn" to="/contact">
+                  Start a project
+                  <span className="hm-pill-icon" aria-hidden="true">
+                    <ArrowUpRight size={15} />
+                  </span>
+                </Link>
+
+                <Link className="hm-text-link" to="/work">
+                  Explore our work
+                  <ArrowRight size={16} />
+                </Link>
               </div>
-              <div>
-                <strong>Ideas into impact</strong>
-                <small>Creative minds. Real results.</small>
-              </div>
-            </div>
+            </motion.div>
           </div>
 
-          <div className="hero-visual hero-reveal">
-            <div className="hero-showcase">
-              <div className="showcase-image showcase-image-main">
-                <img
-                  src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=90"
-                  alt="A modern digital workspace with a laptop"
-                  loading="eager"
-                />
-              </div>
+          <motion.div
+            className="hm-showcase-frame"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.6,
+              delay: 0.14,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+            <img
+              src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=90"
+              alt="Modern digital workspace"
+              className="hm-showcase-img"
+              loading="eager"
+            />
+            <div className="hm-showcase-grid" aria-hidden="true" />
+            <div className="hm-showcase-glow" aria-hidden="true" />
 
-              <div className="showcase-image showcase-image-secondary">
-                <img
-                  src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85"
-                  alt="A creative team collaborating"
-                  loading="lazy"
-                />
+            <div className="hm-showcase-top">
+              <span className="hm-showcase-tag">
+                <i aria-hidden="true" />
+                01 / DIGITAL INNOVATION
+              </span>
+              <div className="hm-showcase-pills">
+                <span>Design × Technology</span>
+                <span>Creative Thinking</span>
+                <span>Smart Technology</span>
+                <span>Independent Studio</span>
               </div>
+            </div>
 
-              <div className="showcase-stamp">
+            <div className="hm-showcase-bottom">
+              <h2 className="hm-showcase-statement">Ideas into impact.</h2>
+              <div className="hm-showcase-stamp" aria-hidden="true">
                 <span>FIREVY</span>
-                <strong>Ideas into<br />impact.</strong>
-                <ArrowUpRight size={22} />
-              </div>
-
-              <div className="floating-card floating-card-top">
-                <div className="floating-icon"><Layers3 size={18} /></div>
-                <div>
-                  <strong>Creative thinking</strong>
-                  <span>Ideas without limits</span>
-                </div>
-                <CheckCircle2 size={17} className="floating-check" />
-              </div>
-
-              <div className="floating-card floating-card-bottom">
-                <div className="floating-icon purple-icon"><Cpu size={18} /></div>
-                <div>
-                  <strong>Smart technology</strong>
-                  <span>Built for what's next</span>
-                </div>
-                <span className="live-pill">LIVE</span>
-              </div>
-
-              <div className="showcase-caption">
-                <span>01 / DIGITAL INNOVATION</span>
-                <span>DESIGN × TECHNOLOGY</span>
+                <b>
+                  Built for
+                  <br />
+                  what&rsquo;s next
+                </b>
               </div>
             </div>
-          </div>
-        </div>
-
-        <div className="hero-bottom">
-          <div className="hero-scroll">
-            <MoveDown size={16} />
-            <span>Scroll to explore</span>
-          </div>
-          <div className="hero-bottom-right">
-            <span>INDEPENDENT DIGITAL STUDIO</span>
-            <span className="bottom-line" />
-          </div>
+          </motion.div>
         </div>
       </section>
 
-
-      <section className="brand-section">
-        <div className="brand-heading hero-reveal">
-          <div className="section-eyebrow"><span>OUR ECOSYSTEM</span></div>
-          <h2>Technology that moves <span>business forward.</span></h2>
-          <p>
-            Exploring the platforms and technology shaping today's digital
-            experiences.
-          </p>
+      {/* ECOSYSTEM MARQUEE */}
+      <div className="hm-shell">
+        <div className="hm-marquee-wrap" aria-label="Our technology ecosystem">
+          <div className="hm-marquee-track">
+            {[0, 1].map((dupIndex) => (
+              <div
+                className="hm-marquee-group"
+                key={dupIndex}
+                aria-hidden={dupIndex === 1}
+              >
+                {brands.map((brand) => (
+                  <span
+                    className="hm-marquee-item"
+                    key={`${dupIndex}-${brand.name}`}
+                  >
+                    {brand.name}
+                    <i className="hm-marquee-dot" aria-hidden="true" />
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
+      </div>
 
-        <div className="brand-track">
-          <div className="brand-content">
-            {[...brands, ...brands].map((brand, index) => {
-              const BrandIcon = brand.Icon;
+      {/* SECTION 2: WHO WE ARE & COUNTERS (OurStory layout) */}
+      <section className="hm-story" id="who-we-are">
+        <div className="hm-shell">
+          <div className="hm-rule" aria-hidden="true" />
 
-              return (
-                <div
-                  className="brand-card"
-                  key={`${brand.name}-${index}`}
-                  aria-hidden={index >= brands.length}
-                >
-                  <div className="brand-logo-wrap">
-                    {BrandIcon ? (
-                      <BrandIcon
-                        className="brand-logo"
-                        style={{ color: brand.color }}
-                        aria-hidden="true"
-                      />
-                    ) : (
-                      <span
-                        className="brand-logo adobe-logo brand-text-logo"
-                        style={{ color: brand.color }}
-                        aria-hidden="true"
-                      >
-                        {brand.name === "Microsoft" ? "MS" : brand.name === "Salesforce" ? "SF" : brand.name.slice(0, 2).toUpperCase()}
-                      </span>
-                    )}
+          <div className="hm-story-grid">
+            <aside className="hm-story-aside">
+              <HomeLabel>01 / Who we are</HomeLabel>
+
+              <h2 className="hm-story-heading">
+                Technology should
+                <br />
+                work for people.
+              </h2>
+
+              <dl className="hm-meta-list">
+                {whoWeAreNotes.map((note) => (
+                  <div className="hm-meta-row" key={note.label}>
+                    <dt>{note.label}</dt>
+                    <dd>{note.value}</dd>
                   </div>
-                  <span className="brand-name">{brand.name}</span>
-                  <span className="brand-arrow"><ArrowUpRight size={16} /></span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+                ))}
+              </dl>
+            </aside>
 
-      <section className="intro-section section-padding">
-        <div className="section-container intro-grid">
-          <div className="section-eyebrow hero-reveal">
-            <span>01</span><span>WHO WE ARE</span>
-          </div>
-          <div className="intro-main">
-            <h2 className="intro-heading hero-reveal">
-              We turn ambitious ideas into{" "}
-              <span>extraordinary digital realities.</span>
-            </h2>
-            <div className="intro-bottom hero-reveal">
-              <p>
+            <motion.div
+              className="hm-story-main"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <p className="hm-story-lead">
+                We turn ambitious ideas into extraordinary digital realities.
+              </p>
+              <p className="hm-story-copy">
                 Firevy is a digital innovation studio bringing strategy,
                 creativity and technology together. We partner with businesses
                 to build meaningful digital products and memorable experiences.
               </p>
-              <Link to="/about" className="text-link">
-                More about us <ArrowUpRight size={19} />
-              </Link>
-            </div>
+
+              <div className="hm-story-note-box">
+                <span className="hm-placeholder-pill">
+                  A creative partnership
+                </span>
+                <p>
+                  Great digital work starts with understanding people. We
+                  combine creative thinking, purposeful design and modern
+                  technology to create solutions that move businesses forward.
+                </p>
+              </div>
+
+              <div>
+                <Link to="/about" className="hm-text-link">
+                  More about us <ArrowUpRight size={16} />
+                </Link>
+              </div>
+
+              <div className="hm-metrics-row" aria-label="Studio highlights">
+                <Counter value={25} suffix="+" label="Projects delivered" />
+                <Counter value={15} suffix="+" label="Happy clients" />
+                <Counter value={5} suffix="+" label="Years of learning" />
+                <Counter value={100} suffix="%" label="Creative commitment" />
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      <section className="stats-section">
-        <div className="section-container stats-grid">
-          <Counter value={25} suffix="+" label="Projects delivered" />
-          <Counter value={15} suffix="+" label="Happy clients" />
-          <Counter value={5} suffix="+" label="Years of learning" />
-          <Counter value={100} suffix="%" label="Creative commitment" />
-        </div>
-      </section>
+      {/* SECTION 3: WHAT WE DO (Services grid) */}
+      <section className="hm-band" id="services">
+        <div className="hm-shell">
+          <div className="hm-rule" aria-hidden="true" />
 
-      <section className="services-section section-padding" id="services">
-        <div className="section-container">
-          <div className="section-heading-row hero-reveal">
+          <HomeLabel>02 / What we do</HomeLabel>
+          <h2 className="hm-giant-word">Services</h2>
+
+          <div className="hm-section-head">
             <div>
-              <div className="section-eyebrow">
-                <span>02</span><span>WHAT WE DO</span>
-              </div>
-              <h2 className="section-title">
-                Digital solutions.<br /><span>Real-world impact.</span>
-              </h2>
+              <h3 className="hm-section-title">
+                Digital solutions.
+                <br />
+                Real-world impact.
+              </h3>
+              <p className="hm-section-desc">
+                Strategy, design, engineering, and practical AI brought together
+                for modern digital products.
+              </p>
             </div>
-            <Link to="/services" className="text-link heading-link">
-              View all services <ArrowUpRight size={19} />
+
+            <Link to="/services" className="hm-text-link">
+              View all services <ArrowUpRight size={16} />
             </Link>
           </div>
 
-          <div className="services-grid">
-            {services.map((service) => {
+          <div className="hm-card-grid-3">
+            {services.map((service, index) => {
               const Icon = service.icon;
               return (
-                <article className="service-card hero-reveal" key={service.number}>
-                  <div className="service-image">
-                    <img src={service.image} alt={service.title} loading="lazy" />
-                    <span className="service-image-number">{service.number}</span>
-                    <span className="service-image-icon"><Icon size={22} /></span>
+                <motion.article
+                  className="hm-service-card"
+                  key={service.number}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.4, delay: (index % 3) * 0.04 }}
+                >
+                  <div className="hm-service-media">
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      loading="lazy"
+                    />
+                    <span className="hm-media-badge">{service.number}</span>
+                    <span className="hm-media-icon" aria-hidden="true">
+                      <Icon size={18} />
+                    </span>
                   </div>
-                  <h3>{service.title}</h3>
-                  <p>{service.description}</p>
-                  <div className="service-tags">
-                    {service.tags.map((tag) => <span key={tag}>{tag}</span>)}
+
+                  <div className="hm-service-body">
+                    <h3>{service.title}</h3>
+                    <p>{service.description}</p>
+
+                    <div className="hm-card-tags">
+                      {service.tags.map((tag) => (
+                        <span className="hm-focus-chip" key={tag}>
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="hm-card-foot">
+                      <Link
+                        to={`/services/${service.slug}`}
+                        className="hm-text-link"
+                        aria-label={`Explore ${service.title}`}
+                      >
+                        Explore {service.title} <ArrowUpRight size={15} />
+                      </Link>
+                    </div>
                   </div>
-                  <Link to="/services" aria-label={`Explore ${service.title}`}>
-                    <ArrowUpRight size={20} />
-                  </Link>
-                </article>
+                </motion.article>
               );
             })}
           </div>
         </div>
       </section>
 
-      <section className="about-section section-padding">
-        <div className="section-container about-grid">
-          <div className="about-visual hero-reveal">
-            <div className="about-image-wrap">
-              <img
-                src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85"
-                alt="Creative team collaborating"
-                loading="lazy"
-              />
-            </div>
-            <div className="about-floating">
-              <Sparkles size={21} /><span>Ideas meet innovation.</span>
-            </div>
-            <div className="about-number">
-              <strong>F.</strong><span>FIREVY STUDIO</span>
-            </div>
-          </div>
+      {/* SECTION 4: SELECTED WORK (OurTeam rollover portrait layout) */}
+      <section className="hm-band" id="work">
+        <div className="hm-shell">
+          <div className="hm-rule" aria-hidden="true" />
 
-          <div className="about-content">
-            <div className="section-eyebrow hero-reveal">
-              <span>03</span><span>WHY FIREVY</span>
+          <HomeLabel>03 / Selected work</HomeLabel>
+
+          <div className="hm-section-head" style={{ marginTop: 0 }}>
+            <div>
+              <h2 className="hm-section-title">
+                Made with purpose.
+                <br />
+                Built to stand out.
+              </h2>
+              <p className="hm-section-desc">
+                A look at digital experiences engineered for clarity, speed, and
+                lasting business value.
+              </p>
             </div>
-            <h2 className="section-title hero-reveal">
-              More than a service.<br /><span>A creative partnership.</span>
-            </h2>
-            <p className="about-description hero-reveal">
-              Great digital work starts with understanding people. We combine
-              creative thinking, purposeful design and modern technology to
-              create solutions that move businesses forward.
-            </p>
-            <div className="about-points">
-              <div className="about-point hero-reveal">
-                <span><CheckCircle2 size={18} /></span>
-                <div>
-                  <strong>Strategy first</strong>
-                  <p>Every decision starts with your business goals.</p>
-                </div>
-              </div>
-              <div className="about-point hero-reveal">
-                <span><CheckCircle2 size={18} /></span>
-                <div>
-                  <strong>Design that connects</strong>
-                  <p>Thoughtful experiences made for real people.</p>
-                </div>
-              </div>
-              <div className="about-point hero-reveal">
-                <span><CheckCircle2 size={18} /></span>
-                <div>
-                  <strong>Technology that scales</strong>
-                  <p>Flexible digital foundations for future growth.</p>
-                </div>
-              </div>
-            </div>
-            <Link to="/about" className="text-link hero-reveal">
-              Discover our approach <ArrowUpRight size={19} />
+
+            <Link to="/work" className="hm-text-link">
+              Explore projects <ArrowUpRight size={16} />
             </Link>
           </div>
-        </div>
-      </section>
 
-      
-<section className="work-section section-padding" id="work">
-  <div className="section-container">
-    <div className="section-heading-row hero-reveal">
-      <div>
-        <div className="section-eyebrow">
-          <span>04</span>
-          <span>SELECTED WORK</span>
-        </div>
-
-        <h2 className="section-title">
-          Made with purpose.
-          <br />
-          <span>Built to stand out.</span>
-        </h2>
-      </div>
-
-      <Link to="/work" className="text-link heading-link">
-        Explore projects <ArrowUpRight size={19} />
-      </Link>
-    </div>
-
-    <div className="projects-editorial-grid">
-      {projects.slice(0, 3).map((project, index) => (
-        <Link
-          to="/work"
-          className={`editorial-project hero-reveal ${
-            index === 1 ? "editorial-project-offset" : ""
-          }`}
-          key={project.number}
-        >
-          <div className="editorial-project-image">
-            <img
-              src={project.image}
-              alt={project.title}
-              loading="lazy"
-            />
-
-            <div className="editorial-image-overlay">
-              <span className="editorial-image-category">
-                {project.category}
-              </span>
-
-              <h3 className="editorial-image-title">
-                {project.title}
-              </h3>
-            </div>
-
-            <span className="editorial-project-arrow">
-              <ArrowUpRight size={25} />
-            </span>
-          </div>
-
-          <div className="editorial-project-info">
-            <div>
-              <span className="editorial-project-label">
-                PROJECT {project.number}
-              </span>
-              <p>{project.description}</p>
-            </div>
-
-            <span className="editorial-project-category">
-              {project.category}
-            </span>
-          </div>
-        </Link>
-      ))}
-    </div>
-
-    <div className="projects-bottom-link">
-      <Link to="/work" className="text-link">
-        View all projects <ArrowUpRight size={19} />
-      </Link>
-    </div>
-  </div>
-</section>
-
-
-      <section className="process-section section-padding">
-        <div className="section-container">
-          <div className="section-eyebrow hero-reveal">
-            <span>05</span><span>HOW WE WORK</span>
-          </div>
-          <div className="process-heading-row">
-            <h2 className="section-title hero-reveal">
-              A clear process.<br /><span>Better outcomes.</span>
-            </h2>
-            <p className="process-intro hero-reveal">
-              From the first conversation to the final launch, we keep the
-              process collaborative, transparent and focused on results.
-            </p>
-          </div>
-          <div className="process-grid">
-            {processSteps.map((step) => {
-              const Icon = step.icon;
-              return (
-                <div className="process-card hero-reveal" key={step.number}>
-                  <div className="process-image">
-                    <img src={step.image} alt={`${step.title} process`} loading="lazy" />
+          <div className="hm-card-grid-3">
+            {projects.map((project, index) => (
+              <motion.article
+                className="hm-work-card"
+                key={project.number}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: index * 0.05 }}
+              >
+                <Link to="/work" className="hm-work-wrap">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="hm-work-img"
+                    loading="lazy"
+                  />
+                  <div className="hm-work-top">
+                    <span className="hm-work-cat">{project.category}</span>
+                    <span className="hm-media-badge" style={{ position: "static" }}>
+                      {project.number}
+                    </span>
                   </div>
-                  <div className="process-top">
-                    <span>{step.number}</span><Icon size={25} />
+                  <div className="hm-work-rollover">
+                    <p>{project.description}</p>
                   </div>
-                  <h3>{step.title}</h3>
-                  <p>{step.description}</p>
-                  <div className="process-line" />
+                </Link>
+
+                <div className="hm-work-meta">
+                  <div>
+                    <h3>{project.title}</h3>
+                    <span>Project {project.number}</span>
+                  </div>
+                  <Link
+                    to="/work"
+                    className="hm-text-link"
+                    style={{ padding: "4px 0" }}
+                    aria-label={`View ${project.title}`}
+                  >
+                    <ArrowUpRight size={16} />
+                  </Link>
                 </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section className="industries-section section-padding">
-        <div className="section-container industries-grid">
-          <div>
-            <div className="section-eyebrow hero-reveal">
-              <span>06</span><span>WHO WE HELP</span>
-            </div>
-            <h2 className="section-title hero-reveal">
-              Different industries.<br /><span>One shared ambition.</span>
-            </h2>
-            <p className="industries-description hero-reveal">
-              We work with ambitious teams across industries to turn complex
-              challenges into clear digital opportunities.
-            </p>
-          </div>
-          <div className="industry-list">
-            {industries.map((industry, index) => (
-              <div className="industry-item hero-reveal" key={industry}>
-                <span className="industry-number">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <strong>{industry}</strong>
-                <ArrowUpRight size={19} />
-              </div>
+              </motion.article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="testimonial-section section-padding">
-        <div className="section-container">
-          <div className="testimonial-card hero-reveal">
-            <div className="section-eyebrow">
-              <span>07</span><span>A SHARED VISION</span>
+      {/* SECTION 5: HOW WE WORK (OurApproach layout) */}
+      <section className="hm-approach" id="how-we-work">
+        <div className="hm-shell">
+          <div className="hm-rule" aria-hidden="true" />
+
+          <HomeLabel>04 / How we work</HomeLabel>
+          <h2 className="hm-giant-word">Process</h2>
+
+          <div className="hm-approach-body">
+            <div className="hm-approach-intro">
+              <h3 className="hm-approach-desc">
+                A clear process. Better outcomes.
+              </h3>
+              <p className="hm-approach-sub">
+                From the first conversation to the final launch, we keep the
+                process collaborative, transparent and focused on results.
+              </p>
+              <Link className="hm-pill-btn" to="/process">
+                Discover our process
+                <span className="hm-pill-icon" aria-hidden="true">
+                  <ArrowUpRight size={15} />
+                </span>
+              </Link>
             </div>
-            <div className="quote-mark">“</div>
-            <blockquote>
-              Great things happen when creative thinking meets purposeful
-              technology. Let's build something meaningful together.
-            </blockquote>
-            <div className="testimonial-bottom">
-              <div>
-                <strong>THE FIREVY APPROACH</strong>
-                <span>Think boldly. Build thoughtfully.</span>
-              </div>
-              <div className="testimonial-symbol"><Sparkles size={27} /></div>
+
+            <div className="hm-approach-list" role="list">
+              {processSteps.map((step, index) => {
+                const isOpen = activeStep === index;
+                return (
+                  <motion.div
+                    key={step.number}
+                    role="listitem"
+                    className={`hm-approach-row ${isOpen ? "is-active" : ""}`}
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.4, delay: index * 0.04 }}
+                  >
+                    <button
+                      type="button"
+                      className="hm-approach-trigger"
+                      onClick={() => setActiveStep(isOpen ? -1 : index)}
+                      aria-expanded={isOpen}
+                    >
+                      <span className="hm-approach-num">{step.number}</span>
+                      <div className="hm-approach-heading">
+                        <h3>{step.title}</h3>
+                        <p>{step.summary}</p>
+                      </div>
+                      <span className="hm-approach-toggle" aria-hidden="true">
+                        {isOpen ? <Minus size={15} /> : <Plus size={15} />}
+                      </span>
+                    </button>
+
+                    <div className="hm-approach-panel">
+                      <div className="hm-approach-panel-inner">
+                        <p>{step.detail}</p>
+                        <span className="hm-focus-chip">{step.focus}</span>
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
 
-      <section className="contact-section section-padding" id="contact">
-        <div className="section-container">
-          <div className="contact-card hero-reveal">
-            <div className="contact-orb contact-orb-one" />
-            <div className="contact-orb contact-orb-two" />
-            <div className="contact-content">
-              <div className="section-eyebrow">
-                <span>08</span><span>LET'S CREATE SOMETHING</span>
-              </div>
-              <h2>Your next big idea<br /><span>starts here.</span></h2>
-              <p>
-                Have a challenge, an idea or a vision? Let's turn it into
-                something extraordinary.
+      {/* SECTION 6: WHO WE HELP (WhyFirevy layout) */}
+      <section className="hm-why" id="industries">
+        <div className="hm-shell">
+          <div className="hm-rule" aria-hidden="true" />
+
+          <div className="hm-why-grid">
+            <div className="hm-why-lead">
+              <HomeLabel>05 / Who we help</HomeLabel>
+              <h2 className="hm-section-title">
+                Different industries.
+                <br />
+                One shared ambition.
+              </h2>
+              <p className="hm-why-sub">
+                We work with ambitious teams across industries to turn complex
+                challenges into clear digital opportunities.
               </p>
-              <Link to="/contact" className="contact-button">
-                Let's talk <ArrowUpRight size={20} />
-              </Link>
+
+              <div className="hm-why-commitment">
+                <span>
+                  <span className="hm-dot" aria-hidden="true" />
+                  Our commitment
+                </span>
+                <p>
+                  No unnecessary complexity. No technology for technology&rsquo;s
+                  sake. Just focused collaboration and work that makes a
+                  difference.
+                </p>
+              </div>
             </div>
-            <div className="contact-decoration">
-              <div className="contact-ring ring-one" />
-              <div className="contact-ring ring-two" />
-              <div className="contact-ring ring-three" />
-              <div className="contact-center"><MousePointer2 size={35} /></div>
+
+            <div className="hm-why-cards">
+              {industries.map((industry, index) => (
+                <motion.div
+                  key={industry}
+                  className="hm-why-card"
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.4, delay: index * 0.03 }}
+                >
+                  <div className="hm-why-card-left">
+                    <span className="hm-why-num">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <h3>{industry}</h3>
+                  </div>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </motion.div>
+              ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 7: SHARED VISION (Testimonials layout) */}
+      <section className="hm-testimonials" id="shared-vision">
+        <div className="hm-shell">
+          <div className="hm-testimonials-grid">
+            <div className="hm-testimonials-intro">
+              <HomeLabel>06 / A shared vision</HomeLabel>
+              <h2>Think boldly. Build thoughtfully.</h2>
+              <p>
+                Purposeful design and dependable engineering working side by
+                side from day one.
+              </p>
+            </div>
+
+            <div className="hm-testimonial-card">
+              <div className="hm-testimonial-top">
+                <span className="hm-quote-badge" aria-hidden="true">
+                  <Quote size={17} />
+                </span>
+                <span className="hm-testimonial-tag">THE FIREVY APPROACH</span>
+              </div>
+
+              <blockquote className="hm-testimonial-quote">
+                &ldquo;Great things happen when creative thinking meets
+                purposeful technology. Let&rsquo;s build something meaningful
+                together.&rdquo;
+              </blockquote>
+
+              <div className="hm-testimonial-author">
+                <strong>Firevy.Co Studio</strong>
+                <span>Think boldly. Build thoughtfully.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 8: CLOSING CTA (AboutCTA layout) */}
+      <section className="hm-closing" id="contact">
+        <div className="hm-shell">
+          <HomeLabel>07 / Let&rsquo;s create something</HomeLabel>
+
+          <h2 className="hm-closing-title">
+            Your next big idea
+            <br />
+            starts here
+          </h2>
+
+          <div className="hm-closing-actions">
+            <Link className="hm-pill-btn" to="/contact">
+              Let&rsquo;s talk
+              <span className="hm-pill-icon" aria-hidden="true">
+                <ArrowUpRight size={15} />
+              </span>
+            </Link>
+
+            <Link className="hm-text-link" to="/portfolio">
+              Explore our portfolio
+              <ArrowRight size={16} />
+            </Link>
           </div>
         </div>
       </section>
