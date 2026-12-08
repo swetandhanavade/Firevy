@@ -1,81 +1,102 @@
 import React from "react";
 import { UserRound } from "lucide-react";
 import { motion } from "framer-motion";
-import SectionHead from "../common/SectionHead";
 import { teamMembers } from "../../data/aboutData";
 
 /**
- * Section 4: Editorial team showcase with verified photo support and
- * clearly marked editable placeholders.
+ * Section 4: MadeByShape-style team portrait grid with grayscale-to-color
+ * hover transitions and interactive bio rollover cards.
  */
 export default function OurTeam() {
   return (
-    <section className="section about-team-section" id="our-team">
-      <div className="container">
-        <div className="about-team-header">
-          <SectionHead
-            eyebrow="OUR TEAM"
-            title={
-              <>
-                Thoughtful teams.
-                <br />
-                <span>Practical outcomes.</span>
-              </>
-            }
-            desc="The designers, engineers, and problem-solvers working together to turn ideas into dependable digital products."
-          />
-          <div className="team-placeholder-note">
-            <span className="placeholder-badge">TEAM DIRECTORY PLACEHOLDER</span>
+    <section className="ab-team" id="our-team">
+      <div className="ab-shell">
+        <div className="ab-rule" aria-hidden="true" />
+
+        <div className="ab-team-head">
+          <div>
+            <div className="ab-label">
+              <span className="ab-dot" aria-hidden="true" />
+              Meet the team
+            </div>
+            <h2 className="ab-section-title">
+              Thoughtful teams.
+              <br />
+              Practical outcomes.
+            </h2>
+            <p className="ab-team-desc">
+              The designers, engineers, and problem-solvers working directly
+              with clients—no production lines or gatekeepers.
+            </p>
+          </div>
+
+          <div className="ab-team-note">
+            <span className="ab-placeholder-pill">Leadership &amp; leads</span>
             <p>
-              Replace the placeholder entries in{" "}
-              <code>src/data/aboutData.js</code> with verified team photographs,
-              names, and designations.
+              Teamwork is the only way we work—meet the co-founders and team
+              leads driving delivery across Firevy.Co.
             </p>
           </div>
         </div>
 
-        <div className="about-team-grid">
+        <div className="ab-team-grid">
           {teamMembers.map((member, index) => (
             <motion.article
               key={member.id}
-              className="team-profile"
+              className="ab-team-card"
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: index * 0.06 }}
+              transition={{ duration: 0.45, delay: index * 0.05 }}
             >
-              <div className="team-portrait-frame">
+              <div className="ab-portrait-wrap">
                 {member.imageUrl ? (
                   <img
                     src={member.imageUrl}
                     alt={`${member.name} — ${member.role}`}
-                    className="team-portrait-img"
+                    className="ab-portrait-img"
+                    style={
+                      member.objectPosition
+                        ? { objectPosition: member.objectPosition }
+                        : undefined
+                    }
                     loading="lazy"
                   />
                 ) : (
                   <div
-                    className="team-portrait-placeholder"
+                    className="ab-portrait-placeholder"
                     role="img"
                     aria-label="Team member photograph placeholder"
                   >
-                    <span className="portrait-index">{member.initials}</span>
-                    <div className="portrait-avatar-ring">
-                      <UserRound size={36} strokeWidth={1.5} />
+                    <div className="ab-portrait-top">
+                      <span className="ab-portrait-index">
+                        {member.initials}
+                      </span>
+                      <span className="ab-portrait-discipline">
+                        {member.discipline}
+                      </span>
                     </div>
-                    <span className="portrait-caption">
-                      PHOTOGRAPH PLACEHOLDER
+
+                    <div className="ab-portrait-avatar">
+                      <UserRound size={34} strokeWidth={1.5} />
+                    </div>
+
+                    <span className="ab-portrait-caption">
+                      Photograph placeholder
                     </span>
                   </div>
                 )}
 
-                <div className="team-portrait-hover">
+                <div className="ab-portrait-rollover">
                   <p>{member.bio}</p>
                 </div>
               </div>
 
-              <div className="team-profile-meta">
-                <h3>{member.name}</h3>
-                <span>{member.role}</span>
+              <div className="ab-team-meta">
+                <div>
+                  <h3>{member.name}</h3>
+                  <span>{member.role}</span>
+                </div>
               </div>
             </motion.article>
           ))}

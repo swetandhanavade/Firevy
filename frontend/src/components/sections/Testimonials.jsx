@@ -1,11 +1,11 @@
 import React, { useState } from "react";
-import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { ArrowUpRight, Quote } from "lucide-react";
 import { motion } from "framer-motion";
-import SectionHead from "../common/SectionHead";
 import { testimonials } from "../../data/aboutData";
 
 /**
- * Section 6: Editorial client testimonials reader with prev/next navigation.
+ * Section 6: Surface-toned editorial testimonials reader with round Shape
+ * arrow controls matching StudioSlider.
  */
 export default function Testimonials() {
   const [active, setActive] = useState(0);
@@ -16,45 +16,45 @@ export default function Testimonials() {
   const next = () => setActive((i) => (i + 1) % total);
 
   return (
-    <section className="section about-testimonials-section" id="testimonials">
-      <div className="container">
-        <div className="testimonials-layout">
-          <div className="testimonials-intro">
-            <SectionHead
-              eyebrow="TESTIMONIALS"
-              title={
-                <>
-                  Words from the teams
-                  <br />
-                  <span>we partner with.</span>
-                </>
-              }
-              desc="Client feedback focused on clear communication, dependable delivery, and real-world product outcomes."
-            />
+    <section className="ab-testimonials" id="testimonials">
+      <div className="ab-shell">
+        <div className="ab-testimonials-grid">
+          <div className="ab-testimonials-intro">
+            <div className="ab-label">
+              <span className="ab-dot" aria-hidden="true" />
+              Testimonials
+            </div>
+
+            <h2>Words from the teams we partner with.</h2>
+            <p>
+              Client feedback focused on clear communication, dependable
+              delivery, and real-world product outcomes.
+            </p>
 
             {total > 1 && (
               <div
-                className="testimonials-controls"
+                className="ab-testimonials-controls"
                 aria-label="Testimonial navigation"
               >
                 <button
                   type="button"
-                  className="testimonial-nav-btn"
+                  className="ab-round-btn"
                   onClick={prev}
                   aria-label="Previous testimonial"
                 >
-                  <ChevronLeft size={18} />
+                  <ArrowUpRight size={16} className="ab-arrow-flip" />
                 </button>
-                <span className="testimonial-counter">
-                  0{active + 1} / 0{total}
+                <span className="ab-testimonial-counter">
+                  {String(active + 1).padStart(2, "0")} /{" "}
+                  {String(total).padStart(2, "0")}
                 </span>
                 <button
                   type="button"
-                  className="testimonial-nav-btn"
+                  className="ab-round-btn"
                   onClick={next}
                   aria-label="Next testimonial"
                 >
-                  <ChevronRight size={18} />
+                  <ArrowUpRight size={16} />
                 </button>
               </div>
             )}
@@ -62,28 +62,28 @@ export default function Testimonials() {
 
           <motion.div
             key={current.id}
-            className="testimonial-stage"
+            className="ab-testimonial-card"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35 }}
           >
-            <div className="testimonial-stage-top">
-              <span className="testimonial-quote-icon" aria-hidden="true">
-                <Quote size={20} />
+            <div className="ab-testimonial-top">
+              <span className="ab-quote-badge" aria-hidden="true">
+                <Quote size={17} />
               </span>
               {current.isPlaceholder && (
-                <span className="placeholder-badge">
-                  EDITABLE TESTIMONIAL PLACEHOLDER
+                <span className="ab-placeholder-pill">
+                  Editable testimonial placeholder
                 </span>
               )}
-              <span className="testimonial-tag">{current.projectTag}</span>
+              <span className="ab-testimonial-tag">{current.projectTag}</span>
             </div>
 
-            <blockquote className="testimonial-quote">
+            <blockquote className="ab-testimonial-quote">
               &ldquo;{current.quote}&rdquo;
             </blockquote>
 
-            <div className="testimonial-author">
+            <div className="ab-testimonial-author">
               <strong>{current.author}</strong>
               <span>{current.role}</span>
             </div>
