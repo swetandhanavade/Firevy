@@ -239,7 +239,7 @@ html[data-theme="dark"] .firevy-header.scrolled {
     visibility 0.25s ease;
 }
 
-.firevy-nav-item:hover .firevy-dropdown,
+.firevy-nav-item:not(.dropdown-suppressed):hover .firevy-dropdown,
 .firevy-nav-item.active .firevy-dropdown {
   opacity: 1;
   visibility: visible;

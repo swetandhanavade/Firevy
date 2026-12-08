@@ -1,42 +1,66 @@
 /**
  * Structured content for the Firevy About Us page (/about).
- *
- * Verified Firevy statements are sourced from existing site copy.
- * Sections without existing repo assets (company history specifics, team roster,
- * and client testimonials) use clearly marked editable placeholders.
+ * Sourced from Firevy.Co company & team resources.
  */
 
+export const aboutHeroContent = {
+  label: "About Firevy.Co",
+  titleLines: [
+    "We shape digital",
+    "solutions built around",
+    "people & craft",
+  ],
+  lead: "Firevy.Co provides the solutions you need to innovate and accelerate business—combining over two decades of software engineering expertise with human-centric design.",
+  body: "Established in 2002 and ISO 27001:2013 certified, our devoted team partners with enterprises, ISVs, digital agencies, and startups worldwide to deliver dependable web, mobile, cloud, and AI solutions.",
+  ctaLabel: "Get to know our approach",
+  ctaHref: "#our-approach",
+  studioBannerUrl: "/images/team.jpeg",
+  bannerEyebrow: "FIREVY.CO",
+  bannerStatement: "We Create, We Enhance, We Deliver.",
+  bannerTags: [
+    "ISO 27001:2013",
+    "Established 2002",
+    "23+ Years Experience",
+    "Global Delivery",
+  ],
+};
+
 export const heroPrinciples = [
-  { number: "01", label: "Curiosity first" },
-  { number: "02", label: "Clarity always" },
-  { number: "03", label: "Progress together" },
+  { number: "01", label: "Transparency & integrity" },
+  { number: "02", label: "Passion for excellence" },
+  { number: "03", label: "Customer sovereignty" },
 ];
 
 export const storyContent = {
-  eyebrow: "OUR STORY",
-  titleStart: "Purpose-driven",
-  titleAccent: "digital engineering.",
-  lead: "We turn ambitious ideas into useful digital products, thoughtful software and technology that moves businesses forward.",
+  eyebrow: "About Firevy.Co",
+  titleStart: "More than expected",
+  titleAccent: "— that’s Firevy.Co.",
+  lead: "Firevy.Co is an ISO 27001:2013 certified Web & Mobile App Development Company established in 2002, delivering digital transformation across industries and borders.",
   paragraphs: [
-    "Firevy is built around people-first engineering: thoughtful teams focused on practical outcomes rather than unnecessary complexity.",
-    "Editable Placeholder — Company Story: Add your founding story, when Firevy started, and the core mission guiding your studio today.",
+    "We offer a wide range of IT services and domain-specific solutions to Enterprises, ISVs, Digital Agencies, and Startups. Our devoted and passionate team combines industry best practices with deep technology expertise and business domain knowledge to build high-end software innovations.",
+    "At Firevy.Co, we have nurtured a culture that inspires innovation and creativity—creating a young, open, yet professional and hardworking environment where team members take ownership and grow with every project they ship.",
   ],
-  visionHeading: "Our vision",
+  visionHeading: "Our Vision & Mission",
   visionText:
-    "Editable Placeholder — Studio Vision: Share where Firevy is heading, the partnerships you value most, and the long-term impact you aim to create across locations and time zones.",
+    "Our vision is to empower our customers to achieve more and become one of the most customer-centric technology companies. Our mission is to provide our clients with precise digital services and solutions at the best possible value.",
   notes: [
     {
-      label: "FOCUS",
-      value: "Thoughtful software & digital experiences",
+      label: "Focus",
+      value: "Web, Mobile, Cloud & Enterprise AI Solutions",
     },
     {
-      label: "COLLABORATION",
-      value: "Working with teams across locations and time zones",
+      label: "Certification",
+      value: "ISO 27001:2013 Certified Engineering",
     },
     {
-      label: "ORIGIN & MILESTONES",
-      value: "Editable placeholder — add verified studio history",
+      label: "Established",
+      value: "2002 — 23+ years of technology experience",
     },
+  ],
+  metrics: [
+    { value: "23+", label: "Years of technology experience" },
+    { value: "2800+", label: "Satisfied clients worldwide" },
+    { value: "1500+", label: "Completed digital projects" },
   ],
 };
 
@@ -88,94 +112,356 @@ export const approachSteps = [
   },
 ];
 
-/**
- * Editable team roster.
- * Replace `name`, `role`, `bio`, and `imageUrl` with verified Firevy team members
- * and portrait paths (e.g., `/team/member-1.jpg`).
- */
 export const teamMembers = [
   {
-    id: "member-01",
+    id: "tushil-mayani",
     initials: "01",
-    name: "Team Member Name (Placeholder)",
-    role: "Designation / Leadership Role",
-    bio: "Editable placeholder — add a short note on craft, discipline, or engineering focus.",
-    imageUrl: "",
-    isPlaceholder: true,
+    name: "Mr. Tushil Mayani",
+    role: "CEO & Co-Founder",
+    discipline: "Leadership",
+    bio: "By blending cutting-edge technology with human ingenuity, we create software solutions that empower businesses and individuals alike.",
+    imageUrl: "/images/Tushil_mayani.JPG",
+    objectPosition: "50% 85%",
+    isPlaceholder: false,
   },
   {
-    id: "member-02",
+    id: "yash-mayani",
     initials: "02",
-    name: "Team Member Name (Placeholder)",
-    role: "Designation / Product Design",
-    bio: "Editable placeholder — add a short note on design thinking and user experience.",
-    imageUrl: "",
-    isPlaceholder: true,
+    name: "Mr. Yash Mayani",
+    role: "CTO & Co-Founder",
+    discipline: "Technology",
+    bio: "Pushing the boundaries of innovation so every line of code and every solution we deliver drives meaningful, user-centric impact.",
+    imageUrl: "/images/Yash_Mayani.JPG",
+    objectPosition: "center 20%",
+    isPlaceholder: false,
   },
   {
-    id: "member-03",
+    id: "sahaj-maniya",
     initials: "03",
-    name: "Team Member Name (Placeholder)",
-    role: "Designation / Software Engineering",
-    bio: "Editable placeholder — add a short note on architecture, cloud, or product delivery.",
-    imageUrl: "",
-    isPlaceholder: true,
+    name: "Sahaj Maniya",
+    role: "HR Lead",
+    discipline: "People & Ops",
+    bio: "Values honesty, fair collaboration, and taking complete ownership to coordinate client requirements and empower our engineering teams.",
+    imageUrl: "/images/Sahaj_Maniya.JPG",
+    objectPosition: "50% 85%",
+    isPlaceholder: false,
   },
   {
-    id: "member-04",
+    id: "purvi-pipaliya",
     initials: "04",
-    name: "Team Member Name (Placeholder)",
-    role: "Designation / Quality & Strategy",
-    bio: "Editable placeholder — add a short note on testing, collaboration, or delivery.",
-    imageUrl: "",
-    isPlaceholder: true,
+    name: "Purvi Pipaliya",
+    role: "QA Lead",
+    discipline: "Quality",
+    bio: "Leads software quality engineering and structured testing practices so every release ships with reliability and confidence.",
+    imageUrl: "/images/Purvi.JPG",
+    objectPosition: "center center",
+    isPlaceholder: false,
+  },
+  {
+    id: "rutvik-vastarpara",
+    initials: "05",
+    name: "Rutvik Vastarpara",
+    role: "MERN Lead",
+    discipline: "Engineering",
+    bio: "Architects scalable full-stack web platforms and modern JavaScript applications engineered for real-world performance.",
+    imageUrl: "/images/Rutvik.JPG",
+    objectPosition: "center center",
+    isPlaceholder: false,
+  },
+  {
+    id: "hiren-rajani",
+    initials: "06",
+    name: "Hiren Rajani",
+    role: "Sr. BDR - Service",
+    discipline: "Client Growth",
+    bio: "Guides global partners from initial discovery to clear engagement models and long-term digital transformation.",
+    imageUrl: "/images/Hiren.JPG",
+    objectPosition: "center center",
+    isPlaceholder: false,
   },
 ];
 
 export const whyChooseItems = [
   {
     number: "01",
-    title: "Creative thinking",
-    desc: "We look past surface assumptions to shape fresh, considered digital experiences tailored to how people actually work.",
+    title: "Transparency & Integrity",
+    desc: "To be ethical, sincere, and open in all our transactions—trust is at the core of every partnership we build.",
   },
   {
     number: "02",
-    title: "Dependable engineering",
-    desc: "Clean architecture, thoughtful testing, and security practices built into every release so your software stays reliable as it grows.",
+    title: "Passion for Excellence",
+    desc: "We strive to contribute our best to our customers while inspiring our engineering and design teams to raise the bar.",
   },
   {
     number: "03",
-    title: "Client collaboration",
-    desc: "Transparent communication and focused teamwork across locations and time zones—working alongside you, not at a distance.",
+    title: "Customer Sovereignty",
+    desc: "We work closely alongside our clients to deliver dependable digital solutions with added value and measurable outcomes.",
   },
   {
     number: "04",
-    title: "Practical digital solutions",
-    desc: "No unnecessary complexity and no technology for technology's sake—just purposeful software designed to move your business forward.",
+    title: "Continuous Learning",
+    desc: "We continuously upgrade our engineering, cloud, and AI skills to adapt and lead across evolving technologies.",
   },
 ];
 
-/**
- * Editable testimonials list.
- * Replace with verified client quotes, names, and company details when available.
- */
 export const testimonials = [
   {
     id: "t-1",
     quote:
-      "Editable testimonial placeholder — replace this entry with verified client feedback describing how Firevy partnered with your team and delivered practical outcomes.",
-    author: "Client Name (Placeholder)",
-    role: "Role & Company Name (Placeholder)",
-    projectTag: "Custom Software",
-    isPlaceholder: true,
+      "Firevy.Co created a platform our clients love. They were responsive, attentive, and provided a result-oriented approach with stellar execution.",
+    author: "David Randjelovic",
+    role: "Phuket, Thailand",
+    projectTag: "Enterprise Platform",
+    isPlaceholder: false,
   },
   {
     id: "t-2",
     quote:
-      "Editable testimonial placeholder — add a second verified client review highlighting collaboration, design clarity, and dependable engineering.",
-    author: "Client Name (Placeholder)",
-    role: "Role & Company Name (Placeholder)",
-    projectTag: "Web & Mobile Apps",
-    isPlaceholder: true,
+      "Firevy.Co impressed us with the quality of their deliverables. They achieved our goals in unique ways and prioritized critical architecture needs.",
+    author: "Smit Shah",
+    role: "Parkland, Florida",
+    projectTag: "Product Architecture",
+    isPlaceholder: false,
+  },
+  {
+    id: "t-3",
+    quote:
+      "The team's spirit is remarkable, and their engineers have been extremely cooperative at each step of the product development lifecycle.",
+    author: "Hesham Abdelfattah",
+    role: "London, United Kingdom",
+    projectTag: "Product Engineering",
+    isPlaceholder: false,
+  },
+  {
+    id: "t-4",
+    quote:
+      "The team communicated effectively throughout the design and cloud delivery. They consistently delivered top-tier UX and reliable features.",
+    author: "Derrick Surratt",
+    role: "Arkansas, USA",
+    projectTag: "Cloud & UX Delivery",
+    isPlaceholder: false,
+  },
+  {
+    id: "t-5",
+    quote:
+      "They are able to listen to customer requests and attend to urgent matters promptly. A reliable engineering partner for our long-term growth.",
+    author: "Hamidah Nalwoga",
+    role: "Massachusetts, USA",
+    projectTag: "Long-Term Partnership",
+    isPlaceholder: false,
   },
 ];
+
+export const aboutCtaContent = {
+  eyebrow: "Do you like what you see?",
+  titleLines: ["Let’s build", "what’s next"],
+  primaryAction: { label: "Start a project", to: "/contact" },
+  secondaryAction: { label: "Explore our work", to: "/portfolio" },
+};
+
+export const aboutSubNav = [
+  { label: "About Firevy.Co", slug: "about-firevy", to: "/company/about-firevy" },
+  { label: "CEO Message", slug: "ceo-message", to: "/company/ceo-message" },
+  { label: "Our Team", slug: "our-team", to: "/company/our-team" },
+  {
+    label: "Events & Activities",
+    slug: "events-activities",
+    to: "/company/events-activities",
+  },
+  { label: "Brochure", slug: "brochure", to: "/company/brochure" },
+];
+
+export const ceoMessageData = {
+  eyebrow: "Leadership insight",
+  title: "Message From Our CEO",
+  subtitle:
+    "In this message, our CEO shares insights on our mission, vision, and commitment to innovation as we grow together with our partners.",
+  ceo: {
+    name: "Mr. Tushil Mayani",
+    role: "CEO & Co-Founder",
+    image: "/images/Tushil_mayani.JPG",
+    objectPosition: "50% 85%",
+    quote:
+      "True leadership is not about holding power but igniting potential—in yourself, in your team, and in the world. Dream boldly, act fearlessly, and leave a legacy that inspires transformation.",
+    paragraphs: [
+      "Welcome to Firevy.Co—a hub where ingenuity meets ambition. As the CEO, I firmly believe that leadership transcends the act of managing. It is about inspiring every individual within the organization to dream, innovate, and achieve greatness.",
+      "At Firevy.Co, we are not mere participants in the ever-evolving tech landscape; we are architects of change. Our mission is to harness the transformative power of technology, crafting solutions that empower businesses, enrich lives, and shape the future.",
+      "This company is more than a business—it is a beacon of possibility. Our team, fueled by curiosity and resilience, dares to envision a world where ideas are not limited by boundaries but ignited by boldness. Each challenge we face becomes an opportunity to grow, innovate, and lead.",
+      "Nothing is impossible when you dare to dream, believe in your vision, and act with unwavering conviction. Together, we are not just building software—we are creating a legacy of innovation and impact.",
+    ],
+  },
+  cto: {
+    name: "Mr. Yash Mayani",
+    role: "CTO & Co-Founder",
+    image: "/images/Yash_Mayani.JPG",
+    objectPosition: "center 20%",
+    heading: "CTO Perspective",
+    message:
+      "At Firevy.Co, technology is not just a means to an end—it's the essence of our identity and the foundation of our future. Our approach is simple yet profound: embrace challenges as opportunities and ideas as catalysts for change, crafting success stories from startups to Fortune 500 stalwarts.",
+  },
+  tenets: [
+    {
+      number: "01",
+      title: "Integrity",
+      desc: "Honest, transparent communication and ethical engineering decisions across every partnership.",
+    },
+    {
+      number: "02",
+      title: "Excellence",
+      desc: "High-standard architecture, thoughtful testing, and zero-compromise product craft.",
+    },
+    {
+      number: "03",
+      title: "Innovation",
+      desc: "Continuously exploring cloud, modern web, mobile, and applied AI to solve real problems.",
+    },
+    {
+      number: "04",
+      title: "Leadership",
+      desc: "Empowering teams to take ownership, mentor one another, and build lasting impact.",
+    },
+  ],
+};
+
+export const ourTeamPageData = {
+  eyebrow: "Our team",
+  title: "Teamwork is the only way we work.",
+  subtitle:
+    "Meet the co-founders, engineering leads, QA specialists, and client partners cultivating practical digital excellence at Firevy.Co.",
+  firevianQuote: {
+    heading: "What our Firevian says",
+    name: "Sahaj Maniya",
+    role: "HR Lead & Project Manager",
+    avatar: "/images/Sahaj_Maniya.JPG",
+    objectPosition: "50% 85%",
+    quote:
+      "I am proud to be working for a company like Firevy.Co that values honesty and a fair attitude to all. In Firevy.Co, we get the freedom to think out-of-the-box and take complete ownership of the work we do, with continuous opportunities to learn and grow.",
+  },
+  learningCulture: {
+    heading: "Learning & Growth",
+    image: "/images/our_culture.JPG",
+    paragraphs: [
+      "Learning and growth go hand-in-hand at Firevy.Co. We offer hands-on mentorship and continuous skill development across Business Strategy, Design Thinking, and Engineering.",
+      "Across all levels of our organization, we nurture a culture of trust, open dialogue, and mutual mentoring so every team member can do their best work.",
+    ],
+  },
+};
+
+export const eventsActivitiesData = {
+  eyebrow: "Events & activities",
+  title: "Life & Culture @ Firevy.Co",
+  subtitle:
+    "At Firevy.Co, celebrating milestones, engineering curiosity, and team camaraderie is just as important as shipping great software.",
+  highlights: [
+    {
+      number: "01",
+      title: "Annual Tech Summits & Hackathons",
+      desc: "Our engineering teams collaborate in internal hackathons to prototype AI-driven solutions, explore emerging stacks, and solve architectural puzzles.",
+    },
+    {
+      number: "02",
+      title: "Knowledge Sharing & Mentorship",
+      desc: "Regular design critiques, engineering deep-dives, and cross-functional workshops that keep teams learning together.",
+    },
+    {
+      number: "03",
+      title: "Team Celebrations & Outings",
+      desc: "From project launch milestones and festive gatherings to casual team days that keep work enjoyable and human.",
+    },
+    {
+      number: "04",
+      title: "Community & CSR Initiatives",
+      desc: "Giving back through code mentoring, open-source contributions, and supporting local technology education.",
+    },
+  ],
+  gallery: [
+    {
+      id: "ev-1",
+      title: "Firevy.Co Studio Team",
+      category: "Team",
+      caption: "Collaborative engineering & product delivery squads",
+      image: "/images/team.jpeg",
+    },
+    {
+      id: "ev-2",
+      title: "Culture & Celebrations",
+      category: "Culture",
+      caption: "Celebrating milestones together @ Firevy.Co",
+      image: "/images/our_culture.JPG",
+    },
+    {
+      id: "ev-3",
+      title: "Design & Collaboration",
+      category: "People",
+      caption: "Product designers and builders shaping experiences",
+      image: "/images/Kreni.jpg",
+    },
+    {
+      id: "ev-4",
+      title: "Engineering Spotlight",
+      category: "People",
+      caption: "Focused craft across web, mobile, and QA",
+      image: "/images/Aarchi.JPG",
+    },
+    {
+      id: "ev-5",
+      title: "Creative Thinking",
+      category: "People",
+      caption: "Team members driving clarity and execution",
+      image: "/images/Selvi.JPG",
+    },
+    {
+      id: "ev-6",
+      title: "People & Operations",
+      category: "Culture",
+      caption: "Nurturing an open, supportive workplace",
+      image: "/images/Sahaj_Maniya.JPG",
+    },
+  ],
+};
+
+export const brochureData = {
+  eyebrow: "Corporate overview",
+  title: "Let’s create something big together.",
+  subtitle:
+    "Explore Firevy.Co’s capabilities, engineering standards, and global delivery track record—ready to share with your leadership or procurement team.",
+  overviewHeading: "Firevy.Co At A Glance",
+  overviewDescription:
+    "Established in 2002 with ISO 27001:2013 certification, Firevy.Co delivers custom software, mobile apps, cloud platforms, and enterprise AI solutions for startups, digital agencies, ISVs, and global enterprises—backed by 23+ years of experience, 2800+ satisfied clients across 30+ countries, and 1500+ completed projects.",
+  cards: [
+    {
+      number: "01",
+      tag: "Services",
+      title: "End-to-End Capabilities",
+      desc: "Product & UX Design, Custom Software, Web & Mobile Apps, Cloud & DevOps, AI & Automation, and Ongoing Support.",
+      points: [
+        "Dedicated agile squads & flexible engagement",
+        "Modern React, Node.js, Mobile & Cloud stacks",
+        "Applied AI copilots & workflow automation",
+      ],
+    },
+    {
+      number: "02",
+      tag: "Company Overview",
+      title: "ISO 27001:2013 & Heritage",
+      desc: "Over two decades of dependable technology delivery with strict security, quality engineering, and transparent communication.",
+      points: [
+        "Established in 2002 — 23+ years experience",
+        "2800+ satisfied clients in 30+ countries",
+        "1500+ digital products & systems delivered",
+      ],
+    },
+    {
+      number: "03",
+      tag: "Digital Brochure",
+      title: "Firevy.Co Profile Sheet",
+      desc: "Save or print a clean summary of our capabilities, or request a tailored capability deck for your upcoming initiative.",
+      points: [
+        "Enterprise, SaaS, Healthcare, FinTech & Retail",
+        "Clutch & global partner recognition",
+        "Direct consultation via contact@firevy.co",
+      ],
+    },
+  ],
+};
+

@@ -1,81 +1,74 @@
 import React from "react";
 import { Link, useParams } from "react-router";
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
-import Services from "../components/sections/Services";
-import SectionHead from "../components/common/SectionHead";
-import { services } from "../data/services";
+import ServicesHero from "../components/services/ServicesHero";
+import ServicesExpertise from "../components/services/ServicesExpertise";
+import StudioSlider from "../components/services/StudioSlider";
+import { expertiseIndex } from "../data/servicesPage";
+import "../styles/ServicesPage.css";
 
 /**
- * Dedicated services page supporting overview (/services) and individual service detail (/services/:slug).
+ * Dedicated services page (/services) in the Shape-inspired layout, plus a
+ * focused detail view for each service (/services/:slug).
  */
 export default function ServicesPage() {
   const { slug } = useParams();
+  const service = slug ? expertiseIndex[slug] : null;
 
-  if (!slug) {
-    return <Services />;
-  }
+  if (slug && service) {
+    return (
+      <div className="services-page">
+        <section className="sp-detail">
+          <div className="sp-shell">
+            <Link className="sp-back" to="/services">
+              <ArrowLeft size={15} /> All services
+            </Link>
 
-  const selected = services.find((item) => item.slug === slug);
+            <div className="sp-hero-label">
+              <span className="sp-dot" aria-hidden="true" />
+              {service.group}
+            </div>
 
-  if (!selected) {
-    return <Services />;
-  }
+            <h1 className="sp-hero-title sp-detail-title">{service.title}</h1>
 
-  const Icon = selected.icon;
+            <div className="sp-hero-lead-row">
+              <p className="sp-hero-lead">{service.desc}</p>
+            </div>
 
-  return (
-    <section className="section services-section">
-      <div className="container">
-        <Link className="text-link" to="/services" style={{ marginBottom: 28 }}>
-          <ArrowLeft size={16} /> All services
-        </Link>
+            <ul className="sp-detail-points">
+              {service.highlights.map((point) => (
+                <li key={point}>
+                  <span className="sp-check" aria-hidden="true">
+                    <Check size={13} />
+                  </span>
+                  {point}
+                </li>
+              ))}
+            </ul>
 
-        <div className="about-grid" style={{ alignItems: "start" }}>
-          <div>
-            <SectionHead
-              eyebrow={`SERVICE ${selected.n}`}
-              title={selected.title}
-              desc={selected.desc}
-            />
-            <div className="tag-list" style={{ marginTop: 24 }}>
-              {selected.tags.map((tag) => (
+            <div className="sp-detail-tags">
+              {service.tags.map((tag) => (
                 <span key={tag}>{tag}</span>
               ))}
             </div>
-            <div className="hero-actions" style={{ marginTop: 32 }}>
-              <Link className="btn btn-primary" to="/contact">
-                Discuss {selected.title} <ArrowUpRight size={18} />
-              </Link>
-            </div>
-          </div>
 
-          <div className="service-card">
-            <div className="service-top">
-              <span className="service-icon">
-                <Icon size={22} />
+            <Link className="sp-cta-btn" to="/contact">
+              Discuss this service
+              <span className="sp-cta-icon" aria-hidden="true">
+                <ArrowUpRight size={15} />
               </span>
-              <span className="service-number">{selected.n}</span>
-            </div>
-            <h3>What we deliver</h3>
-            <div style={{ display: "grid", gap: 14, marginTop: 18 }}>
-              {selected.highlights.map((point) => (
-                <div
-                  key={point}
-                  style={{ display: "flex", alignItems: "flex-start", gap: 10 }}
-                >
-                  <span
-                    className="service-icon"
-                    style={{ width: 24, height: 24, flexShrink: 0 }}
-                  >
-                    <Check size={14} />
-                  </span>
-                  <p style={{ margin: 0 }}>{point}</p>
-                </div>
-              ))}
-            </div>
+            </Link>
           </div>
-        </div>
+        </section>
       </div>
-    </section>
+    );
+  }
+
+  return (
+    <div className="services-page">
+      <ServicesHero />
+      <ServicesExpertise />
+      <StudioSlider />
+    </div>
   );
 }

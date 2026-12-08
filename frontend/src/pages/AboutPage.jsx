@@ -6,10 +6,13 @@ import OurTeam from "../components/sections/OurTeam";
 import WhyFirevy from "../components/sections/WhyFirevy";
 import Testimonials from "../components/sections/Testimonials";
 import AboutCTA from "../components/sections/AboutCTA";
+import StudioSlider from "../components/services/StudioSlider";
+import "../styles/ServicesPage.css";
 import "../styles/AboutPage.css";
 
 /**
- * Dedicated Firevy About Us page (/about) assembling all seven sections.
+ * Dedicated Firevy About Us page (/about) in the MadeByShape-inspired
+ * editorial layout, matching the visual system of ServicesPage.
  */
 export default function AboutPage() {
   return (
@@ -21,6 +24,7 @@ export default function AboutPage() {
       <WhyFirevy />
       <Testimonials />
       <AboutCTA />
+      <StudioSlider />
     </div>
   );
 }
