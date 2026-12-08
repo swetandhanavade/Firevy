@@ -1,5 +1,6 @@
 export const navLinks = [
   { label: "Services", to: "/services" },
+  { label: "Portfolio", to: "/portfolio" },
   { label: "Work", to: "/work" },
   { label: "About", to: "/about" },
   { label: "Process", to: "/process" },
@@ -20,12 +21,14 @@ export const headerNavigation = [
   },
   {
     name: "Portfolio",
-    basePath: "/work",
+    basePath: "/portfolio",
     items: [
-      ["All Projects", "/work"],
-      ["Digital Platforms", "/work/digital-platforms"],
-      ["AI & Automation", "/work/ai-automation"],
-      ["Case Studies", "/work/case-studies"],
+      ["All Case Studies", "/portfolio"],
+      ["Enterprise Software", "/portfolio?category=Enterprise%20Software"],
+      ["Cloud & DevOps", "/portfolio?category=Cloud%20%26%20DevOps"],
+      ["AI & Data", "/portfolio?category=AI%20%26%20Data"],
+      ["Web & Mobile", "/portfolio?category=Web%20%26%20Mobile"],
+      ["Cybersecurity", "/portfolio?category=Cybersecurity"],
     ],
   },
   {

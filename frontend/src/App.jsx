@@ -9,6 +9,9 @@ import ProcessPage from "./pages/ProcessPage";
 import ResourcesPage from "./pages/ResourcesPage";
 import CompanyPage from "./pages/CompanyPage";
 import ContactPage from "./pages/ContactPage";
+import Portfolio from "./pages/Portfolio";
+
+
 
 /**
  * Root application router configuring standalone Firevy pages via react-router.
@@ -28,7 +31,9 @@ export default function App() {
           <Route path="/resources" element={<ResourcesPage />} />
           <Route path="/resources/:slug" element={<ResourcesPage />} />
           <Route path="/company/:slug" element={<CompanyPage />} />
+          <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/contact" element={<ContactPage />} />
+          
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

@@ -1,5 +1,4 @@
-
-import React, { useEffect, useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router";
 import {
   Menu,
@@ -10,6 +9,7 @@ import {
   Sun,
   Sparkles,
 } from "lucide-react";
+import gsap from "gsap";
 
 import {
   headerNavigation,
@@ -38,7 +38,16 @@ export default function Header() {
 
   const { pathname } = useLocation();
 
+<<<<<<< HEAD
   // THEME MANAGEMENT
+=======
+  const headerRef = useRef(null);
+  const navbarRef = useRef(null);
+  const logoRef = useRef(null);
+  const navRef = useRef(null);
+  const contactRef = useRef(null);
+
+>>>>>>> 8a10073eda8cabc54efd9b2aea1a41a1a469bc25
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
@@ -49,10 +58,7 @@ export default function Header() {
       // Theme still works without local storage.
     }
 
-    const themeColor = document.querySelector(
-      'meta[name="theme-color"]'
-    );
-
+    const themeColor = document.querySelector('meta[name="theme-color"]');
     if (themeColor) {
       themeColor.setAttribute(
         "content",
@@ -61,13 +67,87 @@ export default function Header() {
     }
   }, [theme]);
 
+<<<<<<< HEAD
   // SCROLL POPUP NAVBAR
+=======
+  // Animate the header when the page is scrolled.
+>>>>>>> 8a10073eda8cabc54efd9b2aea1a41a1a469bc25
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 15);
-    };
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
+    const timeline = gsap.timeline({
+      defaults: {
+        duration: reducedMotion ? 0 : 0.55,
+        ease: "power3.out",
+        overwrite: "auto",
+      },
+    });
+
+    const expandedHeight =
+      window.innerWidth <= 480 ? 70 : window.innerWidth <= 900 ? 76 : 88;
+    const navbarPadding =
+      window.innerWidth <= 900
+        ? "0 5%"
+        : window.innerWidth <= 1100
+          ? "0 4%"
+          : "0 6%";
+
+    if (scrolled) {
+      timeline
+        .to(
+          headerRef.current,
+          {
+            width: window.innerWidth <= 600 ? "92%" : "94%",
+            top: 12,
+            borderRadius: mobileOpen ? 24 : 999,
+            backdropFilter: "blur(16px)",
+            boxShadow: "0 10px 32px rgba(4, 15, 29, 0.18)",
+          },
+          0
+        )
+        .to(
+          navbarRef.current,
+          {
+            minHeight: window.innerWidth <= 480 ? 62 : 66,
+            padding: navbarPadding,
+          },
+          0
+        )
+        .to(logoRef.current, { scale: 0.9, transformOrigin: "left center" }, 0)
+        .to(navRef.current, { y: -2, scale: 0.97, transformOrigin: "center" }, 0)
+        .to(contactRef.current, { scale: 0.92, transformOrigin: "center" }, 0);
+    } else {
+      timeline
+        .to(
+          headerRef.current,
+          {
+            width: "100%",
+            top: 0,
+            borderRadius: 0,
+            backdropFilter: "blur(0px)",
+            boxShadow: "0 0 0 rgba(4, 15, 29, 0)",
+          },
+          0
+        )
+        .to(
+          navbarRef.current,
+          { minHeight: expandedHeight, padding: navbarPadding },
+          0
+        )
+        .to(logoRef.current, { scale: 1, transformOrigin: "left center" }, 0)
+        .to(navRef.current, { y: 0, scale: 1 }, 0)
+        .to(contactRef.current, { scale: 1 }, 0);
+    }
+
+    return () => timeline.kill();
+  }, [scrolled, mobileOpen]);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 15);
     handleScroll();
+<<<<<<< HEAD
 
     window.addEventListener("scroll", handleScroll, {
       passive: true,
@@ -76,6 +156,10 @@ export default function Header() {
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
+=======
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+>>>>>>> 8a10073eda8cabc54efd9b2aea1a41a1a469bc25
   }, []);
 
   // CLOSE MENU WHEN ROUTE CHANGES
@@ -87,7 +171,6 @@ export default function Header() {
   // PREVENT BACKGROUND SCROLL ON MOBILE
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
-
     return () => {
       document.body.style.overflow = "";
     };
@@ -99,15 +182,17 @@ export default function Header() {
   };
 
   const toggleTheme = () => {
-    setTheme((current) =>
-      current === "dark" ? "light" : "dark"
-    );
+    setTheme((current) => (current === "dark" ? "light" : "dark"));
   };
 
   const toggleDropdown = (name) => {
+<<<<<<< HEAD
     setActive((current) =>
       current === name ? null : name
     );
+=======
+    setActive((current) => (current === name ? null : name));
+>>>>>>> 8a10073eda8cabc54efd9b2aea1a41a1a469bc25
   };
 
   const isSectionActive = (basePath) => {
@@ -131,8 +216,8 @@ export default function Header() {
           <Sparkles size={13} />
           EXPLORE FIREVY
         </div>
-
         <h3>{item.name}</h3>
+<<<<<<< HEAD
 
         <p>
           Discover our ideas, capabilities and digital
@@ -142,6 +227,11 @@ export default function Header() {
         <Link to={item.basePath || "/"} onClick={closeMenu}>
           Explore section
           <ArrowUpRight size={15} />
+=======
+        <p>Discover our ideas, capabilities and digital experiences.</p>
+        <Link to={item.basePath} onClick={closeMenu}>
+          Explore section <ArrowUpRight size={15} />
+>>>>>>> 8a10073eda8cabc54efd9b2aea1a41a1a469bc25
         </Link>
       </div>
 
@@ -156,9 +246,7 @@ export default function Header() {
             <span className="dropdown-item-number">
               {String(index + 1).padStart(2, "0")}
             </span>
-
             <span>{label}</span>
-
             <ArrowUpRight size={15} />
           </Link>
         ))}
@@ -169,14 +257,15 @@ export default function Header() {
   return (
     <>
       <header
-        className={`firevy-header ${
-          scrolled ? "scrolled" : ""
-        } ${mobileOpen ? "menu-open" : ""}`}
+        ref={headerRef}
+        className={`firevy-header ${scrolled ? "scrolled" : ""} ${
+          mobileOpen ? "menu-open" : ""
+        }`}
       >
-        <div className="firevy-navbar">
-          {/* BRAND */}
+        <div className="firevy-navbar" ref={navbarRef}>
           <Link
             to="/"
+            ref={logoRef}
             className="firevy-brand"
             onClick={closeMenu}
             aria-label="Firevy home"
@@ -184,12 +273,21 @@ export default function Header() {
             <Logo />
           </Link>
 
+<<<<<<< HEAD
           {/* DESKTOP NAVIGATION */}
           <nav
             className="firevy-desktop-nav"
             aria-label="Main navigation"
           >
             {(headerNavigation || []).map((item) => (
+=======
+          <nav
+            className="firevy-desktop-nav"
+            aria-label="Main navigation"
+            ref={navRef}
+          >
+            {headerNavigation.map((item) => (
+>>>>>>> 8a10073eda8cabc54efd9b2aea1a41a1a469bc25
               <div
                 className={`firevy-nav-item ${
                   active === item.name ? "active" : ""
@@ -210,7 +308,6 @@ export default function Header() {
                   >
                     {item.name}
                   </Link>
-
                   <button
                     type="button"
                     className="firevy-nav-chevron"
@@ -221,7 +318,6 @@ export default function Header() {
                     <ChevronDown size={14} />
                   </button>
                 </div>
-
                 {renderDropdownPanel(item)}
               </div>
             ))}
@@ -237,7 +333,6 @@ export default function Header() {
               Our Work
             </Link>
 
-            {/* ABOUT */}
             <div
               className={`firevy-nav-item ${
                 active === aboutNavigation.name ? "active" : ""
@@ -258,7 +353,6 @@ export default function Header() {
                 >
                   {aboutNavigation.name}
                 </Link>
-
                 <button
                   type="button"
                   className="firevy-nav-chevron"
@@ -273,30 +367,23 @@ export default function Header() {
                   <ChevronDown size={14} />
                 </button>
               </div>
-
               {renderDropdownPanel(aboutNavigation)}
             </div>
           </nav>
 
-          {/* RIGHT ACTIONS */}
           <div className="firevy-header-actions">
             <button
               type="button"
               className="firevy-theme-toggle"
               onClick={toggleTheme}
-              aria-label={`Switch to ${
-                theme === "dark" ? "light" : "dark"
-              } mode`}
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
               aria-pressed={theme === "dark"}
             >
-              {theme === "dark" ? (
-                <Sun size={18} />
-              ) : (
-                <Moon size={18} />
-              )}
+              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
             </button>
 
             <Link
+              ref={contactRef}
               to="/contact"
               className="firevy-contact-btn"
               onClick={closeMenu}
@@ -329,12 +416,16 @@ export default function Header() {
           </div>
         </div>
 
+<<<<<<< HEAD
         {/* MOBILE NAVIGATION */}
         <div
           className={`firevy-mobile-nav ${
             mobileOpen ? "show" : ""
           }`}
         >
+=======
+        <div className={`firevy-mobile-nav ${mobileOpen ? "show" : ""}`}>
+>>>>>>> 8a10073eda8cabc54efd9b2aea1a41a1a469bc25
           <div className="mobile-nav-inner">
             <div className="mobile-nav-caption">
               <span>MENU</span>
@@ -352,12 +443,15 @@ export default function Header() {
                   onClick={() => toggleDropdown(item.name)}
                   aria-expanded={active === item.name}
                 >
+<<<<<<< HEAD
                   <span className="mobile-nav-index">
                     {String(index + 1).padStart(2, "0")}
                   </span>
 
+=======
+                  <span className="mobile-nav-index">0{index + 1}</span>
+>>>>>>> 8a10073eda8cabc54efd9b2aea1a41a1a469bc25
                   <span>{item.name}</span>
-
                   <ChevronDown
                     size={18}
                     className={
@@ -365,7 +459,6 @@ export default function Header() {
                     }
                   />
                 </button>
-
                 <div
                   className={`mobile-submenu ${
                     active === item.name ? "expanded" : ""
@@ -414,14 +507,17 @@ export default function Header() {
 
                 <ChevronDown
                   size={18}
+<<<<<<< HEAD
                   className={
                     active === aboutNavigation.name
                       ? "rotated"
                       : ""
                   }
+=======
+                  className={active === aboutNavigation.name ? "rotated" : ""}
+>>>>>>> 8a10073eda8cabc54efd9b2aea1a41a1a469bc25
                 />
               </button>
-
               <div
                 className={`mobile-submenu ${
                   active === aboutNavigation.name
