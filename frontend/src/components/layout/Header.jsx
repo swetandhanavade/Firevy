@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router";
 import {
@@ -38,16 +39,20 @@ export default function Header() {
 
   const { pathname } = useLocation();
 
-<<<<<<< HEAD
-  // THEME MANAGEMENT
-=======
   const headerRef = useRef(null);
   const navbarRef = useRef(null);
   const logoRef = useRef(null);
   const navRef = useRef(null);
   const contactRef = useRef(null);
 
->>>>>>> 8a10073eda8cabc54efd9b2aea1a41a1a469bc25
+  const navigation = headerNavigation || [];
+  const about = aboutNavigation || {
+    name: "About",
+    basePath: "/about",
+    items: [],
+  };
+
+  // THEME MANAGEMENT
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
@@ -58,7 +63,10 @@ export default function Header() {
       // Theme still works without local storage.
     }
 
-    const themeColor = document.querySelector('meta[name="theme-color"]');
+    const themeColor = document.querySelector(
+      'meta[name="theme-color"]'
+    );
+
     if (themeColor) {
       themeColor.setAttribute(
         "content",
@@ -67,11 +75,24 @@ export default function Header() {
     }
   }, [theme]);
 
-<<<<<<< HEAD
-  // SCROLL POPUP NAVBAR
-=======
-  // Animate the header when the page is scrolled.
->>>>>>> 8a10073eda8cabc54efd9b2aea1a41a1a469bc25
+  // SCROLL DETECTION
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 15);
+    };
+
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  // FLOATING PILL NAVBAR ANIMATION
   useEffect(() => {
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -86,7 +107,12 @@ export default function Header() {
     });
 
     const expandedHeight =
-      window.innerWidth <= 480 ? 70 : window.innerWidth <= 900 ? 76 : 88;
+      window.innerWidth <= 480
+        ? 70
+        : window.innerWidth <= 900
+          ? 76
+          : 88;
+
     const navbarPadding =
       window.innerWidth <= 900
         ? "0 5%"
@@ -115,9 +141,31 @@ export default function Header() {
           },
           0
         )
-        .to(logoRef.current, { scale: 0.9, transformOrigin: "left center" }, 0)
-        .to(navRef.current, { y: -2, scale: 0.97, transformOrigin: "center" }, 0)
-        .to(contactRef.current, { scale: 0.92, transformOrigin: "center" }, 0);
+        .to(
+          logoRef.current,
+          {
+            scale: 0.9,
+            transformOrigin: "left center",
+          },
+          0
+        )
+        .to(
+          navRef.current,
+          {
+            y: -2,
+            scale: 0.97,
+            transformOrigin: "center",
+          },
+          0
+        )
+        .to(
+          contactRef.current,
+          {
+            scale: 0.92,
+            transformOrigin: "center",
+          },
+          0
+        );
     } else {
       timeline
         .to(
@@ -133,34 +181,39 @@ export default function Header() {
         )
         .to(
           navbarRef.current,
-          { minHeight: expandedHeight, padding: navbarPadding },
+          {
+            minHeight: expandedHeight,
+            padding: navbarPadding,
+          },
           0
         )
-        .to(logoRef.current, { scale: 1, transformOrigin: "left center" }, 0)
-        .to(navRef.current, { y: 0, scale: 1 }, 0)
-        .to(contactRef.current, { scale: 1 }, 0);
+        .to(
+          logoRef.current,
+          {
+            scale: 1,
+            transformOrigin: "left center",
+          },
+          0
+        )
+        .to(
+          navRef.current,
+          {
+            y: 0,
+            scale: 1,
+          },
+          0
+        )
+        .to(
+          contactRef.current,
+          {
+            scale: 1,
+          },
+          0
+        );
     }
 
     return () => timeline.kill();
   }, [scrolled, mobileOpen]);
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 15);
-    handleScroll();
-<<<<<<< HEAD
-
-    window.addEventListener("scroll", handleScroll, {
-      passive: true,
-    });
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-=======
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
->>>>>>> 8a10073eda8cabc54efd9b2aea1a41a1a469bc25
-  }, []);
 
   // CLOSE MENU WHEN ROUTE CHANGES
   useEffect(() => {
@@ -171,6 +224,7 @@ export default function Header() {
   // PREVENT BACKGROUND SCROLL ON MOBILE
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
+
     return () => {
       document.body.style.overflow = "";
     };
@@ -182,17 +236,15 @@ export default function Header() {
   };
 
   const toggleTheme = () => {
-    setTheme((current) => (current === "dark" ? "light" : "dark"));
+    setTheme((current) =>
+      current === "dark" ? "light" : "dark"
+    );
   };
 
   const toggleDropdown = (name) => {
-<<<<<<< HEAD
     setActive((current) =>
       current === name ? null : name
     );
-=======
-    setActive((current) => (current === name ? null : name));
->>>>>>> 8a10073eda8cabc54efd9b2aea1a41a1a469bc25
   };
 
   const isSectionActive = (basePath) => {
@@ -216,22 +268,20 @@ export default function Header() {
           <Sparkles size={13} />
           EXPLORE FIREVY
         </div>
+
         <h3>{item.name}</h3>
-<<<<<<< HEAD
 
         <p>
           Discover our ideas, capabilities and digital
           experiences.
         </p>
 
-        <Link to={item.basePath || "/"} onClick={closeMenu}>
+        <Link
+          to={item.basePath || "/"}
+          onClick={closeMenu}
+        >
           Explore section
           <ArrowUpRight size={15} />
-=======
-        <p>Discover our ideas, capabilities and digital experiences.</p>
-        <Link to={item.basePath} onClick={closeMenu}>
-          Explore section <ArrowUpRight size={15} />
->>>>>>> 8a10073eda8cabc54efd9b2aea1a41a1a469bc25
         </Link>
       </div>
 
@@ -246,7 +296,9 @@ export default function Header() {
             <span className="dropdown-item-number">
               {String(index + 1).padStart(2, "0")}
             </span>
+
             <span>{label}</span>
+
             <ArrowUpRight size={15} />
           </Link>
         ))}
@@ -258,11 +310,12 @@ export default function Header() {
     <>
       <header
         ref={headerRef}
-        className={`firevy-header ${scrolled ? "scrolled" : ""} ${
-          mobileOpen ? "menu-open" : ""
-        }`}
+        className={`firevy-header ${
+          scrolled ? "scrolled" : ""
+        } ${mobileOpen ? "menu-open" : ""}`}
       >
         <div className="firevy-navbar" ref={navbarRef}>
+          {/* LOGO */}
           <Link
             to="/"
             ref={logoRef}
@@ -273,21 +326,13 @@ export default function Header() {
             <Logo />
           </Link>
 
-<<<<<<< HEAD
           {/* DESKTOP NAVIGATION */}
-          <nav
-            className="firevy-desktop-nav"
-            aria-label="Main navigation"
-          >
-            {(headerNavigation || []).map((item) => (
-=======
           <nav
             className="firevy-desktop-nav"
             aria-label="Main navigation"
             ref={navRef}
           >
-            {headerNavigation.map((item) => (
->>>>>>> 8a10073eda8cabc54efd9b2aea1a41a1a469bc25
+            {navigation.map((item) => (
               <div
                 className={`firevy-nav-item ${
                   active === item.name ? "active" : ""
@@ -298,7 +343,7 @@ export default function Header() {
               >
                 <div className="firevy-nav-trigger">
                   <Link
-                    to={item.basePath}
+                    to={item.basePath || "/"}
                     className={`firevy-nav-link ${
                       isSectionActive(item.basePath)
                         ? "active"
@@ -308,6 +353,7 @@ export default function Header() {
                   >
                     {item.name}
                   </Link>
+
                   <button
                     type="button"
                     className="firevy-nav-chevron"
@@ -318,6 +364,7 @@ export default function Header() {
                     <ChevronDown size={14} />
                   </button>
                 </div>
+
                 {renderDropdownPanel(item)}
               </div>
             ))}
@@ -333,53 +380,57 @@ export default function Header() {
               Our Work
             </Link>
 
+            {/* ABOUT */}
             <div
               className={`firevy-nav-item ${
-                active === aboutNavigation.name ? "active" : ""
+                active === about.name ? "active" : ""
               }`}
               key="about-navigation"
-              onMouseEnter={() =>
-                setActive(aboutNavigation.name)
-              }
+              onMouseEnter={() => setActive(about.name)}
               onMouseLeave={() => setActive(null)}
             >
               <div className="firevy-nav-trigger">
                 <Link
-                  to={aboutNavigation.basePath}
+                  to={about.basePath || "/about"}
                   className={`firevy-nav-link ${
                     isSectionActive("/about") ? "active" : ""
                   }`}
                   onClick={closeMenu}
                 >
-                  {aboutNavigation.name}
+                  {about.name}
                 </Link>
+
                 <button
                   type="button"
                   className="firevy-nav-chevron"
-                  onClick={() =>
-                    toggleDropdown(aboutNavigation.name)
-                  }
+                  onClick={() => toggleDropdown(about.name)}
                   aria-label="Toggle About menu"
-                  aria-expanded={
-                    active === aboutNavigation.name
-                  }
+                  aria-expanded={active === about.name}
                 >
                   <ChevronDown size={14} />
                 </button>
               </div>
-              {renderDropdownPanel(aboutNavigation)}
+
+              {renderDropdownPanel(about)}
             </div>
           </nav>
 
+          {/* HEADER ACTIONS */}
           <div className="firevy-header-actions">
             <button
               type="button"
               className="firevy-theme-toggle"
               onClick={toggleTheme}
-              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+              aria-label={`Switch to ${
+                theme === "dark" ? "light" : "dark"
+              } mode`}
               aria-pressed={theme === "dark"}
             >
-              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+              {theme === "dark" ? (
+                <Sun size={18} />
+              ) : (
+                <Moon size={18} />
+              )}
             </button>
 
             <Link
@@ -416,23 +467,19 @@ export default function Header() {
           </div>
         </div>
 
-<<<<<<< HEAD
         {/* MOBILE NAVIGATION */}
         <div
           className={`firevy-mobile-nav ${
             mobileOpen ? "show" : ""
           }`}
         >
-=======
-        <div className={`firevy-mobile-nav ${mobileOpen ? "show" : ""}`}>
->>>>>>> 8a10073eda8cabc54efd9b2aea1a41a1a469bc25
           <div className="mobile-nav-inner">
             <div className="mobile-nav-caption">
               <span>MENU</span>
               <span>EXPLORE FIREVY</span>
             </div>
 
-            {(headerNavigation || []).map((item, index) => (
+            {navigation.map((item, index) => (
               <div
                 className="mobile-nav-group"
                 key={item.name}
@@ -443,15 +490,12 @@ export default function Header() {
                   onClick={() => toggleDropdown(item.name)}
                   aria-expanded={active === item.name}
                 >
-<<<<<<< HEAD
                   <span className="mobile-nav-index">
                     {String(index + 1).padStart(2, "0")}
                   </span>
 
-=======
-                  <span className="mobile-nav-index">0{index + 1}</span>
->>>>>>> 8a10073eda8cabc54efd9b2aea1a41a1a469bc25
                   <span>{item.name}</span>
+
                   <ChevronDown
                     size={18}
                     className={
@@ -459,6 +503,7 @@ export default function Header() {
                     }
                   />
                 </button>
+
                 <div
                   className={`mobile-submenu ${
                     active === item.name ? "expanded" : ""
@@ -484,8 +529,12 @@ export default function Header() {
               className="mobile-direct-link"
               onClick={closeMenu}
             >
-              <span className="mobile-nav-index">04</span>
+              <span className="mobile-nav-index">
+                {String(navigation.length + 1).padStart(2, "0")}
+              </span>
+
               Our Work
+
               <ArrowUpRight size={18} />
             </Link>
 
@@ -494,49 +543,38 @@ export default function Header() {
               <button
                 type="button"
                 className="mobile-nav-title"
-                onClick={() =>
-                  toggleDropdown(aboutNavigation.name)
-                }
-                aria-expanded={
-                  active === aboutNavigation.name
-                }
+                onClick={() => toggleDropdown(about.name)}
+                aria-expanded={active === about.name}
               >
-                <span className="mobile-nav-index">05</span>
+                <span className="mobile-nav-index">
+                  {String(navigation.length + 2).padStart(2, "0")}
+                </span>
 
-                <span>{aboutNavigation.name}</span>
+                <span>{about.name}</span>
 
                 <ChevronDown
                   size={18}
-<<<<<<< HEAD
                   className={
-                    active === aboutNavigation.name
-                      ? "rotated"
-                      : ""
+                    active === about.name ? "rotated" : ""
                   }
-=======
-                  className={active === aboutNavigation.name ? "rotated" : ""}
->>>>>>> 8a10073eda8cabc54efd9b2aea1a41a1a469bc25
                 />
               </button>
+
               <div
                 className={`mobile-submenu ${
-                  active === aboutNavigation.name
-                    ? "expanded"
-                    : ""
+                  active === about.name ? "expanded" : ""
                 }`}
               >
-                {(aboutNavigation.items || []).map(
-                  ([label, to]) => (
-                    <Link
-                      to={to}
-                      key={label}
-                      onClick={closeMenu}
-                    >
-                      {label}
-                      <ArrowUpRight size={15} />
-                    </Link>
-                  )
-                )}
+                {(about.items || []).map(([label, to]) => (
+                  <Link
+                    to={to}
+                    key={label}
+                    onClick={closeMenu}
+                  >
+                    {label}
+                    <ArrowUpRight size={15} />
+                  </Link>
+                ))}
               </div>
             </div>
 
