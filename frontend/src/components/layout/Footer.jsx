@@ -13,7 +13,7 @@ import Logo from "../common/Logo";
 import { services } from "../../data/services";
 import { navLinks } from "../../data/navigation";
 
-export default function Footer() {
+export default function Footer({ theme }) {
   const footerNavLabels = {
     Services: "Services",
     Work: "Our work",
@@ -31,7 +31,7 @@ export default function Footer() {
           {/* BRAND */}
           <div className="footer-brand">
             <div className="footer-logo">
-              <Logo />
+              <Logo theme={theme} />
             </div>
 
             <p>

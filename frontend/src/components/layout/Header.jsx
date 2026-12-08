@@ -20,22 +20,10 @@ import {
 import Logo from "../common/Logo";
 import "../../styles/Header.css";
 
-export default function Header() {
+export default function Header({ theme, setTheme }) {
   const [active, setActive] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-
-  const [theme, setTheme] = useState(() => {
-    try {
-      return (
-        localStorage.getItem("firevy-theme") ||
-        document.documentElement.dataset.theme ||
-        "light"
-      );
-    } catch {
-      return "light";
-    }
-  });
 
   const { pathname } = useLocation();
 
@@ -323,7 +311,7 @@ export default function Header() {
             onClick={closeMenu}
             aria-label="Firevy home"
           >
-            <Logo />
+            <Logo theme={theme} />
           </Link>
 
           {/* DESKTOP NAVIGATION */}

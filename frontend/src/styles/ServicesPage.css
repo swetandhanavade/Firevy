@@ -202,7 +202,8 @@
 }
 
 .sp-service-row:hover .sp-service-pill {
-  background: var(--sp-accent);
+  background: #315cff;
+  color: #ffffff;
   transform: rotate(45deg);
 }
 
@@ -335,8 +336,8 @@
 }
 
 .sp-round-btn:hover:not(:disabled) {
-  background: var(--sp-accent);
-  color: #010202;
+  background: #315cff;
+  color: #ffffff;
 }
 
 .sp-round-btn:disabled {
