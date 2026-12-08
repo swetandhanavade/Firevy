@@ -2,7 +2,7 @@
 
 export const servicesPageHero = {
   label: "Services",
-  titleLines: ["Built for", "what's next."],
+  titleLines: ["Digital solutions", "that move your", "business forward."],
   lead: "We offer comprehensive services to develop digital solutions & manage complete product lifecycle.",
 };
 
