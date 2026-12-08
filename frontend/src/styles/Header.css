@@ -613,24 +613,29 @@ html[data-theme="dark"] .firevy-menu-btn {
 }
 
 .socials a {
-  width: 42px;
-  height: 42px;
+  width: 34px;
+  height: 34px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 10px;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid #dce5ef;
+  border-radius: 50%;
+  color: #52657d;
+  background: rgba(255, 255, 255, 0.72);
   text-decoration: none;
-  transition: all 0.3s ease;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
 .socials a:hover {
-  color: #ffffff;
-  background: #315cff;
+  color: #315cff;
+  background: #ffffff;
   border-color: #315cff;
-  transform: translateY(-5px);
-  box-shadow: 0 8px 25px rgba(49, 92, 255, 0.25);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(16, 36, 61, 0.08);
 }
 
 .footer-col {
