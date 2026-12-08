@@ -1,3 +1,15 @@
+import teamImg from "../assets/about/team.jpeg";
+import tushilImg from "../assets/about/Tushil_mayani.JPG";
+import yashImg from "../assets/about/Yash_Mayani.JPG";
+import sahajImg from "../assets/about/Sahaj_Maniya.JPG";
+import purviImg from "../assets/about/Purvi.JPG";
+import rutvikImg from "../assets/about/Rutvik.JPG";
+import hirenImg from "../assets/about/Hiren.JPG";
+import cultureImg from "../assets/about/our_culture.JPG";
+import kreniImg from "../assets/about/Kreni.jpg";
+import aarchiImg from "../assets/about/Aarchi.JPG";
+import selviImg from "../assets/about/Selvi.JPG";
+
 /**
  * Structured content for the Firevy About Us page (/about).
  * Sourced from Firevy.Co company & team resources.
@@ -14,7 +26,7 @@ export const aboutHeroContent = {
   body: "Established in 2002 and ISO 27001:2013 certified, our devoted team partners with enterprises, ISVs, digital agencies, and startups worldwide to deliver dependable web, mobile, cloud, and AI solutions.",
   ctaLabel: "Get to know our approach",
   ctaHref: "#our-approach",
-  studioBannerUrl: "/images/team.jpeg",
+  studioBannerUrl: teamImg,
   bannerEyebrow: "FIREVY.CO",
   bannerStatement: "We Create, We Enhance, We Deliver.",
   bannerTags: [
@@ -120,7 +132,7 @@ export const teamMembers = [
     role: "CEO & Co-Founder",
     discipline: "Leadership",
     bio: "By blending cutting-edge technology with human ingenuity, we create software solutions that empower businesses and individuals alike.",
-    imageUrl: "/images/Tushil_mayani.JPG",
+    imageUrl: tushilImg,
     objectPosition: "50% 85%",
     isPlaceholder: false,
   },
@@ -131,7 +143,7 @@ export const teamMembers = [
     role: "CTO & Co-Founder",
     discipline: "Technology",
     bio: "Pushing the boundaries of innovation so every line of code and every solution we deliver drives meaningful, user-centric impact.",
-    imageUrl: "/images/Yash_Mayani.JPG",
+    imageUrl: yashImg,
     objectPosition: "center 20%",
     isPlaceholder: false,
   },
@@ -142,7 +154,7 @@ export const teamMembers = [
     role: "HR Lead",
     discipline: "People & Ops",
     bio: "Values honesty, fair collaboration, and taking complete ownership to coordinate client requirements and empower our engineering teams.",
-    imageUrl: "/images/Sahaj_Maniya.JPG",
+    imageUrl: sahajImg,
     objectPosition: "50% 85%",
     isPlaceholder: false,
   },
@@ -153,7 +165,7 @@ export const teamMembers = [
     role: "QA Lead",
     discipline: "Quality",
     bio: "Leads software quality engineering and structured testing practices so every release ships with reliability and confidence.",
-    imageUrl: "/images/Purvi.JPG",
+    imageUrl: purviImg,
     objectPosition: "center center",
     isPlaceholder: false,
   },
@@ -164,7 +176,7 @@ export const teamMembers = [
     role: "MERN Lead",
     discipline: "Engineering",
     bio: "Architects scalable full-stack web platforms and modern JavaScript applications engineered for real-world performance.",
-    imageUrl: "/images/Rutvik.JPG",
+    imageUrl: rutvikImg,
     objectPosition: "center center",
     isPlaceholder: false,
   },
@@ -175,7 +187,7 @@ export const teamMembers = [
     role: "Sr. BDR - Service",
     discipline: "Client Growth",
     bio: "Guides global partners from initial discovery to clear engagement models and long-term digital transformation.",
-    imageUrl: "/images/Hiren.JPG",
+    imageUrl: hirenImg,
     objectPosition: "center center",
     isPlaceholder: false,
   },
@@ -279,7 +291,7 @@ export const ceoMessageData = {
   ceo: {
     name: "Mr. Tushil Mayani",
     role: "CEO & Co-Founder",
-    image: "/images/Tushil_mayani.JPG",
+    image: tushilImg,
     objectPosition: "50% 85%",
     quote:
       "True leadership is not about holding power but igniting potential—in yourself, in your team, and in the world. Dream boldly, act fearlessly, and leave a legacy that inspires transformation.",
@@ -293,7 +305,7 @@ export const ceoMessageData = {
   cto: {
     name: "Mr. Yash Mayani",
     role: "CTO & Co-Founder",
-    image: "/images/Yash_Mayani.JPG",
+    image: yashImg,
     objectPosition: "center 20%",
     heading: "CTO Perspective",
     message:
@@ -332,14 +344,14 @@ export const ourTeamPageData = {
     heading: "What our Firevian says",
     name: "Sahaj Maniya",
     role: "HR Lead & Project Manager",
-    avatar: "/images/Sahaj_Maniya.JPG",
+    avatar: sahajImg,
     objectPosition: "50% 85%",
     quote:
       "I am proud to be working for a company like Firevy.Co that values honesty and a fair attitude to all. In Firevy.Co, we get the freedom to think out-of-the-box and take complete ownership of the work we do, with continuous opportunities to learn and grow.",
   },
   learningCulture: {
     heading: "Learning & Growth",
-    image: "/images/our_culture.JPG",
+    image: cultureImg,
     paragraphs: [
       "Learning and growth go hand-in-hand at Firevy.Co. We offer hands-on mentorship and continuous skill development across Business Strategy, Design Thinking, and Engineering.",
       "Across all levels of our organization, we nurture a culture of trust, open dialogue, and mutual mentoring so every team member can do their best work.",
@@ -380,42 +392,42 @@ export const eventsActivitiesData = {
       title: "Firevy.Co Studio Team",
       category: "Team",
       caption: "Collaborative engineering & product delivery squads",
-      image: "/images/team.jpeg",
+      image: teamImg,
     },
     {
       id: "ev-2",
       title: "Culture & Celebrations",
       category: "Culture",
       caption: "Celebrating milestones together @ Firevy.Co",
-      image: "/images/our_culture.JPG",
+      image: cultureImg,
     },
     {
       id: "ev-3",
       title: "Design & Collaboration",
       category: "People",
       caption: "Product designers and builders shaping experiences",
-      image: "/images/Kreni.jpg",
+      image: kreniImg,
     },
     {
       id: "ev-4",
       title: "Engineering Spotlight",
       category: "People",
       caption: "Focused craft across web, mobile, and QA",
-      image: "/images/Aarchi.JPG",
+      image: aarchiImg,
     },
     {
       id: "ev-5",
       title: "Creative Thinking",
       category: "People",
       caption: "Team members driving clarity and execution",
-      image: "/images/Selvi.JPG",
+      image: selviImg,
     },
     {
       id: "ev-6",
       title: "People & Operations",
       category: "Culture",
       caption: "Nurturing an open, supportive workplace",
-      image: "/images/Sahaj_Maniya.JPG",
+      image: sahajImg,
     },
   ],
 };

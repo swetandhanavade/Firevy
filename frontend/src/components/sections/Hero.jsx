@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import {
   ArrowRight,
@@ -6,6 +6,8 @@ import {
   Code2,
   Minus,
   Palette,
+  Pause,
+  Play,
   Plus,
   Quote,
   Rocket,
@@ -15,7 +17,12 @@ import {
   Sparkles,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
 import "../../styles/Hero.css";
+
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const heroPrinciples = [
   { number: "01", label: "Ideas into impact" },
@@ -126,6 +133,7 @@ const projects = [
     title: "Digital experiences that inspire",
     description:
       "A modern digital presence built to make brands stand out.",
+    video: "/videos/work-brand.mp4",
     image:
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85",
   },
@@ -135,6 +143,7 @@ const projects = [
     title: "Shopping made effortless",
     description:
       "A seamless shopping experience focused on simplicity and speed.",
+    video: "/videos/work-ecom.mp4",
     image:
       "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=85",
   },
@@ -144,6 +153,7 @@ const projects = [
     title: "Technology with purpose",
     description:
       "A scalable platform designed to solve real business challenges.",
+    video: "/videos/work-webapp.mp4",
     image:
       "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=85",
   },
@@ -269,26 +279,250 @@ function HomeLabel({ children }) {
 
 export default function Hero() {
   const [activeStep, setActiveStep] = useState(0);
+  const [reelPlaying, setReelPlaying] = useState(true);
+  const homeRef = useRef(null);
+  const reelVideoRef = useRef(null);
+
+  const toggleReel = () => {
+    const video = reelVideoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.play().catch(() => {});
+      setReelPlaying(true);
+    } else {
+      video.pause();
+      setReelPlaying(false);
+    }
+  };
+
+  useLayoutEffect(() => {
+    if (!homeRef.current) return undefined;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (reducedMotion) return undefined;
+
+    let ctx;
+    let cancelled = false;
+    const splits = [];
+    const hoverCleanups = [];
+
+    const runAnimations = () => {
+      if (cancelled || !homeRef.current) return;
+
+      ctx = gsap.context(() => {
+        // 1. Hero kinetic entrance (MadeByShape SplitText cascade)
+        const heroTl = gsap.timeline({ defaults: { ease: "expo.out" } });
+
+        const heroLabel = homeRef.current.querySelector(".hm-hero .hm-label");
+        if (heroLabel) {
+          heroTl.from(heroLabel, { y: 18, opacity: 0, duration: 0.6 }, 0);
+        }
+
+        const heroLines = gsap.utils.toArray(".hm-hero-line", homeRef.current);
+        if (heroLines.length) {
+          const titleSplit = SplitText.create(heroLines, {
+            type: "words,chars",
+            wordsClass: "hm-split-word",
+          });
+          splits.push(titleSplit);
+          heroTl.from(
+            titleSplit.chars,
+            {
+              yPercent: 115,
+              rotateZ: 3,
+              opacity: 0,
+              duration: 0.95,
+              stagger: { each: 0.015, from: "start" },
+            },
+            0.08
+          );
+        }
+
+        const heroLead = homeRef.current.querySelector(".hm-hero-lead");
+        if (heroLead) {
+          const leadSplit = SplitText.create(heroLead, {
+            type: "lines,words",
+            mask: "lines",
+            wordsClass: "hm-split-word",
+          });
+          splits.push(leadSplit);
+          heroTl.from(
+            leadSplit.lines,
+            {
+              yPercent: 110,
+              opacity: 0,
+              duration: 0.85,
+              ease: "power4.out",
+              stagger: 0.08,
+            },
+            0.32
+          );
+        }
+
+        const heroBody = homeRef.current.querySelector(".hm-hero-body");
+        if (heroBody) {
+          heroTl.from(
+            heroBody,
+            { y: 18, opacity: 0, duration: 0.7, ease: "power3.out" },
+            0.46
+          );
+        }
+
+        // 2. Oversized display headings ("Services", "Process")
+        const giantWords = gsap.utils.toArray(".hm-giant-word", homeRef.current);
+        giantWords.forEach((heading) => {
+          const wordSplit = SplitText.create(heading, {
+            type: "chars",
+            mask: "chars",
+          });
+          splits.push(wordSplit);
+
+          gsap.from(wordSplit.chars, {
+            yPercent: 115,
+            rotateZ: 4,
+            opacity: 0,
+            duration: 0.9,
+            ease: "expo.out",
+            stagger: 0.045,
+            scrollTrigger: {
+              trigger: heading,
+              start: "top 86%",
+              once: true,
+            },
+          });
+
+          gsap.to(heading, {
+            x: () => (window.innerWidth > 680 ? -28 : -10),
+            ease: "none",
+            scrollTrigger: {
+              trigger: heading.closest("section") || heading,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1,
+            },
+          });
+        });
+
+        // 3. Section headings & narrative leads — masked line reveals
+        const lineTargets = gsap.utils.toArray(
+          ".hm-showcase-statement, .hm-story-heading, .hm-story-lead, .hm-section-title, .hm-approach-desc, .hm-testimonials-intro h2",
+          homeRef.current
+        );
+        lineTargets.forEach((el) => {
+          const lineSplit = SplitText.create(el, {
+            type: "lines,words",
+            mask: "lines",
+            wordsClass: "hm-split-word",
+          });
+          splits.push(lineSplit);
+
+          gsap.from(lineSplit.lines, {
+            yPercent: 110,
+            opacity: 0,
+            duration: 0.85,
+            ease: "power4.out",
+            stagger: 0.08,
+            scrollTrigger: {
+              trigger: el,
+              start: "top 86%",
+              once: true,
+            },
+          });
+        });
+
+        // 4. Interactive process row titles — hover character wave
+        const approachTriggers = gsap.utils.toArray(
+          ".hm-approach-trigger",
+          homeRef.current
+        );
+        approachTriggers.forEach((trigger) => {
+          const titleEl = trigger.querySelector(".hm-approach-heading h3");
+          if (!titleEl) return;
+          const rowSplit = SplitText.create(titleEl, {
+            type: "words,chars",
+            wordsClass: "hm-split-word",
+          });
+          splits.push(rowSplit);
+
+          const onEnter = () => {
+            if (window.matchMedia("(pointer: coarse)").matches) return;
+            gsap.fromTo(
+              rowSplit.chars,
+              { y: 0 },
+              {
+                y: -4,
+                duration: 0.22,
+                ease: "power2.out",
+                stagger: { each: 0.012, yoyo: true, repeat: 1 },
+                overwrite: "auto",
+              }
+            );
+          };
+
+          trigger.addEventListener("mouseenter", onEnter);
+          hoverCleanups.push(() =>
+            trigger.removeEventListener("mouseenter", onEnter)
+          );
+        });
+
+        // 5. Closing CTA oversized headline — masked char cascade
+        const closingLines = gsap.utils.toArray(
+          ".hm-closing-line",
+          homeRef.current
+        );
+        if (closingLines.length) {
+          const closingSplit = SplitText.create(closingLines, {
+            type: "words,chars",
+            wordsClass: "hm-split-word",
+          });
+          splits.push(closingSplit);
+
+          gsap.from(closingSplit.chars, {
+            yPercent: 115,
+            rotateZ: 3,
+            opacity: 0,
+            duration: 0.9,
+            ease: "expo.out",
+            stagger: 0.02,
+            scrollTrigger: {
+              trigger: ".hm-closing-title",
+              start: "top 86%",
+              once: true,
+            },
+          });
+        }
+      }, homeRef);
+
+      ScrollTrigger.refresh();
+    };
+
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(runAnimations);
+    } else {
+      runAnimations();
+    }
+
+    return () => {
+      cancelled = true;
+      hoverCleanups.forEach((fn) => fn());
+      splits.forEach((s) => s.revert());
+      ctx?.revert();
+    };
+  }, []);
 
   return (
-    <main className="firevy-home">
-      {/* SECTION 1: HERO & STUDIO SHOWCASE (AboutHero layout) */}
+    <main className="firevy-home" ref={homeRef}>
+      {/* SECTION 1: HERO & STUDIO SHOWCASE (MadeByShape showreel layout) */}
       <section className="hm-hero" id="home">
         <div className="hm-shell">
           <HomeLabel>Digital innovation studio</HomeLabel>
 
-          <motion.h1
-            className="hm-hero-title"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <span>
-              Build what&rsquo;s next.
-              <br />
-            </span>
-            <span>Make it matter.</span>
-          </motion.h1>
+          <h1 className="hm-hero-title">
+            <span className="hm-hero-line">Build what&rsquo;s next.</span>
+            <span className="hm-hero-line">Make it matter.</span>
+          </h1>
 
           <div className="hm-hero-split">
             <div className="hm-hero-principles" aria-label="Studio principles">
@@ -301,16 +535,7 @@ export default function Hero() {
               ))}
             </div>
 
-            <motion.div
-              className="hm-hero-lead-col"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.55,
-                delay: 0.08,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
+            <div className="hm-hero-lead-col">
               <p className="hm-hero-lead">
                 We design and develop digital experiences that help ambitious
                 brands grow, connect and lead in a changing world.
@@ -334,7 +559,7 @@ export default function Hero() {
                   <ArrowRight size={16} />
                 </Link>
               </div>
-            </motion.div>
+            </div>
           </div>
 
           <motion.div
@@ -347,11 +572,15 @@ export default function Hero() {
               ease: [0.22, 1, 0.36, 1],
             }}
           >
-            <img
-              src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=90"
-              alt="Modern digital workspace"
-              className="hm-showcase-img"
-              loading="eager"
+            <video
+              ref={reelVideoRef}
+              className="hm-showcase-img hm-showcase-video"
+              src="/videos/showreel.mp4"
+              poster="/images/team.jpeg"
+              autoPlay
+              loop
+              muted
+              playsInline
             />
             <div className="hm-showcase-grid" aria-hidden="true" />
             <div className="hm-showcase-glow" aria-hidden="true" />
@@ -371,13 +600,26 @@ export default function Hero() {
 
             <div className="hm-showcase-bottom">
               <h2 className="hm-showcase-statement">Ideas into impact.</h2>
-              <div className="hm-showcase-stamp" aria-hidden="true">
-                <span>FIREVY</span>
-                <b>
-                  Built for
-                  <br />
-                  what&rsquo;s next
-                </b>
+              <div className="hm-showcase-actions">
+                <button
+                  type="button"
+                  className="hm-reel-toggle"
+                  onClick={toggleReel}
+                  aria-label={
+                    reelPlaying ? "Pause showreel video" : "Play showreel video"
+                  }
+                >
+                  {reelPlaying ? <Pause size={15} /> : <Play size={15} />}
+                  <span>{reelPlaying ? "Pause reel" : "Play reel"}</span>
+                </button>
+                <div className="hm-showcase-stamp" aria-hidden="true">
+                  <span>FIREVY</span>
+                  <b>
+                    Built for
+                    <br />
+                    what&rsquo;s next
+                  </b>
+                </div>
               </div>
             </div>
           </motion.div>
@@ -593,12 +835,24 @@ export default function Hero() {
                 transition={{ duration: 0.45, delay: index * 0.05 }}
               >
                 <Link to="/work" className="hm-work-wrap">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="hm-work-img"
-                    loading="lazy"
-                  />
+                  {project.video ? (
+                    <video
+                      src={project.video}
+                      poster={project.image}
+                      className="hm-work-img hm-work-video"
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                    />
+                  ) : (
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="hm-work-img"
+                      loading="lazy"
+                    />
+                  )}
                   <div className="hm-work-top">
                     <span className="hm-work-cat">{project.category}</span>
                     <span className="hm-media-badge" style={{ position: "static" }}>
@@ -795,9 +1049,8 @@ export default function Hero() {
           <HomeLabel>07 / Let&rsquo;s create something</HomeLabel>
 
           <h2 className="hm-closing-title">
-            Your next big idea
-            <br />
-            starts here
+            <span className="hm-closing-line">Your next big idea</span>
+            <span className="hm-closing-line">starts here</span>
           </h2>
 
           <div className="hm-closing-actions">
