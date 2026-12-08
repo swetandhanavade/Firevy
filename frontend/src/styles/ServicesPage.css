@@ -200,13 +200,13 @@
   align-items: center;
   justify-content: center;
   color: var(--sp-ink);
-  opacity: 0.04;
+  opacity: 0.075;
   will-change: transform, opacity;
 }
 
 :root[data-theme="dark"] .sp-dev-glyph {
   color: #96b4ff;
-  opacity: 0.055;
+  opacity: 0.1;
 }
 
 .sp-slot-wm-figma {
@@ -216,151 +216,167 @@
 }
 
 .sp-slot-wm-react {
-  top: 10%;
+  top: 9%;
   right: max(10px, calc(50% - 680px));
   transform: rotate(12deg);
 }
 
 .sp-slot-wm-ts {
-  top: 36%;
+  top: 35%;
   left: 34%;
   transform: rotate(-7deg);
-  opacity: 0.032;
+  opacity: 0.055;
 }
 
 .sp-slot-wm-docker {
-  top: 45%;
-  right: max(60px, calc(50% - 520px));
+  top: 43%;
+  right: max(56px, calc(50% - 525px));
   transform: rotate(9deg);
 }
 
 .sp-dev-tile {
   position: absolute;
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(1, 2, 2, 0.08);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(1, 2, 2, 0.1);
   box-shadow:
-    0 12px 30px rgba(15, 23, 34, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+    0 16px 36px rgba(15, 23, 34, 0.08),
+    0 2px 6px rgba(49, 92, 255, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: #17283e;
-  opacity: 0.72;
+  opacity: 0.92;
   will-change: transform, opacity;
 }
 
 :root[data-theme="dark"] .sp-dev-tile {
-  background: rgba(21, 30, 44, 0.74);
-  border: 1px solid rgba(132, 166, 255, 0.16);
+  background: rgba(24, 35, 52, 0.86);
+  border: 1px solid rgba(132, 166, 255, 0.24);
   box-shadow:
-    0 14px 34px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  color: #dce7ff;
-  opacity: 0.68;
+    0 18px 40px rgba(0, 0, 0, 0.36),
+    0 0 24px rgba(77, 115, 255, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  color: #e6efff;
+  opacity: 0.9;
 }
 
 .sp-dev-tile-sm {
-  width: 46px;
-  height: 46px;
-  border-radius: 13px;
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
 }
 
 .sp-dev-tone-blue {
-  border-color: rgba(49, 92, 255, 0.16);
+  border-color: rgba(49, 92, 255, 0.24);
 }
 
 :root[data-theme="dark"] .sp-dev-tone-blue {
-  border-color: rgba(105, 146, 255, 0.24);
+  border-color: rgba(105, 146, 255, 0.34);
+}
+
+.sp-dev-tone-green {
+  border-color: rgba(68, 175, 110, 0.26);
+}
+
+.sp-dev-tone-amber {
+  border-color: rgba(235, 180, 62, 0.28);
+}
+
+.sp-dev-tone-pink {
+  border-color: rgba(225, 0, 152, 0.24);
 }
 
 .sp-slot-figma {
-  top: 15%;
-  left: max(18px, calc(50% - 645px));
+  top: 13%;
+  left: max(14px, calc(50% - 650px));
   transform: rotate(-8deg);
 }
 
 .sp-slot-ts {
-  top: 11%;
-  right: max(120px, calc(50% - 510px));
+  top: 9%;
+  right: max(135px, calc(50% - 520px));
   transform: rotate(7deg);
 }
 
 .sp-slot-react {
-  top: 23%;
-  right: max(20px, calc(50% - 655px));
+  top: 22%;
+  right: max(14px, calc(50% - 665px));
   transform: rotate(-6deg);
 }
 
 .sp-slot-next {
-  top: 39%;
-  left: max(14px, calc(50% - 675px));
+  top: 38%;
+  left: max(12px, calc(50% - 680px));
   transform: rotate(6deg);
-  opacity: 0.48;
+  opacity: 0.78;
 }
 
 .sp-slot-tailwind {
-  top: 40%;
-  right: max(22px, calc(50% - 645px));
+  top: 39%;
+  right: max(16px, calc(50% - 655px));
   transform: rotate(8deg);
 }
 
 .sp-slot-aws {
-  top: 45%;
-  right: max(130px, calc(50% - 410px));
+  top: 44%;
+  right: max(130px, calc(50% - 430px));
   transform: rotate(-5deg);
+  opacity: 0.86;
 }
 
 .sp-slot-docker {
   top: 52%;
-  right: max(240px, calc(50% - 265px));
+  right: max(235px, calc(50% - 285px));
   transform: rotate(6deg);
+  opacity: 0.86;
 }
 
 .sp-slot-node {
   top: 55%;
-  right: max(48px, calc(50% - 545px));
+  right: max(40px, calc(50% - 565px));
   transform: rotate(-7deg);
 }
 
 .sp-slot-python {
-  top: 44%;
-  right: max(335px, calc(50% - 140px));
+  top: 42%;
+  right: max(340px, calc(50% - 145px));
   transform: rotate(4deg);
-  opacity: 0.46;
+  opacity: 0.76;
 }
 
 .sp-slot-flutter {
   top: 57%;
-  left: max(24px, calc(50% - 610px));
+  left: max(20px, calc(50% - 615px));
   transform: rotate(-9deg);
-  opacity: 0.44;
+  opacity: 0.78;
 }
 
 .sp-slot-graphql {
-  top: 28%;
-  left: 44%;
+  top: 26%;
+  left: 43%;
   transform: rotate(-10deg);
-  opacity: 0.24;
+  opacity: 0.48;
 }
 
 .sp-slot-postgres {
-  top: 56%;
+  top: 57%;
   right: max(350px, calc(50% - 20px));
   transform: rotate(8deg);
-  opacity: 0.36;
+  opacity: 0.72;
 }
 
 :root[data-theme="dark"] .sp-slot-graphql {
-  opacity: 0.26;
+  opacity: 0.52;
 }
 
 :root[data-theme="dark"] .sp-slot-postgres {
-  opacity: 0.42;
+  opacity: 0.78;
 }
 
 .sp-hero-label {
@@ -519,12 +535,12 @@
   transform: translateY(-50%) rotate(-10deg);
   display: inline-flex;
   color: var(--sp-ink);
-  opacity: 0.045;
+  opacity: 0.085;
 }
 
 :root[data-theme="dark"] .sp-group-watermark {
   color: #88abff;
-  opacity: 0.06;
+  opacity: 0.11;
 }
 
 .sp-group-tile-cluster {
@@ -534,7 +550,7 @@
 }
 
 .sp-group-g-1 {
-  top: 14%;
+  top: 12%;
   left: 2%;
   transform: rotate(-7deg);
 }
@@ -546,42 +562,42 @@
 }
 
 .sp-group-g-3 {
-  top: 16%;
+  top: 14%;
   left: 34%;
   transform: rotate(-5deg);
 }
 
 .sp-group-g-4 {
-  top: 52%;
+  top: 50%;
   left: 52%;
   transform: rotate(8deg);
 }
 
 .sp-group-g-5 {
-  top: 18%;
+  top: 16%;
   left: 68%;
   transform: rotate(-6deg);
 }
 
 .sp-group-g-6 {
-  top: 54%;
+  top: 52%;
   left: 84%;
   transform: rotate(5deg);
-  opacity: 0.45;
+  opacity: 0.78;
 }
 
 .sp-group-g-7 {
   top: 12%;
   left: 98%;
   transform: rotate(-8deg);
-  opacity: 0.36;
+  opacity: 0.72;
 }
 
 .sp-group-g-8 {
-  top: 50%;
+  top: 48%;
   left: 112%;
   transform: rotate(7deg);
-  opacity: 0.3;
+  opacity: 0.68;
 }
 
 .sp-group-body {
@@ -1059,7 +1075,7 @@
   top: 12%;
   right: 2%;
   transform: rotate(9deg);
-  opacity: 0.48;
+  opacity: 0.82;
 }
 
 .sp-closing-c-5 {
@@ -1072,7 +1088,7 @@
   top: 66%;
   right: 42%;
   transform: rotate(7deg);
-  opacity: 0.44;
+  opacity: 0.76;
 }
 
 .sp-closing-label {
@@ -1711,15 +1727,25 @@
   }
 
   .sp-dev-tile {
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+  }
+
+  .sp-dev-tile svg {
+    width: 30px;
+    height: 30px;
   }
 
   .sp-dev-tile-sm {
-    width: 40px;
-    height: 40px;
-    border-radius: 11px;
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+  }
+
+  .sp-dev-tile-sm svg {
+    width: 26px;
+    height: 26px;
   }
 
   .sp-group-tile-cluster {
@@ -1784,20 +1810,20 @@
   }
 
   .sp-dev-tile {
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    opacity: 0.52;
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    opacity: 0.78;
   }
 
   .sp-dev-tile svg {
-    width: 20px;
-    height: 20px;
+    width: 24px;
+    height: 24px;
   }
 
   .sp-dev-glyph {
-    opacity: 0.032;
-    transform: scale(0.68);
+    opacity: 0.065;
+    transform: scale(0.72);
   }
 
   .sp-slot-figma {

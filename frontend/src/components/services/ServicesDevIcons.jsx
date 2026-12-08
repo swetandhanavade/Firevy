@@ -29,10 +29,10 @@ import {
 } from "@dev.icons/react/mono";
 
 const HERO_WATERMARKS = [
-  { key: "wm-figma", Icon: FigmaMono, slot: "wm-figma", size: 156 },
-  { key: "wm-react", Icon: ReactMono, slot: "wm-react", size: 196 },
-  { key: "wm-ts", Icon: TypescriptMono, slot: "wm-ts", size: 148 },
-  { key: "wm-docker", Icon: DockerMono, slot: "wm-docker", size: 172 },
+  { key: "wm-figma", Icon: FigmaMono, slot: "wm-figma", size: 196 },
+  { key: "wm-react", Icon: ReactMono, slot: "wm-react", size: 240 },
+  { key: "wm-ts", Icon: TypescriptMono, slot: "wm-ts", size: 180 },
+  { key: "wm-docker", Icon: DockerMono, slot: "wm-docker", size: 212 },
 ];
 
 const HERO_TILES = [
@@ -201,7 +201,7 @@ export function HeroDeviconBackdrop() {
             .filter(Boolean)
             .join(" ")}
         >
-          <Icon size={28} />
+          <Icon size={36} />
         </div>
       ))}
     </div>
@@ -222,7 +222,7 @@ export function GroupDeviconBackdrop({ groupId }) {
       aria-hidden="true"
     >
       <span className="sp-group-watermark">
-        <Watermark size={210} />
+        <Watermark size={250} />
       </span>
 
       <div className="sp-group-tile-cluster">
@@ -240,7 +240,7 @@ export function GroupDeviconBackdrop({ groupId }) {
               .filter(Boolean)
               .join(" ")}
           >
-            <Icon size={22} />
+            <Icon size={30} />
           </div>
         ))}
       </div>
@@ -268,7 +268,7 @@ export function ClosingDeviconBackdrop() {
             .filter(Boolean)
             .join(" ")}
         >
-          <Icon size={22} />
+          <Icon size={30} />
         </div>
       ))}
     </div>
