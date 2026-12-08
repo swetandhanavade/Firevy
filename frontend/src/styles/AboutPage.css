@@ -1689,6 +1689,33 @@
   }
 }
 
+@media (max-width: 480px) {
+  .ab-hero-title,
+  .ab-closing-title {
+    font-size: clamp(34px, 10.2vw, 52px);
+  }
+
+  .ab-giant-word {
+    font-size: clamp(42px, 13.5vw, 64px);
+  }
+
+  .ab-sub-title {
+    font-size: clamp(32px, 9.5vw, 48px);
+  }
+
+  .ab-showcase-statement {
+    font-size: clamp(26px, 7.5vw, 36px);
+  }
+
+  .ab-leader-quote {
+    padding: 20px;
+  }
+
+  .ab-brochure-card {
+    padding: 22px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ab-marquee-track {
     animation: none;

@@ -2722,15 +2722,15 @@
   }
 
   .showcase-stamp {
-    right: -1%;
+    right: 2%;
     bottom: 12%;
-    width: 120px;
-    min-height: 120px;
-    padding: 13px;
+    width: 112px;
+    min-height: 112px;
+    padding: 12px;
   }
 
   .showcase-stamp strong {
-    font-size: 19px;
+    font-size: 18px;
   }
 
   .floating-card {
@@ -2740,12 +2740,12 @@
 
   .floating-card-top {
     top: 4%;
-    right: -1%;
+    right: 2%;
   }
 
   .floating-card-bottom {
     bottom: 20%;
-    left: 1%;
+    left: 2%;
   }
 
   .floating-icon {
@@ -2828,16 +2828,62 @@
   }
 
   .about-floating {
-    right: -5px;
+    right: 6px;
     bottom: 52px;
   }
 
   .about-number {
-    left: -5px;
+    left: 6px;
   }
 
   .project-visual {
     height: 260px;
+  }
+}
+
+@media (max-width: 960px) {
+  .services-grid,
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-grid,
+  .industries-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+}
+
+@media (max-width: 440px) {
+  .hero-title {
+    font-size: clamp(36px, 11vw, 48px);
+    letter-spacing: -0.05em;
+  }
+
+  .intro-heading {
+    font-size: clamp(30px, 9.5vw, 42px);
+    letter-spacing: -0.045em;
+  }
+
+  .section-title {
+    font-size: clamp(30px, 9vw, 40px);
+    letter-spacing: -0.045em;
+  }
+
+  .testimonial-card {
+    padding: 32px 20px;
+  }
+
+  .testimonial-card blockquote {
+    font-size: clamp(20px, 5.8vw, 28px);
+  }
+
+  .contact-card {
+    padding: 36px 22px;
+  }
+
+  .contact-content h2 {
+    font-size: clamp(28px, 8.5vw, 38px);
   }
 }
 

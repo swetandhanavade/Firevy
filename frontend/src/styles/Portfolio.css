@@ -250,7 +250,13 @@
   .portfolio-hero .container { grid-template-columns: 1fr .8fr; }
   .approach-panel { gap: 35px; padding: 45px; }
   .portfolio-toolbar { align-items: flex-start; flex-direction: column; }
-  .portfolio-search { width: 100%; }
+  .portfolio-search { width: 100%; min-width: 0; }
+}
+
+@media (max-width: 920px) {
+  .portfolio-hero .container,
+  .approach-panel { grid-template-columns: 1fr; }
+  .portfolio-cta-inner { flex-direction: column; align-items: flex-start; }
 }
 
 @media (max-width: 760px) {
@@ -287,6 +293,10 @@
   .filter-chip { padding: 9px 12px; }
   .project-card-content { padding: 19px; }
   .portfolio-cta-button { width: 100%; }
+  .orbit-one { width: min(86vw, 310px); height: min(58vw, 210px); }
+  .orbit-two { width: min(90vw, 330px); height: min(64vw, 240px); }
+  .art-circle { width: min(72vw, 250px); height: min(72vw, 250px); }
+  .art-main-card { width: min(100%, 320px); }
 }
 
 /* ==========================================
@@ -526,12 +536,12 @@
   }
 
   .category-art-circle {
-    width: 270px;
-    height: 270px;
+    width: min(76vw, 270px);
+    height: min(76vw, 270px);
   }
 
   .category-art-card {
-    width: 290px;
+    width: min(100%, 290px);
     min-height: 270px;
     padding: 24px;
   }
