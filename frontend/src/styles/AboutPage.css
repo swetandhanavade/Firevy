@@ -105,7 +105,7 @@
 }
 
 .about-frame-type {
-  font: 800 clamp(46px, 4.8vw, 66px) / 0.96 Manrope, sans-serif;
+  font: 800 clamp(46px, 4.8vw, 66px) / 0.96 "Oldschool Grotesk", "DM Sans", sans-serif;
   letter-spacing: -3.5px;
   color: #ffffff;
 }
@@ -178,7 +178,7 @@
 }
 
 .about-frame-mark {
-  font: 800 34px / 0.8 Manrope, sans-serif;
+  font: 800 34px / 0.8 "Oldschool Grotesk", "DM Sans", sans-serif;
   letter-spacing: -2px;
   color: #ffffff;
 }
@@ -214,7 +214,7 @@
 }
 
 .about-hero-stamp b {
-  font: 800 16px / 1.08 Manrope, sans-serif;
+  font: 800 16px / 1.08 "Oldschool Grotesk", "DM Sans", sans-serif;
   margin: 5px 0;
 }
 
@@ -223,7 +223,7 @@
 }
 
 .about-hero-title {
-  font: 800 clamp(38px, 4.5vw, 56px) / 1.08 Manrope, sans-serif;
+  font: 800 clamp(38px, 4.5vw, 56px) / 1.08 "Oldschool Grotesk", "DM Sans", sans-serif;
   letter-spacing: -2.6px;
   color: var(--navy);
   margin: 20px 0 20px;
@@ -270,7 +270,7 @@
 }
 
 .principle-num {
-  font: 800 12px Manrope, sans-serif;
+  font: 800 12px "Oldschool Grotesk", "DM Sans", sans-serif;
   color: var(--blue);
 }
 
@@ -382,7 +382,7 @@
 }
 
 .story-canvas-pillar b {
-  font: 800 24px / 1.2 Manrope, sans-serif;
+  font: 800 24px / 1.2 "Oldschool Grotesk", "DM Sans", sans-serif;
   letter-spacing: -0.9px;
   color: var(--navy);
 }
@@ -516,13 +516,13 @@
 }
 
 .approach-row-num {
-  font: 800 13px Manrope, sans-serif;
+  font: 800 13px "Oldschool Grotesk", "DM Sans", sans-serif;
   color: var(--blue);
   padding-top: 5px;
 }
 
 .approach-row-heading h3 {
-  font: 700 21px / 1.25 Manrope, sans-serif;
+  font: 700 21px / 1.25 "Oldschool Grotesk", "DM Sans", sans-serif;
   letter-spacing: -0.6px;
   color: var(--navy);
   margin: 0 0 8px;
@@ -689,7 +689,7 @@
 
 .portrait-index {
   align-self: flex-start;
-  font: 800 11px Manrope, sans-serif;
+  font: 800 11px "Oldschool Grotesk", "DM Sans", sans-serif;
   color: var(--blue);
   letter-spacing: 1px;
 }
@@ -746,7 +746,7 @@
 }
 
 .team-profile-meta h3 {
-  font: 700 16px / 1.3 Manrope, sans-serif;
+  font: 700 16px / 1.3 "Oldschool Grotesk", "DM Sans", sans-serif;
   color: var(--navy);
   margin: 0 0 4px;
 }
@@ -817,13 +817,13 @@
 
 .why-pillar-num {
   display: inline-block;
-  font: 800 12px Manrope, sans-serif;
+  font: 800 12px "Oldschool Grotesk", "DM Sans", sans-serif;
   color: var(--blue);
   margin-bottom: 16px;
 }
 
 .why-pillar h3 {
-  font: 700 20px / 1.25 Manrope, sans-serif;
+  font: 700 20px / 1.25 "Oldschool Grotesk", "DM Sans", sans-serif;
   letter-spacing: -0.5px;
   color: var(--navy);
   margin: 0 0 10px;
@@ -880,7 +880,7 @@
 }
 
 .testimonial-counter {
-  font: 700 12px Manrope, sans-serif;
+  font: 700 12px "Oldschool Grotesk", "DM Sans", sans-serif;
   color: var(--muted);
   letter-spacing: 1px;
 }
@@ -920,7 +920,7 @@
 
 .testimonial-quote {
   margin: 0 0 28px;
-  font: 600 clamp(19px, 2vw, 23px) / 1.55 Manrope, sans-serif;
+  font: 600 clamp(19px, 2vw, 23px) / 1.55 "Oldschool Grotesk", "DM Sans", sans-serif;
   letter-spacing: -0.4px;
   color: var(--navy);
 }
@@ -959,7 +959,7 @@
 }
 
 .about-cta-copy h2 {
-  font: 800 clamp(30px, 3.6vw, 44px) / 1.12 Manrope, sans-serif;
+  font: 800 clamp(30px, 3.6vw, 44px) / 1.12 "Oldschool Grotesk", "DM Sans", sans-serif;
   letter-spacing: -1.8px;
   color: var(--navy);
   margin: 16px 0 12px;

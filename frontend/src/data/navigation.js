@@ -10,12 +10,12 @@ export const headerNavigation = [
     name: "Services",
     basePath: "/services",
     items: [
+      ["Product & UX Design", "/services/product-ux-design"],
+      ["UI & Design Systems", "/services/ui-design-systems"],
+      ["Brand Identity", "/services/brand-identity"],
       ["Custom Software", "/services/custom-software"],
-      ["Web & Mobile Apps", "/services/web-mobile-apps"],
       ["Cloud & DevOps", "/services/cloud-devops"],
-      ["AI & Automation", "/services/ai-automation"],
-      ["Quality & Security", "/services/quality-security"],
-      ["Product Engineering", "/services/product-engineering"],
+      ["Ongoing Support", "/services/ongoing-support"],
     ],
   },
   {
