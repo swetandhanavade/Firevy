@@ -11,16 +11,12 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script>
       try {
-        if (localStorage.getItem("firevy-theme") === "dark") {
-          document.documentElement.dataset.theme = "dark";
-          document.documentElement.style.colorScheme = "dark";
-          document
-            .querySelector('meta[name="theme-color"]')
-            .setAttribute("content", "#121a24");
-        }
+        localStorage.removeItem("firevy-theme");
       } catch {
-        // The app defaults to light theme when browser storage is unavailable.
+        // Ignore storage restrictions.
       }
+      delete document.documentElement.dataset.theme;
+      document.documentElement.style.colorScheme = "light";
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

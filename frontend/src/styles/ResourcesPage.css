@@ -35,7 +35,7 @@
   box-sizing: border-box;
 }
 
-.resources-page a {
+:where(.resources-page) a {
   color: inherit;
   text-decoration: none;
 }
@@ -111,6 +111,7 @@
 }
 
 /* Shape pill button with accent arrow circle */
+.resources-page a.rs-pill-btn,
 .rs-pill-btn {
   display: inline-flex;
   align-items: center;
@@ -129,6 +130,7 @@
     box-shadow 0.25s ease;
 }
 
+:root[data-theme="dark"] .resources-page a.rs-pill-btn,
 :root[data-theme="dark"] .rs-pill-btn {
   background: #f2f2ee;
   color: #121a24;

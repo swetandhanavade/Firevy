@@ -1,302 +1,217 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import {
   ArrowRight,
   ArrowUpRight,
+  BrainCircuit,
+  Cloud,
   Code2,
-  Minus,
   Palette,
-  Pause,
-  Play,
-  Plus,
   Quote,
-  Rocket,
-  Search,
-  ShoppingBag,
+  ShieldCheck,
   Smartphone,
-  Sparkles,
 } from "lucide-react";
-import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
+import { testimonials } from "../../data/aboutData";
+import StudioSlider from "../services/StudioSlider";
+import showreelVideo from "../../assets/videos/showreel.mp4";
+import workBrandVideo from "../../assets/videos/work-brand.mp4";
+import workEcomVideo from "../../assets/videos/work-ecom.mp4";
+import workWebappVideo from "../../assets/videos/work-webapp.mp4";
+import culturePoster from "../../assets/about/our_culture.JPG";
 import "../../styles/Hero.css";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-const heroPrinciples = [
-  { number: "01", label: "Ideas into impact" },
-  { number: "02", label: "Creative minds" },
-  { number: "03", label: "Real results" },
+const PARTNER_MARQUEE = [
+  "Google",
+  "Microsoft",
+  "Amazon",
+  "Meta",
+  "Adobe",
+  "IBM",
+  "NVIDIA",
+  "Oracle",
+  "Salesforce",
+  "ISO 27001",
+  "Clutch",
 ];
 
-const brands = [
-  { name: "Google" },
-  { name: "Microsoft" },
-  { name: "Amazon" },
-  { name: "Meta" },
-  { name: "Adobe" },
-  { name: "IBM" },
-  { name: "NVIDIA" },
-  { name: "Oracle" },
-  { name: "Salesforce" },
+const FEATURED_WORK = [
+  {
+    slug: "nexaflow-enterprise-erp-portal",
+    to: "/portfolio/enterprise-software/nexaflow-enterprise-erp-portal",
+    year: "2026",
+    client: "NexaFlow Systems",
+    category: "Enterprise Software",
+    title: "Unified ERP & operations portal for multi-region teams.",
+    metric: "48% faster order-to-invoice cycle",
+    video: workWebappVideo,
+  },
+  {
+    slug: "medpulse-patient-clinician-suite",
+    to: "/portfolio/web-mobile/medpulse-patient-clinician-suite",
+    year: "2025",
+    client: "MedPulse Health IT",
+    category: "Web & Mobile",
+    title: "Cross-platform patient & clinician scheduling suite.",
+    metric: "40% fewer missed appointments",
+    video: workEcomVideo,
+  },
+  {
+    slug: "vantage-ai-ticket-triage-automation",
+    to: "/portfolio/ai-data/vantage-ai-ticket-triage-automation",
+    year: "2026",
+    client: "Vantage Data Desk",
+    category: "AI & Data",
+    title: "AI-assisted IT ticket triage & compliance reporting.",
+    metric: "62% reduction in manual triage",
+    video: workBrandVideo,
+  },
+  {
+    slug: "cargolink-cloud-devops-migration",
+    to: "/portfolio/cloud-devops/cargolink-cloud-devops-migration",
+    year: "2025",
+    client: "CargoLink Logistics",
+    category: "Cloud & DevOps",
+    title: "Zero-downtime AWS migration & automated CI/CD.",
+    metric: "65% faster production releases",
+    image: culturePoster,
+  },
 ];
 
-const whoWeAreNotes = [
+const EXPERTISE_CARDS = [
   {
-    label: "Strategy first",
-    value: "Every decision starts with your business goals.",
-  },
-  {
-    label: "Design that connects",
-    value: "Thoughtful experiences made for real people.",
-  },
-  {
-    label: "Technology that scales",
-    value: "Flexible digital foundations for future growth.",
-  },
-];
-
-const services = [
-  {
-    number: "01",
-    slug: "custom-software",
-    icon: Code2,
-    title: "Web Development",
-    image:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85",
-    description:
-      "Fast, scalable and high-performing websites built to turn visitors into customers.",
-    tags: ["React", "Node.js", "Next.js"],
-  },
-  {
-    number: "02",
-    slug: "web-mobile-apps",
-    icon: Smartphone,
-    title: "App Development",
-    image:
-      "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=85",
-    description:
-      "Powerful mobile experiences designed around your users and business goals.",
-    tags: ["Mobile Apps", "Cross Platform"],
-  },
-  {
-    number: "03",
+    num: "01",
     slug: "product-ux-design",
     icon: Palette,
-    title: "UI/UX Design",
-    image:
-      "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=900&q=85",
-    description:
-      "Beautiful, intuitive digital experiences that make every interaction feel effortless.",
-    tags: ["Product Design", "Prototyping"],
+    title: "Product & UX Design",
+    desc: "Research-led interface design, interactive prototypes, and tokenized design systems crafted for clarity.",
+    tags: ["Figma Systems", "User Flows", "WCAG AA"],
   },
   {
-    number: "04",
+    num: "02",
     slug: "custom-software",
-    icon: ShoppingBag,
-    title: "E-Commerce",
-    image:
-      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=85",
-    description:
-      "Conversion-focused online stores that make shopping simple and seamless.",
-    tags: ["Online Stores", "Payments"],
-  },
-  {
-    number: "05",
-    slug: "technical-seo",
-    icon: Search,
-    title: "Digital Growth",
-    image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85",
-    description:
-      "Smart digital strategies that improve visibility, reach and business growth.",
-    tags: ["SEO", "Marketing"],
-  },
-  {
-    number: "06",
-    slug: "ai-automation",
-    icon: Sparkles,
-    title: "AI Solutions",
-    image:
-      "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=85",
-    description:
-      "Practical AI-powered tools that automate workflows and unlock new possibilities.",
-    tags: ["Automation", "AI"],
-  },
-];
-
-const projects = [
-  {
-    number: "01",
-    category: "Brand Experience",
-    title: "Digital experiences that inspire",
-    description:
-      "A modern digital presence built to make brands stand out.",
-    video: "/videos/work-brand.mp4",
-    image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85",
-  },
-  {
-    number: "02",
-    category: "E-Commerce",
-    title: "Shopping made effortless",
-    description:
-      "A seamless shopping experience focused on simplicity and speed.",
-    video: "/videos/work-ecom.mp4",
-    image:
-      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=85",
-  },
-  {
-    number: "03",
-    category: "Web Application",
-    title: "Technology with purpose",
-    description:
-      "A scalable platform designed to solve real business challenges.",
-    video: "/videos/work-webapp.mp4",
-    image:
-      "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=85",
-  },
-];
-
-const processSteps = [
-  {
-    number: "01",
-    title: "Discover",
-    summary:
-      "We understand your business, audience and goals before planning the right solution.",
-    detail:
-      "Every engagement begins with clarity—mapping user needs, constraints, and measurable outcomes so we solve the right problem.",
-    focus: "Discovery & Strategy",
-    icon: Search,
-  },
-  {
-    number: "02",
-    title: "Design",
-    summary:
-      "We create thoughtful interfaces and experiences that bring your ideas to life.",
-    detail:
-      "Structured wireframes, design systems, and prototypes ensure every interaction feels clear, consistent, and effortless.",
-    focus: "UX & Visual Craft",
-    icon: Palette,
-  },
-  {
-    number: "03",
-    title: "Develop",
-    summary:
-      "Our team builds scalable, responsive and reliable digital products.",
-    detail:
-      "Modern React, Node.js, cloud, and mobile engineering backed by thorough testing and security best practices.",
-    focus: "Engineering & Quality",
     icon: Code2,
+    title: "Custom Software",
+    desc: "Enterprise platforms, SaaS architectures, and core internal tooling engineered to replace legacy friction.",
+    tags: ["React & Next.js", "Node.js", "PostgreSQL"],
   },
   {
-    number: "04",
-    title: "Deliver",
-    summary:
-      "We launch, test and optimize your product for long-term success.",
-    detail:
-      "Launch is the start of real-world learning—we stay engaged to refine performance and support your next stage of growth.",
-    focus: "Launch & Evolution",
-    icon: Rocket,
+    num: "03",
+    slug: "web-mobile-apps",
+    icon: Smartphone,
+    title: "Web & Mobile Apps",
+    desc: "Responsive web applications and native-grade iOS/Android experiences built around real users.",
+    tags: ["React Native", "Flutter", "Progressive Web"],
+  },
+  {
+    num: "04",
+    slug: "cloud-devops",
+    icon: Cloud,
+    title: "Cloud & DevOps",
+    desc: "Resilient AWS cloud migrations, containerized deployments, and automated CI/CD observability pipelines.",
+    tags: ["AWS & Docker", "Kubernetes", "Zero-Downtime CI/CD"],
+  },
+  {
+    num: "05",
+    slug: "ai-automation",
+    icon: BrainCircuit,
+    title: "AI & Automation",
+    desc: "Practical enterprise AI copilots, automated document triage, and data workflows with measurable ROI.",
+    tags: ["LLM Workflows", "FastAPI", "Intelligent Triage"],
+  },
+  {
+    num: "06",
+    slug: "quality-security",
+    icon: ShieldCheck,
+    title: "Quality & Security",
+    desc: "ISO 27001:2013 aligned QA engineering, automated test suites, and thorough performance hardening.",
+    tags: ["Automated QA", "Security Audits", "ISO 27001"],
   },
 ];
 
-const industries = [
-  "Technology",
-  "Healthcare",
-  "E-Commerce",
-  "Education",
-  "Finance",
-  "Real Estate",
-  "Travel",
-  "Startups",
+const STUDIO_PROMPTS = [
+  {
+    id: "why",
+    label: "Why partner with Firevy.Co?",
+    eyebrow: "23+ YEARS • SURAT TO GLOBAL",
+    answer:
+      "Established in 2002 and ISO 27001:2013 certified, Firevy.Co combines two decades of dependable software engineering with thoughtful design—delivering 1500+ products for startups, agencies, and enterprises across 30+ countries.",
+    points: ["Direct access to leads & engineers", "Transparent weekly milestones", "Zero agency layers or handoff friction"],
+  },
+  {
+    id: "stack",
+    label: "What technologies do you ship?",
+    eyebrow: "FULL-STACK & CLOUD",
+    answer:
+      "Our engineering squads build modern production platforms across React, Next.js, TypeScript, Node.js, Python, Flutter, PostgreSQL, Docker, Kubernetes, and AWS—paired with Figma-backed design systems.",
+    points: ["Modular, documented codebases", "High Core Web Vitals & uptime SLAs", "Seamless ERP, CRM & payment integrations"],
+  },
+  {
+    id: "ai",
+    label: "How do you integrate AI safely?",
+    eyebrow: "ENTERPRISE AI & SECURITY",
+    answer:
+      "We deploy practical AI copilots, smart ticket routing, and workflow automation inside strict ISO 27001 security boundaries—with human-in-the-loop verification and full audit visibility.",
+    points: ["Private & compliant data pipelines", "Measurable cycle-time reduction", "No black-box hype—built for daily use"],
+  },
+  {
+    id: "engage",
+    label: "How quickly can we start?",
+    eyebrow: "FLEXIBLE ENGAGEMENT",
+    answer:
+      "Whether you need a focused 3-week design & architecture sprint or a dedicated cross-functional engineering squad, we align scope in days and kick off with clear ownership from day one.",
+    points: ["Product & MVP sprints", "Dedicated full-stack squads", "Ongoing SLA care & optimization"],
+  },
 ];
 
-function Counter({ value, suffix = "", label }) {
-  const ref = useRef(null);
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-
-    let animationFrame;
-    const animate = () => {
-      const duration = 1400;
-      const start = performance.now();
-
-      const update = (now) => {
-        const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 4);
-        setCount(Math.floor(eased * value));
-
-        if (progress < 1) {
-          animationFrame = requestAnimationFrame(update);
-        }
-      };
-
-      animationFrame = requestAnimationFrame(update);
-    };
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          animate();
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.4 }
-    );
-
-    observer.observe(element);
-
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(animationFrame);
-    };
-  }, [value]);
-
+function ShapeCorner({ className = "" }) {
   return (
-    <div className="hm-metric-item">
-      <strong ref={ref}>
-        {count}
-        {suffix}
-      </strong>
-      <span>{label}</span>
-    </div>
+    <svg
+      className={`mbs-corner ${className}`}
+      viewBox="0 0 40 40"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path d="M40 0H0V40C0 17.9086 17.9086 0 40 0Z" fill="currentColor" />
+    </svg>
   );
 }
 
-function HomeLabel({ children }) {
-  return (
-    <div className="hm-label">
-      <span className="hm-dot" aria-hidden="true" />
-      {children}
-    </div>
-  );
-}
-
+/**
+ * MadeByShape-inspired Firevy homepage:
+ * 1. Top-left cutout video showreel hero
+ * 2. Indented editorial manifesto + metrics + client ticker
+ * 3. Staggered 2-column video/visual case study showcase
+ * 4. Dark obsidian horizontal capabilities band
+ * 5. Sharing-the-love statement + rotating partner testimonials
+ * 6. Interactive studio Q&A prompt band
+ * 7. Closing CTA cascading into the footer
+ */
 export default function Hero() {
-  const [activeStep, setActiveStep] = useState(0);
-  const [reelPlaying, setReelPlaying] = useState(true);
-  const homeRef = useRef(null);
-  const reelVideoRef = useRef(null);
+  const pageRef = useRef(null);
+  const expertiseTrackRef = useRef(null);
 
-  const toggleReel = () => {
-    const video = reelVideoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      video.play().catch(() => {});
-      setReelPlaying(true);
-    } else {
-      video.pause();
-      setReelPlaying(false);
-    }
+  const [activeReview, setActiveReview] = useState(0);
+  const [activePromptId, setActivePromptId] = useState(STUDIO_PROMPTS[0].id);
+
+  const scrollExpertise = (dir) => {
+    const track = expertiseTrackRef.current;
+    if (!track) return;
+    const card = track.querySelector(".mbs-exp-card");
+    const step = card ? card.getBoundingClientRect().width + 20 : 340;
+    track.scrollBy({ left: dir * step, behavior: "smooth" });
   };
 
+  const currentReview = testimonials[activeReview];
+  const currentPrompt =
+    STUDIO_PROMPTS.find((p) => p.id === activePromptId) || STUDIO_PROMPTS[0];
+
   useLayoutEffect(() => {
-    if (!homeRef.current) return undefined;
+    if (!pageRef.current) return undefined;
 
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -309,18 +224,18 @@ export default function Hero() {
     const hoverCleanups = [];
 
     const runAnimations = () => {
-      if (cancelled || !homeRef.current) return;
+      if (cancelled || !pageRef.current) return;
 
       ctx = gsap.context(() => {
         // 1. Hero kinetic entrance (MadeByShape SplitText cascade)
         const heroTl = gsap.timeline({ defaults: { ease: "expo.out" } });
 
-        const heroLabel = homeRef.current.querySelector(".hm-hero .hm-label");
+        const heroLabel = pageRef.current.querySelector(".mbs-hero-cutout .hm-label");
         if (heroLabel) {
-          heroTl.from(heroLabel, { y: 18, opacity: 0, duration: 0.6 }, 0);
+          heroTl.from(heroLabel, { y: 16, opacity: 0, duration: 0.55 }, 0);
         }
 
-        const heroLines = gsap.utils.toArray(".hm-hero-line", homeRef.current);
+        const heroLines = gsap.utils.toArray(".mbs-hero-line", pageRef.current);
         if (heroLines.length) {
           const titleSplit = SplitText.create(heroLines, {
             type: "words,chars",
@@ -334,81 +249,21 @@ export default function Hero() {
               rotateZ: 3,
               opacity: 0,
               duration: 0.95,
-              stagger: { each: 0.015, from: "start" },
+              stagger: { each: 0.014, from: "start" },
             },
             0.08
           );
         }
 
-        const heroLead = homeRef.current.querySelector(".hm-hero-lead");
-        if (heroLead) {
-          const leadSplit = SplitText.create(heroLead, {
-            type: "lines,words",
-            mask: "lines",
-            wordsClass: "hm-split-word",
-          });
-          splits.push(leadSplit);
-          heroTl.from(
-            leadSplit.lines,
-            {
-              yPercent: 110,
-              opacity: 0,
-              duration: 0.85,
-              ease: "power4.out",
-              stagger: 0.08,
-            },
-            0.32
-          );
+        const ctaNotch = pageRef.current.querySelector(".mbs-hero-cta-notch");
+        if (ctaNotch) {
+          heroTl.from(ctaNotch, { y: 16, opacity: 0, duration: 0.65 }, 0.35);
         }
 
-        const heroBody = homeRef.current.querySelector(".hm-hero-body");
-        if (heroBody) {
-          heroTl.from(
-            heroBody,
-            { y: 18, opacity: 0, duration: 0.7, ease: "power3.out" },
-            0.46
-          );
-        }
-
-        // 2. Oversized display headings ("Services", "Process")
-        const giantWords = gsap.utils.toArray(".hm-giant-word", homeRef.current);
-        giantWords.forEach((heading) => {
-          const wordSplit = SplitText.create(heading, {
-            type: "chars",
-            mask: "chars",
-          });
-          splits.push(wordSplit);
-
-          gsap.from(wordSplit.chars, {
-            yPercent: 115,
-            rotateZ: 4,
-            opacity: 0,
-            duration: 0.9,
-            ease: "expo.out",
-            stagger: 0.045,
-            scrollTrigger: {
-              trigger: heading,
-              start: "top 86%",
-              once: true,
-            },
-          });
-
-          gsap.to(heading, {
-            x: () => (window.innerWidth > 680 ? -28 : -10),
-            ease: "none",
-            scrollTrigger: {
-              trigger: heading.closest("section") || heading,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 1,
-            },
-          });
-        });
-
-        // 3. Section headings & narrative leads — masked line reveals
+        // 2. Masked line reveals across editorial headlines & manifesto statements
         const lineTargets = gsap.utils.toArray(
-          ".hm-showcase-statement, .hm-story-heading, .hm-story-lead, .hm-section-title, .hm-approach-desc, .hm-testimonials-intro h2",
-          homeRef.current
+          ".mbs-manifesto-title, .mbs-section-heading, .mbs-exp-heading, .mbs-love-heading, .mbs-ai-heading, .sp-slider-head h2",
+          pageRef.current
         );
         lineTargets.forEach((el) => {
           const lineSplit = SplitText.create(el, {
@@ -432,46 +287,86 @@ export default function Hero() {
           });
         });
 
-        // 4. Interactive process row titles — hover character wave
-        const approachTriggers = gsap.utils.toArray(
-          ".hm-approach-trigger",
-          homeRef.current
-        );
-        approachTriggers.forEach((trigger) => {
-          const titleEl = trigger.querySelector(".hm-approach-heading h3");
-          if (!titleEl) return;
-          const rowSplit = SplitText.create(titleEl, {
+        // 3. Staggered reveal on hero manifesto metrics & work cards
+        const statStrong = pageRef.current.querySelectorAll(".mbs-stat strong");
+        if (statStrong.length) {
+          gsap.from(statStrong, {
+            y: 26,
+            opacity: 0,
+            duration: 0.7,
+            ease: "power3.out",
+            stagger: 0.08,
+            scrollTrigger: {
+              trigger: ".mbs-stats-strip",
+              start: "top 88%",
+              once: true,
+            },
+          });
+        }
+
+        const workCards = gsap.utils.toArray(".mbs-work-card", pageRef.current);
+        if (workCards.length) {
+          gsap.from(workCards, {
+            y: 34,
+            opacity: 0,
+            duration: 0.75,
+            ease: "power3.out",
+            stagger: 0.1,
+            scrollTrigger: {
+              trigger: ".mbs-work-grid",
+              start: "top 85%",
+              once: true,
+            },
+          });
+        }
+
+        const expCards = gsap.utils.toArray(".mbs-exp-card", pageRef.current);
+        if (expCards.length) {
+          gsap.from(expCards, {
+            y: 26,
+            opacity: 0,
+            duration: 0.65,
+            ease: "power3.out",
+            stagger: 0.07,
+            scrollTrigger: {
+              trigger: ".mbs-exp-track",
+              start: "top 86%",
+              once: true,
+            },
+          });
+        }
+
+        // 4. Hover character wave on work titles
+        workCards.forEach((card) => {
+          const heading = card.querySelector("h3");
+          if (!heading) return;
+          const cardSplit = SplitText.create(heading, {
             type: "words,chars",
             wordsClass: "hm-split-word",
           });
-          splits.push(rowSplit);
+          splits.push(cardSplit);
 
           const onEnter = () => {
             if (window.matchMedia("(pointer: coarse)").matches) return;
             gsap.fromTo(
-              rowSplit.chars,
+              cardSplit.chars,
               { y: 0 },
               {
-                y: -4,
-                duration: 0.22,
+                y: -3,
+                duration: 0.2,
                 ease: "power2.out",
-                stagger: { each: 0.012, yoyo: true, repeat: 1 },
+                stagger: { each: 0.01, yoyo: true, repeat: 1 },
                 overwrite: "auto",
               }
             );
           };
 
-          trigger.addEventListener("mouseenter", onEnter);
-          hoverCleanups.push(() =>
-            trigger.removeEventListener("mouseenter", onEnter)
-          );
+          card.addEventListener("mouseenter", onEnter);
+          hoverCleanups.push(() => card.removeEventListener("mouseenter", onEnter));
         });
 
         // 5. Closing CTA oversized headline — masked char cascade
-        const closingLines = gsap.utils.toArray(
-          ".hm-closing-line",
-          homeRef.current
-        );
+        const closingLines = gsap.utils.toArray(".mbs-closing-line", pageRef.current);
         if (closingLines.length) {
           const closingSplit = SplitText.create(closingLines, {
             type: "words,chars",
@@ -485,15 +380,15 @@ export default function Hero() {
             opacity: 0,
             duration: 0.9,
             ease: "expo.out",
-            stagger: 0.02,
+            stagger: 0.018,
             scrollTrigger: {
-              trigger: ".hm-closing-title",
+              trigger: ".mbs-closing-title",
               start: "top 86%",
               once: true,
             },
           });
         }
-      }, homeRef);
+      }, pageRef);
 
       ScrollTrigger.refresh();
     };
@@ -513,438 +408,291 @@ export default function Hero() {
   }, []);
 
   return (
-    <main className="firevy-home" ref={homeRef}>
-      {/* SECTION 1: HERO & STUDIO SHOWCASE (MadeByShape showreel layout) */}
-      <section className="hm-hero" id="home">
+    <main className="firevy-home" ref={pageRef}>
+      {/* BAND 1: MADEBYSHAPE-STYLE HERO CUTOUT OVER SHOWREEL VIDEO */}
+      <section className="mbs-hero-band" id="home">
         <div className="hm-shell">
-          <HomeLabel>Digital innovation studio</HomeLabel>
-
-          <h1 className="hm-hero-title">
-            <span className="hm-hero-line">Build what&rsquo;s next.</span>
-            <span className="hm-hero-line">Make it matter.</span>
-          </h1>
-
-          <div className="hm-hero-split">
-            <div className="hm-hero-principles" aria-label="Studio principles">
-              {heroPrinciples.map((item) => (
-                <div className="hm-principle-item" key={item.number}>
-                  <span className="hm-principle-num">{item.number}</span>
-                  <span aria-hidden="true">/</span>
-                  <span className="hm-principle-label">{item.label}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="hm-hero-lead-col">
-              <p className="hm-hero-lead">
-                We design and develop digital experiences that help ambitious
-                brands grow, connect and lead in a changing world.
-              </p>
-              <p className="hm-hero-body">
-                Firevy is an independent digital innovation studio bringing
-                strategy, creative thinking, and dependable engineering together
-                for products built to last.
-              </p>
-
-              <div className="hm-hero-actions">
-                <Link className="hm-pill-btn" to="/contact">
-                  Start a project
-                  <span className="hm-pill-icon" aria-hidden="true">
-                    <ArrowUpRight size={15} />
-                  </span>
-                </Link>
-
-                <Link className="hm-text-link" to="/work">
-                  Explore our work
-                  <ArrowRight size={16} />
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          <motion.div
-            className="hm-showcase-frame"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.6,
-              delay: 0.14,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-          >
+          <div className="mbs-hero-stage">
             <video
-              ref={reelVideoRef}
-              className="hm-showcase-img hm-showcase-video"
-              src="/videos/showreel.mp4"
-              poster="/images/team.jpeg"
+              className="mbs-hero-video"
+              src={showreelVideo}
+              preload="auto"
               autoPlay
               loop
               muted
               playsInline
             />
-            <div className="hm-showcase-grid" aria-hidden="true" />
-            <div className="hm-showcase-glow" aria-hidden="true" />
+            <div className="mbs-hero-scrim" aria-hidden="true" />
+            <div className="mbs-hero-grid-overlay" aria-hidden="true" />
 
-            <div className="hm-showcase-top">
-              <span className="hm-showcase-tag">
-                <i aria-hidden="true" />
-                01 / DIGITAL INNOVATION
-              </span>
-              <div className="hm-showcase-pills">
-                <span>Design × Technology</span>
-                <span>Creative Thinking</span>
-                <span>Smart Technology</span>
-                <span>Independent Studio</span>
-              </div>
-            </div>
-
-            <div className="hm-showcase-bottom">
-              <h2 className="hm-showcase-statement">Ideas into impact.</h2>
-              <div className="hm-showcase-actions">
-                <button
-                  type="button"
-                  className="hm-reel-toggle"
-                  onClick={toggleReel}
-                  aria-label={
-                    reelPlaying ? "Pause showreel video" : "Play showreel video"
-                  }
-                >
-                  {reelPlaying ? <Pause size={15} /> : <Play size={15} />}
-                  <span>{reelPlaying ? "Pause reel" : "Play reel"}</span>
-                </button>
-                <div className="hm-showcase-stamp" aria-hidden="true">
-                  <span>FIREVY</span>
-                  <b>
-                    Built for
-                    <br />
-                    what&rsquo;s next
-                  </b>
+            {/* Signature MadeByShape Top-Left Cutout Card */}
+            <div className="mbs-hero-header-block">
+              <div className="mbs-hero-cutout">
+                <div className="hm-label">
+                  <span className="hm-dot" aria-hidden="true" />
+                  Digital Product &amp; Engineering Studio
                 </div>
+                <h1 className="mbs-hero-title">
+                  <span className="mbs-hero-line">A software design</span>
+                  <span className="mbs-hero-line">&amp; engineering studio</span>
+                  <span className="mbs-hero-line">built for scale</span>
+                </h1>
+                <ShapeCorner className="mbs-corner-tr" />
+              </div>
+
+              <div className="mbs-hero-cta-row">
+                <div className="mbs-hero-cta-notch">
+                  <Link className="hm-pill-btn" to="/contact">
+                    Start a project
+                    <span className="hm-pill-icon" aria-hidden="true">
+                      <ArrowUpRight size={15} />
+                    </span>
+                  </Link>
+                  <ShapeCorner className="mbs-corner-br" />
+                </div>
+                <ShapeCorner className="mbs-corner-bl" />
               </div>
             </div>
-          </motion.div>
+
+            {/* Bottom Studio Metadata */}
+            <div className="mbs-hero-bottom">
+              <div className="mbs-hero-badges">
+                <span>Est. 2002 • 23+ Years</span>
+                <span>ISO 27001:2013 Certified</span>
+                <span>1500+ Digital Products</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* ECOSYSTEM MARQUEE */}
-      <div className="hm-shell">
-        <div className="hm-marquee-wrap" aria-label="Our technology ecosystem">
-          <div className="hm-marquee-track">
-            {[0, 1].map((dupIndex) => (
-              <div
-                className="hm-marquee-group"
-                key={dupIndex}
-                aria-hidden={dupIndex === 1}
-              >
-                {brands.map((brand) => (
-                  <span
-                    className="hm-marquee-item"
-                    key={`${dupIndex}-${brand.name}`}
-                  >
-                    {brand.name}
-                    <i className="hm-marquee-dot" aria-hidden="true" />
-                  </span>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* SECTION 2: WHO WE ARE & COUNTERS (OurStory layout) */}
-      <section className="hm-story" id="who-we-are">
+      {/* BAND 2: WHO WE ARE EDITORIAL MANIFESTO + METRICS + MARQUEE */}
+      <section className="mbs-manifesto-band" id="who-we-are">
         <div className="hm-shell">
-          <div className="hm-rule" aria-hidden="true" />
+          <div className="mbs-manifesto-top">
+            <div className="hm-label mbs-manifesto-label">
+              <span className="hm-dot" aria-hidden="true" />
+              Who we are
+            </div>
 
-          <div className="hm-story-grid">
-            <aside className="hm-story-aside">
-              <HomeLabel>01 / Who we are</HomeLabel>
+            <h2 className="mbs-manifesto-title">
+              An independent web, mobile &amp; software studio established in
+              2002 who care, build lasting partnerships, deliver ISO 27001
+              quality, and ship products that perform.
+            </h2>
+          </div>
 
-              <h2 className="hm-story-heading">
-                Technology should
-                <br />
-                work for people.
-              </h2>
-
-              <dl className="hm-meta-list">
-                {whoWeAreNotes.map((note) => (
-                  <div className="hm-meta-row" key={note.label}>
-                    <dt>{note.label}</dt>
-                    <dd>{note.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </aside>
-
-            <motion.div
-              className="hm-story-main"
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <p className="hm-story-lead">
-                We turn ambitious ideas into extraordinary digital realities.
+          <div className="mbs-manifesto-split">
+            <div className="mbs-manifesto-copy">
+              <p>
+                Firevy.Co partners with ambitious startups, digital agencies,
+                and global enterprises across 30+ countries—combining thoughtful
+                product design, resilient cloud engineering, and practical AI
+                under one roof.
               </p>
-              <p className="hm-story-copy">
-                Firevy is a digital innovation studio bringing strategy,
-                creativity and technology together. We partner with businesses
-                to build meaningful digital products and memorable experiences.
-              </p>
-
-              <div className="hm-story-note-box">
-                <span className="hm-placeholder-pill">
-                  A creative partnership
-                </span>
-                <p>
-                  Great digital work starts with understanding people. We
-                  combine creative thinking, purposeful design and modern
-                  technology to create solutions that move businesses forward.
-                </p>
-              </div>
-
-              <div>
-                <Link to="/about" className="hm-text-link">
-                  More about us <ArrowUpRight size={16} />
+              <div className="mbs-manifesto-actions">
+                <Link className="hm-pill-btn" to="/about">
+                  More about Firevy
+                  <span className="hm-pill-icon" aria-hidden="true">
+                    <ArrowUpRight size={15} />
+                  </span>
+                </Link>
+                <Link className="hm-text-link" to="/services">
+                  Explore capabilities <ArrowRight size={16} />
                 </Link>
               </div>
+            </div>
 
-              <div className="hm-metrics-row" aria-label="Studio highlights">
-                <Counter value={25} suffix="+" label="Projects delivered" />
-                <Counter value={15} suffix="+" label="Happy clients" />
-                <Counter value={5} suffix="+" label="Years of learning" />
-                <Counter value={100} suffix="%" label="Creative commitment" />
+            <div className="mbs-stats-strip" aria-label="Firevy studio stats">
+              <div className="mbs-stat">
+                <strong>23+</strong>
+                <span>Years of engineering craft</span>
               </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: WHAT WE DO (Services grid) */}
-      <section className="hm-band" id="services">
-        <div className="hm-shell">
-          <div className="hm-rule" aria-hidden="true" />
-
-          <HomeLabel>02 / What we do</HomeLabel>
-          <h2 className="hm-giant-word">Services</h2>
-
-          <div className="hm-section-head">
-            <div>
-              <h3 className="hm-section-title">
-                Digital solutions.
-                <br />
-                Real-world impact.
-              </h3>
-              <p className="hm-section-desc">
-                Strategy, design, engineering, and practical AI brought together
-                for modern digital products.
-              </p>
+              <div className="mbs-stat">
+                <strong>2800+</strong>
+                <span>Satisfied global clients</span>
+              </div>
+              <div className="mbs-stat">
+                <strong>1500+</strong>
+                <span>Products &amp; platforms shipped</span>
+              </div>
             </div>
-
-            <Link to="/services" className="hm-text-link">
-              View all services <ArrowUpRight size={16} />
-            </Link>
           </div>
 
-          <div className="hm-card-grid-3">
-            {services.map((service, index) => {
-              const Icon = service.icon;
-              return (
-                <motion.article
-                  className="hm-service-card"
-                  key={service.number}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.4, delay: (index % 3) * 0.04 }}
+          <div className="hm-marquee-wrap" aria-label="Ecosystem & platforms">
+            <div className="hm-marquee-track">
+              {[0, 1].map((dupIndex) => (
+                <div
+                  className="hm-marquee-group"
+                  key={dupIndex}
+                  aria-hidden={dupIndex === 1}
                 >
-                  <div className="hm-service-media">
-                    <img
-                      src={service.image}
-                      alt={service.title}
-                      loading="lazy"
-                    />
-                    <span className="hm-media-badge">{service.number}</span>
-                    <span className="hm-media-icon" aria-hidden="true">
-                      <Icon size={18} />
+                  {PARTNER_MARQUEE.map((brand) => (
+                    <span
+                      className="hm-marquee-item"
+                      key={`${dupIndex}-${brand}`}
+                    >
+                      {brand}
+                      <i className="hm-marquee-dot" aria-hidden="true" />
                     </span>
-                  </div>
-
-                  <div className="hm-service-body">
-                    <h3>{service.title}</h3>
-                    <p>{service.description}</p>
-
-                    <div className="hm-card-tags">
-                      {service.tags.map((tag) => (
-                        <span className="hm-focus-chip" key={tag}>
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="hm-card-foot">
-                      <Link
-                        to={`/services/${service.slug}`}
-                        className="hm-text-link"
-                        aria-label={`Explore ${service.title}`}
-                      >
-                        Explore {service.title} <ArrowUpRight size={15} />
-                      </Link>
-                    </div>
-                  </div>
-                </motion.article>
-              );
-            })}
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 4: SELECTED WORK (OurTeam rollover portrait layout) */}
-      <section className="hm-band" id="work">
+      {/* BAND 3: SELECTED WORK (STAGGERED 2-COLUMN VIDEO SHOWCASE) */}
+      <section className="mbs-work-band" id="work">
         <div className="hm-shell">
-          <div className="hm-rule" aria-hidden="true" />
-
-          <HomeLabel>03 / Selected work</HomeLabel>
-
-          <div className="hm-section-head" style={{ marginTop: 0 }}>
+          <div className="mbs-work-head">
             <div>
-              <h2 className="hm-section-title">
-                Made with purpose.
-                <br />
-                Built to stand out.
+              <div className="hm-label">
+                <span className="hm-dot" aria-hidden="true" />
+                Our Work
+              </div>
+              <h2 className="mbs-section-heading">
+                Take a look at our projects
               </h2>
-              <p className="hm-section-desc">
-                A look at digital experiences engineered for clarity, speed, and
-                lasting business value.
-              </p>
             </div>
 
-            <Link to="/work" className="hm-text-link">
-              Explore projects <ArrowUpRight size={16} />
+            <Link className="hm-pill-btn" to="/portfolio">
+              View all work
+              <span className="hm-pill-icon" aria-hidden="true">
+                <ArrowUpRight size={15} />
+              </span>
             </Link>
           </div>
 
-          <div className="hm-card-grid-3">
-            {projects.map((project, index) => (
-              <motion.article
-                className="hm-work-card"
-                key={project.number}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: index * 0.05 }}
+          <div className="mbs-work-grid">
+            {FEATURED_WORK.map((project, idx) => (
+              <Link
+                to={project.to}
+                key={project.slug}
+                className={`mbs-work-card ${
+                  idx % 2 === 1 ? "is-staggered" : ""
+                }`}
               >
-                <Link to="/work" className="hm-work-wrap">
+                <div className="mbs-work-media">
                   {project.video ? (
                     <video
                       src={project.video}
-                      poster={project.image}
-                      className="hm-work-img hm-work-video"
+                      preload="auto"
                       autoPlay
                       loop
                       muted
                       playsInline
                     />
                   ) : (
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="hm-work-img"
-                      loading="lazy"
-                    />
+                    <img src={project.image} alt={project.title} loading="lazy" />
                   )}
-                  <div className="hm-work-top">
-                    <span className="hm-work-cat">{project.category}</span>
-                    <span className="hm-media-badge" style={{ position: "static" }}>
-                      {project.number}
-                    </span>
-                  </div>
-                  <div className="hm-work-rollover">
-                    <p>{project.description}</p>
-                  </div>
-                </Link>
 
-                <div className="hm-work-meta">
+                  <div className="mbs-work-cutout">
+                    <span>
+                      {project.year} • {project.client}
+                    </span>
+                    <ShapeCorner className="mbs-corner-work-tr" />
+                  </div>
+
+                  <span className="mbs-work-category">{project.category}</span>
+                </div>
+
+                <div className="mbs-work-info">
                   <div>
                     <h3>{project.title}</h3>
-                    <span>Project {project.number}</span>
+                    <p>{project.metric}</p>
                   </div>
-                  <Link
-                    to="/work"
-                    className="hm-text-link"
-                    style={{ padding: "4px 0" }}
-                    aria-label={`View ${project.title}`}
-                  >
+                  <span className="mbs-work-arrow" aria-hidden="true">
                     <ArrowUpRight size={16} />
-                  </Link>
+                  </span>
                 </div>
-              </motion.article>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* SECTION 5: HOW WE WORK (OurApproach layout) */}
-      <section className="hm-approach" id="how-we-work">
-        <div className="hm-shell">
-          <div className="hm-rule" aria-hidden="true" />
+      {/* BAND 4: DARK OBSIDIAN EXPERTISE SHOWCASE */}
+      <section className="mbs-expertise-wrap" id="services">
+        <div className="mbs-expertise-band">
+          <div className="mbs-exp-glow" aria-hidden="true" />
+          <div className="hm-shell">
+            <div className="mbs-exp-header">
+              <div className="mbs-exp-col-label">
+                <div className="hm-label mbs-label-light">
+                  <span className="hm-dot" aria-hidden="true" />
+                  Our Expertise
+                </div>
+              </div>
 
-          <HomeLabel>04 / How we work</HomeLabel>
-          <h2 className="hm-giant-word">Process</h2>
+              <div className="mbs-exp-col-title">
+                <h2 className="mbs-exp-heading">
+                  How we take your business to the next level
+                </h2>
+              </div>
 
-          <div className="hm-approach-body">
-            <div className="hm-approach-intro">
-              <h3 className="hm-approach-desc">
-                A clear process. Better outcomes.
-              </h3>
-              <p className="hm-approach-sub">
-                From the first conversation to the final launch, we keep the
-                process collaborative, transparent and focused on results.
-              </p>
-              <Link className="hm-pill-btn" to="/process">
-                Discover our process
-                <span className="hm-pill-icon" aria-hidden="true">
-                  <ArrowUpRight size={15} />
-                </span>
-              </Link>
-            </div>
-
-            <div className="hm-approach-list" role="list">
-              {processSteps.map((step, index) => {
-                const isOpen = activeStep === index;
-                return (
-                  <motion.div
-                    key={step.number}
-                    role="listitem"
-                    className={`hm-approach-row ${isOpen ? "is-active" : ""}`}
-                    initial={{ opacity: 0, y: 14 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.4, delay: index * 0.04 }}
-                  >
+              <div className="mbs-exp-col-copy">
+                <p>
+                  We are a digital product &amp; software engineering studio
+                  with range—built to help you design, ship, and scale modern
+                  platforms.
+                </p>
+                <div className="mbs-exp-controls">
+                  <Link className="mbs-light-pill" to="/services">
+                    View all services
+                    <span className="hm-pill-icon" aria-hidden="true">
+                      <ArrowUpRight size={15} />
+                    </span>
+                  </Link>
+                  <div className="mbs-exp-arrows">
                     <button
                       type="button"
-                      className="hm-approach-trigger"
-                      onClick={() => setActiveStep(isOpen ? -1 : index)}
-                      aria-expanded={isOpen}
+                      className="mbs-dark-round-btn"
+                      onClick={() => scrollExpertise(-1)}
+                      aria-label="Scroll services left"
                     >
-                      <span className="hm-approach-num">{step.number}</span>
-                      <div className="hm-approach-heading">
-                        <h3>{step.title}</h3>
-                        <p>{step.summary}</p>
-                      </div>
-                      <span className="hm-approach-toggle" aria-hidden="true">
-                        {isOpen ? <Minus size={15} /> : <Plus size={15} />}
-                      </span>
+                      <ArrowUpRight size={16} className="mbs-flip-left" />
                     </button>
+                    <button
+                      type="button"
+                      className="mbs-dark-round-btn"
+                      onClick={() => scrollExpertise(1)}
+                      aria-label="Scroll services right"
+                    >
+                      <ArrowUpRight size={16} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-                    <div className="hm-approach-panel">
-                      <div className="hm-approach-panel-inner">
-                        <p>{step.detail}</p>
-                        <span className="hm-focus-chip">{step.focus}</span>
-                      </div>
+            <div className="mbs-exp-track" ref={expertiseTrackRef}>
+              {EXPERTISE_CARDS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.slug}
+                    to={`/services/${item.slug}`}
+                    className="mbs-exp-card"
+                  >
+                    <div className="mbs-exp-card-top">
+                      <span className="mbs-exp-icon">
+                        <Icon size={20} />
+                      </span>
+                      <span className="mbs-exp-num">{item.num}</span>
                     </div>
-                  </motion.div>
+                    <h3>{item.title}</h3>
+                    <p>{item.desc}</p>
+                    <div className="mbs-exp-tags">
+                      {item.tags.map((tag) => (
+                        <span key={tag}>{tag}</span>
+                      ))}
+                    </div>
+                    <span className="mbs-exp-link">
+                      Explore capability <ArrowUpRight size={14} />
+                    </span>
+                  </Link>
                 );
               })}
             </div>
@@ -952,117 +700,192 @@ export default function Hero() {
         </div>
       </section>
 
-      {/* SECTION 6: WHO WE HELP (WhyFirevy layout) */}
-      <section className="hm-why" id="industries">
+      {/* BAND 5: SHARING THE LOVE + INLINE SERVICE LINKS + REVIEWS */}
+      <section className="mbs-love-band" id="sharing-the-love">
         <div className="hm-shell">
-          <div className="hm-rule" aria-hidden="true" />
-
-          <div className="hm-why-grid">
-            <div className="hm-why-lead">
-              <HomeLabel>05 / Who we help</HomeLabel>
-              <h2 className="hm-section-title">
-                Different industries.
-                <br />
-                One shared ambition.
-              </h2>
-              <p className="hm-why-sub">
-                We work with ambitious teams across industries to turn complex
-                challenges into clear digital opportunities.
-              </p>
-
-              <div className="hm-why-commitment">
-                <span>
-                  <span className="hm-dot" aria-hidden="true" />
-                  Our commitment
-                </span>
-                <p>
-                  No unnecessary complexity. No technology for technology&rsquo;s
-                  sake. Just focused collaboration and work that makes a
-                  difference.
-                </p>
-              </div>
+          <div className="mbs-love-top">
+            <div className="hm-label mbs-love-label">
+              <span className="hm-dot" aria-hidden="true" />
+              Sharing the love
             </div>
 
-            <div className="hm-why-cards">
-              {industries.map((industry, index) => (
-                <motion.div
-                  key={industry}
-                  className="hm-why-card"
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.4, delay: index * 0.03 }}
-                >
-                  <div className="hm-why-card-left">
-                    <span className="hm-why-num">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <h3>{industry}</h3>
-                  </div>
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </motion.div>
-              ))}
-            </div>
+            <h2 className="mbs-love-heading">
+              A software and design studio that cares about you and your brand,
+              no matter the size or what industry your business is in.
+            </h2>
           </div>
-        </div>
-      </section>
 
-      {/* SECTION 7: SHARED VISION (Testimonials layout) */}
-      <section className="hm-testimonials" id="shared-vision">
-        <div className="hm-shell">
-          <div className="hm-testimonials-grid">
-            <div className="hm-testimonials-intro">
-              <HomeLabel>06 / A shared vision</HomeLabel>
-              <h2>Think boldly. Build thoughtfully.</h2>
+          <div className="mbs-love-grid">
+            <div className="mbs-love-copy">
               <p>
-                Purposeful design and dependable engineering working side by
-                side from day one.
+                Born in 2002, Firevy.Co is an ISO 27001 certified partner
+                specialising in{" "}
+                <Link to="/services/custom-software" className="mbs-inline-chip">
+                  Custom Software
+                </Link>
+                ,{" "}
+                <Link to="/services/web-mobile-apps" className="mbs-inline-chip">
+                  Web &amp; Mobile Apps
+                </Link>
+                ,{" "}
+                <Link to="/services/product-ux-design" className="mbs-inline-chip">
+                  Product &amp; UX Design
+                </Link>
+                ,{" "}
+                <Link to="/services/cloud-devops" className="mbs-inline-chip">
+                  Cloud &amp; DevOps
+                </Link>{" "}
+                and{" "}
+                <Link to="/services/ai-automation" className="mbs-inline-chip">
+                  AI &amp; Automation
+                </Link>
+                .
               </p>
+              <p>
+                With 2800+ clients worldwide across startups, SaaS, healthcare,
+                and enterprise operations, our team works side-by-side with yours
+                from strategy through long-term scale.
+              </p>
+              <Link className="hm-pill-btn" to="/about">
+                Meet our studio
+                <span className="hm-pill-icon" aria-hidden="true">
+                  <ArrowUpRight size={15} />
+                </span>
+              </Link>
             </div>
 
-            <div className="hm-testimonial-card">
-              <div className="hm-testimonial-top">
-                <span className="hm-quote-badge" aria-hidden="true">
-                  <Quote size={17} />
+            <div className="mbs-review-card">
+              <div className="mbs-review-top">
+                <span className="mbs-quote-badge" aria-hidden="true">
+                  <Quote size={16} />
                 </span>
-                <span className="hm-testimonial-tag">THE FIREVY APPROACH</span>
+                <span className="mbs-review-tag">
+                  {currentReview.projectTag}
+                </span>
               </div>
 
-              <blockquote className="hm-testimonial-quote">
-                &ldquo;Great things happen when creative thinking meets
-                purposeful technology. Let&rsquo;s build something meaningful
-                together.&rdquo;
+              <blockquote className="mbs-review-quote">
+                &ldquo;{currentReview.quote}&rdquo;
               </blockquote>
 
-              <div className="hm-testimonial-author">
-                <strong>Firevy.Co Studio</strong>
-                <span>Think boldly. Build thoughtfully.</span>
+              <div className="mbs-review-bottom">
+                <div className="mbs-review-author">
+                  <strong>{currentReview.author}</strong>
+                  <span>{currentReview.role}</span>
+                </div>
+
+                <div className="mbs-review-controls">
+                  <button
+                    type="button"
+                    className="mbs-round-btn"
+                    onClick={() =>
+                      setActiveReview(
+                        (i) => (i - 1 + testimonials.length) % testimonials.length
+                      )
+                    }
+                    aria-label="Previous client review"
+                  >
+                    <ArrowUpRight size={15} className="mbs-flip-left" />
+                  </button>
+                  <span className="mbs-review-count">
+                    {String(activeReview + 1).padStart(2, "0")} /{" "}
+                    {String(testimonials.length).padStart(2, "0")}
+                  </span>
+                  <button
+                    type="button"
+                    className="mbs-round-btn"
+                    onClick={() =>
+                      setActiveReview((i) => (i + 1) % testimonials.length)
+                    }
+                    aria-label="Next client review"
+                  >
+                    <ArrowUpRight size={15} />
+                  </button>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 8: CLOSING CTA (AboutCTA layout) */}
-      <section className="hm-closing" id="contact">
-        <div className="hm-shell">
-          <HomeLabel>07 / Let&rsquo;s create something</HomeLabel>
+      {/* BAND 6: LATEST FROM OUR STUDIO */}
+      <StudioSlider />
 
-          <h2 className="hm-closing-title">
-            <span className="hm-closing-line">Your next big idea</span>
-            <span className="hm-closing-line">starts here</span>
+      {/* BAND 7: INTERACTIVE STUDIO HIGHLIGHTS (INSPIRED BY MADEBYSHAPE PROMPT BAND) */}
+      <section className="mbs-ai-band">
+        <div className="hm-shell">
+          <div className="hm-rule" aria-hidden="true" />
+          <div className="mbs-ai-grid">
+            <div>
+              <div className="hm-label">
+                <span className="hm-dot" aria-hidden="true" />
+                Studio Insights
+              </div>
+              <h2 className="mbs-ai-heading">
+                See what Firevy.Co delivers for ambitious teams
+              </h2>
+
+              <div className="mbs-prompt-pills" role="tablist" aria-label="Studio topics">
+                {STUDIO_PROMPTS.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activePromptId === item.id}
+                    className={`mbs-prompt-pill ${
+                      activePromptId === item.id ? "is-active" : ""
+                    }`}
+                    onClick={() => setActivePromptId(item.id)}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="mbs-ai-card" role="tabpanel">
+              <span className="mbs-ai-eyebrow">{currentPrompt.eyebrow}</span>
+              <p className="mbs-ai-answer">{currentPrompt.answer}</p>
+              <ul className="mbs-ai-points">
+                {currentPrompt.points.map((pt) => (
+                  <li key={pt}>
+                    <span className="hm-dot" aria-hidden="true" />
+                    {pt}
+                  </li>
+                ))}
+              </ul>
+              <Link className="hm-text-link" to="/contact">
+                Discuss your roadmap <ArrowUpRight size={15} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* BAND 7: CLOSING CTA */}
+      <section className="mbs-closing-band" id="contact">
+        <div className="hm-shell">
+          <div className="hm-rule" aria-hidden="true" />
+          <div className="hm-label">
+            <span className="hm-dot" aria-hidden="true" />
+            Have a project in mind?
+          </div>
+
+          <h2 className="mbs-closing-title">
+            <span className="mbs-closing-line">Do you like what you see?</span>
+            <span className="mbs-closing-line">Let&rsquo;s build what&rsquo;s next</span>
           </h2>
 
-          <div className="hm-closing-actions">
+          <div className="mbs-closing-actions">
             <Link className="hm-pill-btn" to="/contact">
-              Let&rsquo;s talk
+              Start a project
               <span className="hm-pill-icon" aria-hidden="true">
                 <ArrowUpRight size={15} />
               </span>
             </Link>
 
             <Link className="hm-text-link" to="/portfolio">
-              Explore our portfolio
+              Explore all projects
               <ArrowRight size={16} />
             </Link>
           </div>

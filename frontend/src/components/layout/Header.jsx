@@ -6,8 +6,6 @@ import {
   X,
   ChevronDown,
   ArrowUpRight,
-  Moon,
-  Sun,
   Sparkles,
 } from "lucide-react";
 import gsap from "gsap";
@@ -20,7 +18,7 @@ import {
 import Logo from "../common/Logo";
 import "../../styles/Header.css";
 
-export default function Header({ theme, setTheme }) {
+export default function Header() {
   const [active, setActive] = useState(null);
   const [suppressed, setSuppressed] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -108,30 +106,24 @@ export default function Header({ theme, setTheme }) {
   };
 
   // =========================================
-  // THEME MANAGEMENT
+  // PERMANENT LIGHT THEME
   // =========================================
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    document.documentElement.style.colorScheme = theme;
+    delete document.documentElement.dataset.theme;
+    document.documentElement.style.colorScheme = "light";
 
     try {
-      localStorage.setItem("firevy-theme", theme);
+      localStorage.removeItem("firevy-theme");
     } catch {
-      // Theme still works without local storage.
+      // Ignore storage errors when browser storage is restricted.
     }
 
-    const themeColor = document.querySelector(
-      'meta[name="theme-color"]'
-    );
-
+    const themeColor = document.querySelector('meta[name="theme-color"]');
     if (themeColor) {
-      themeColor.setAttribute(
-        "content",
-        theme === "dark" ? "#101426" : "#ffffff"
-      );
+      themeColor.setAttribute("content", "#ffffff");
     }
-  }, [theme]);
+  }, []);
 
   // =========================================
   // SCROLL DETECTION
@@ -311,16 +303,6 @@ export default function Header({ theme, setTheme }) {
     if (typeof suppressItem === "string") {
       setSuppressed(suppressItem);
     }
-  };
-
-  // =========================================
-  // THEME TOGGLE
-  // =========================================
-
-  const toggleTheme = () => {
-    setTheme((current) =>
-      current === "dark" ? "light" : "dark"
-    );
   };
 
   // =========================================
@@ -514,7 +496,7 @@ export default function Header({ theme, setTheme }) {
             onClick={closeMenu}
             aria-label="Firevy home"
           >
-            <Logo theme={theme} />
+            <Logo theme="light" />
           </Link>
 
           {/* DESKTOP NAVIGATION */}
@@ -546,24 +528,6 @@ export default function Header({ theme, setTheme }) {
           {/* HEADER ACTIONS */}
 
           <div className="firevy-header-actions">
-            {/* THEME */}
-
-            <button
-              type="button"
-              className="firevy-theme-toggle"
-              onClick={toggleTheme}
-              aria-label={`Switch to ${
-                theme === "dark" ? "light" : "dark"
-              } mode`}
-              aria-pressed={theme === "dark"}
-            >
-              {theme === "dark" ? (
-                <Sun size={18} />
-              ) : (
-                <Moon size={18} />
-              )}
-            </button>
-
             {/* CONTACT */}
 
             <Link
@@ -640,24 +604,6 @@ export default function Header({ theme, setTheme }) {
               Start a project
               <ArrowUpRight size={19} />
             </Link>
-
-            {/* MOBILE THEME */}
-
-            <button
-              type="button"
-              className="mobile-theme-button"
-              onClick={toggleTheme}
-            >
-              {theme === "dark" ? (
-                <Sun size={18} />
-              ) : (
-                <Moon size={18} />
-              )}
-
-              {theme === "dark"
-                ? "Switch to Light Mode"
-                : "Switch to Dark Mode"}
-            </button>
 
             <div className="mobile-nav-footer">
               <span>
