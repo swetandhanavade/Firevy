@@ -1,8 +1,9 @@
 
 import React from "react";
 import { Link } from "react-router";
+import whiteLogo from "../../assets/firevy_logo_white.png";
 
-export default function Logo() {
+export default function Logo({ theme = "light" }) {
   return (
     <Link
       to="/"
@@ -10,7 +11,7 @@ export default function Logo() {
       className="firevy-logo-link"
     >
       <img
-        src="/images/firevy-logo.png"
+        src={theme === "dark" ? whiteLogo : "/images/firevy-logo.png"}
         alt="Firevy"
         className="firevy-logo-image"
       />

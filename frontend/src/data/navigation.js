@@ -1,5 +1,6 @@
 export const navLinks = [
   { label: "Services", to: "/services" },
+  { label: "Portfolio", to: "/portfolio" },
   { label: "Work", to: "/work" },
   { label: "About", to: "/about" },
   { label: "Process", to: "/process" },
@@ -10,22 +11,25 @@ export const headerNavigation = [
     name: "Services",
     basePath: "/services",
     items: [
+      ["Product & UX Design", "/services/product-ux-design"],
+      ["UI & Design Systems", "/services/ui-design-systems"],
+      ["Brand Identity", "/services/brand-identity"],
       ["Custom Software", "/services/custom-software"],
-      ["Web & Mobile Apps", "/services/web-mobile-apps"],
       ["Cloud & DevOps", "/services/cloud-devops"],
-      ["AI & Automation", "/services/ai-automation"],
-      ["Quality & Security", "/services/quality-security"],
-      ["Product Engineering", "/services/product-engineering"],
+      ["Ongoing Support", "/services/ongoing-support"],
     ],
   },
   {
     name: "Portfolio",
-    basePath: "/work",
+    basePath: "/portfolio",
     items: [
-      ["All Projects", "/work"],
-      ["Digital Platforms", "/work/digital-platforms"],
-      ["AI & Automation", "/work/ai-automation"],
-      ["Case Studies", "/work/case-studies"],
+      ["All Projects", "/portfolio"],
+      ["Web Development", "/portfolio/web-development"],
+      ["Mobile Applications", "/portfolio/mobile-applications"],
+      ["Enterprise Software", "/portfolio/enterprise-software"],
+      ["AI & Data", "/portfolio/ai-data"],
+      ["Cloud Solutions", "/portfolio/cloud-solutions"],
+      ["E-commerce", "/portfolio/e-commerce"],
     ],
   },
   {
@@ -49,3 +53,16 @@ export const headerNavigation = [
     ],
   },
 ];
+
+export const aboutNavigation = {
+  name: "About Us",
+  basePath: "/about",
+  alignRight: true,
+  items: [
+    ["About Firevy.Co", "/company/about-firevy"],
+    ["CEO Message", "/company/ceo-message"],
+    ["Our Team", "/company/our-team"],
+    ["Events & Activities", "/company/events-activities"],
+    ["Brochure", "/company/brochure"],
+  ],
+};

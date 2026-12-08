@@ -1,14 +1,19 @@
+
 import React from "react";
 import { Link } from "react-router";
-import { Linkedin, Instagram, Github, MoveUpRight } from "lucide-react";
+import {
+  Linkedin,
+  Instagram,
+  Github,
+  MoveUpRight,
+  ArrowUp,
+} from "lucide-react";
+
 import Logo from "../common/Logo";
 import { services } from "../../data/services";
 import { navLinks } from "../../data/navigation";
 
-/**
- * Site footer with brand links, capability shortcuts, and contact CTA.
- */
-export default function Footer() {
+export default function Footer({ theme }) {
   const footerNavLabels = {
     Services: "Services",
     Work: "Our work",
@@ -16,32 +21,59 @@ export default function Footer() {
     Process: "Our process",
   };
 
+  const currentYear = new Date().getFullYear();
+
   return (
-    <footer className="footer">
-      <div className="container">
+    <footer className="footer" id="top">
+      <div className="container footer-container">
         <div className="footer-main">
+
+          {/* BRAND */}
           <div className="footer-brand">
-            <Logo />
+            <div className="footer-logo">
+              <Logo theme={theme} />
+            </div>
+
             <p>
               Thoughtful technology.
               <br />
               Meaningful progress.
             </p>
+
             <div className="socials">
-              <Link to="/contact" aria-label="LinkedIn">
+              <a
+                href="https://www.linkedin.com/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+              >
                 <Linkedin size={17} />
-              </Link>
-              <Link to="/contact" aria-label="Instagram">
+              </a>
+
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+              >
                 <Instagram size={17} />
-              </Link>
-              <Link to="/contact" aria-label="GitHub">
+              </a>
+
+              <a
+                href="https://github.com/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+              >
                 <Github size={17} />
-              </Link>
+              </a>
             </div>
           </div>
 
+          {/* EXPLORE */}
           <div className="footer-col">
             <b>EXPLORE</b>
+
             {navLinks.map(({ label, to }) => (
               <Link key={label} to={to}>
                 {footerNavLabels[label] ?? label}
@@ -49,8 +81,10 @@ export default function Footer() {
             ))}
           </div>
 
+          {/* CAPABILITIES */}
           <div className="footer-col">
             <b>CAPABILITIES</b>
+
             {services.slice(0, 4).map((service) => (
               <Link key={service.n} to="/services">
                 {service.title}
@@ -58,31 +92,48 @@ export default function Footer() {
             ))}
           </div>
 
+          {/* CTA */}
           <div className="footer-cta">
-            <span>HAVE A PROJECT IN MIND?</span>
+            <span className="footer-eyebrow">
+              HAVE A PROJECT IN MIND?
+            </span>
+
             <h3>
               Let's build
               <br />
               what's next.
             </h3>
-            <Link to="/contact">
-              Start a conversation <MoveUpRight size={17} />
+
+            <Link to="/contact" className="footer-cta-link">
+              Start a conversation
+              <MoveUpRight size={17} />
             </Link>
           </div>
         </div>
 
+        {/* BOTTOM */}
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Firevy. All rights reserved.</span>
-          <span>Made with purpose.</span>
-          <a
-            href="#top"
-            onClick={(e) => {
-              e.preventDefault();
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
+          <span>
+            © {currentYear} Firevy. All rights reserved.
+          </span>
+
+          <span className="footer-made">
+            Made with purpose.
+          </span>
+
+          <button
+            type="button"
+            className="footer-back-top"
+            onClick={() =>
+              window.scrollTo({
+                top: 0,
+                behavior: "smooth",
+              })
+            }
           >
-            Back to top ↑
-          </a>
+            Back to top
+            <ArrowUp size={14} />
+          </button>
         </div>
       </div>
     </footer>
