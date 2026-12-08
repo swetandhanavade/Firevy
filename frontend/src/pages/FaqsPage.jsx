@@ -56,8 +56,17 @@ export default function FaqsPage() {
     <section className="section contact-section" id="faqs-page" ref={pageRef}>
       <div className="container">
         <div className="contact-hero">
-          <div className="ab-label">
-            <span className="ab-label-dot" aria-hidden="true" />
+          <div className="ab-label" style={{ color: "#000" }}>
+            <span
+              className="ab-label-dot"
+              style={{ background: "#000" }}
+              aria-hidden="true"
+            />
+            <span
+              className="ab-dot"
+              style={{ background: "#000" }}
+              aria-hidden="true"
+            />
             <span>ANYTHING ELSE?</span>
           </div>
           <h1 className="ab-hero-title">

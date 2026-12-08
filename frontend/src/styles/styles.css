@@ -1161,6 +1161,16 @@ p {
   color: var(--blue);
 }
 
+.contact-hero .ab-label,
+.faq-eyebrow {
+  color: #000 !important;
+}
+
+.contact-hero .ab-label-dot,
+.faq-eyebrow-dot {
+  background: #000 !important;
+}
+
 .contact-hero-arrow {
   display: inline-flex;
   align-items: center;
