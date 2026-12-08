@@ -1,7 +1,12 @@
-import React, { useState } from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { ArrowLeft, ArrowUpRight, Check, Minus, Plus } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
 import { expertiseGroups } from "../../data/servicesPage";
+
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
 /**
  * Cohesive UI-matched editorial preview card rendered in Firevy's palette
@@ -64,18 +69,270 @@ function ServiceVisualFrame({ service }) {
 
 /**
  * Rich detail page view (/services/:slug) for every service route in the
- * navbar dropdown and expertise matrix, styled natively in Firevy's editorial UI.
+ * navbar dropdown and expertise matrix, with GSAP SplitText + ScrollTrigger
+ * kinetic typography animations matching /services.
  */
 export default function ServiceDetail({ service }) {
   const [openFaq, setOpenFaq] = useState(0);
+  const pageRef = useRef(null);
 
   const parentGroup = expertiseGroups.find((g) => g.id === service.groupId);
   const relatedServices = parentGroup
     ? parentGroup.items.filter((item) => item.slug !== service.slug)
     : [];
 
+  useLayoutEffect(() => {
+    setOpenFaq(0);
+    if (!pageRef.current) return undefined;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (reducedMotion) return undefined;
+
+    let ctx;
+    let cancelled = false;
+    const splits = [];
+    const hoverCleanups = [];
+
+    const runAnimations = () => {
+      if (cancelled || !pageRef.current) return;
+
+      ctx = gsap.context(() => {
+        // 1. Detail hero kinetic entrance
+        const heroTl = gsap.timeline({ defaults: { ease: "expo.out" } });
+
+        const backLink = pageRef.current.querySelector(".sp-back");
+        if (backLink) {
+          heroTl.from(backLink, { x: -12, opacity: 0, duration: 0.45 }, 0);
+        }
+
+        const heroLabel = pageRef.current.querySelector(
+          ".sp-detail-hero .sp-hero-label"
+        );
+        if (heroLabel) {
+          heroTl.from(heroLabel, { y: 16, opacity: 0, duration: 0.55 }, 0.05);
+        }
+
+        const detailTitle = pageRef.current.querySelector(".sp-detail-title");
+        if (detailTitle) {
+          const titleSplit = SplitText.create(detailTitle, {
+            type: "lines,words,chars",
+            mask: "lines",
+            wordsClass: "sp-split-word",
+          });
+          splits.push(titleSplit);
+          heroTl.from(
+            titleSplit.chars,
+            {
+              yPercent: 115,
+              rotateZ: 3,
+              opacity: 0,
+              duration: 0.9,
+              stagger: { each: 0.015, from: "start" },
+            },
+            0.08
+          );
+        }
+
+        const detailLead = pageRef.current.querySelector(".sp-detail-lead");
+        if (detailLead) {
+          const leadSplit = SplitText.create(detailLead, {
+            type: "lines,words",
+            mask: "lines",
+            wordsClass: "sp-split-word",
+          });
+          splits.push(leadSplit);
+          heroTl.from(
+            leadSplit.lines,
+            {
+              yPercent: 110,
+              opacity: 0,
+              duration: 0.85,
+              ease: "power4.out",
+              stagger: 0.08,
+            },
+            0.28
+          );
+        }
+
+        const metaPills = pageRef.current.querySelectorAll(
+          ".sp-detail-meta-pills span"
+        );
+        if (metaPills.length) {
+          heroTl.from(
+            metaPills,
+            {
+              y: 14,
+              opacity: 0,
+              duration: 0.55,
+              ease: "power3.out",
+              stagger: 0.06,
+            },
+            0.4
+          );
+        }
+
+        const uiFrame = pageRef.current.querySelector(".sp-ui-frame");
+        if (uiFrame) {
+          heroTl.from(
+            uiFrame,
+            { y: 24, opacity: 0, duration: 0.8, ease: "power3.out" },
+            0.2
+          );
+        }
+
+        // 2. Section headings — masked line reveals
+        const headings = gsap.utils.toArray(
+          ".sp-section-heading",
+          pageRef.current
+        );
+        headings.forEach((heading) => {
+          const headingSplit = SplitText.create(heading, {
+            type: "lines,words",
+            mask: "lines",
+            wordsClass: "sp-split-word",
+          });
+          splits.push(headingSplit);
+
+          gsap.from(headingSplit.lines, {
+            yPercent: 110,
+            opacity: 0,
+            duration: 0.85,
+            ease: "power4.out",
+            stagger: 0.08,
+            scrollTrigger: {
+              trigger: heading,
+              start: "top 86%",
+              once: true,
+            },
+          });
+        });
+
+        // 3. Staggered cards & bullet points
+        const cardGrids = gsap.utils.toArray(
+          ".sp-deliverables-grid, .sp-process-grid, .sp-related-grid",
+          pageRef.current
+        );
+        cardGrids.forEach((grid) => {
+          const cards = grid.querySelectorAll(
+            ".sp-process-card, .sp-related-card"
+          );
+          if (!cards.length) return;
+          gsap.from(cards, {
+            y: 26,
+            opacity: 0,
+            duration: 0.65,
+            ease: "power3.out",
+            stagger: 0.08,
+            scrollTrigger: {
+              trigger: grid,
+              start: "top 86%",
+              once: true,
+            },
+          });
+        });
+
+        const detailPoints = pageRef.current.querySelectorAll(
+          ".sp-detail-points li"
+        );
+        if (detailPoints.length) {
+          gsap.from(detailPoints, {
+            y: 20,
+            opacity: 0,
+            duration: 0.6,
+            ease: "power3.out",
+            stagger: 0.08,
+            scrollTrigger: {
+              trigger: ".sp-detail-points",
+              start: "top 86%",
+              once: true,
+            },
+          });
+        }
+
+        // 4. Related capability cards — hover character wave
+        const relatedCards = gsap.utils.toArray(
+          ".sp-related-card",
+          pageRef.current
+        );
+        relatedCards.forEach((card) => {
+          const titleEl = card.querySelector("h3");
+          if (!titleEl) return;
+          const cardSplit = SplitText.create(titleEl, {
+            type: "words,chars",
+            wordsClass: "sp-split-word",
+          });
+          splits.push(cardSplit);
+
+          const onEnter = () => {
+            if (window.matchMedia("(pointer: coarse)").matches) return;
+            gsap.fromTo(
+              cardSplit.chars,
+              { y: 0 },
+              {
+                y: -4,
+                duration: 0.22,
+                ease: "power2.out",
+                stagger: { each: 0.012, yoyo: true, repeat: 1 },
+                overwrite: "auto",
+              }
+            );
+          };
+
+          card.addEventListener("mouseenter", onEnter);
+          hoverCleanups.push(() =>
+            card.removeEventListener("mouseenter", onEnter)
+          );
+        });
+
+        // 5. Closing CTA oversized headline — masked char cascade
+        const closingLines = gsap.utils.toArray(
+          ".sp-closing-line",
+          pageRef.current
+        );
+        if (closingLines.length) {
+          const closingSplit = SplitText.create(closingLines, {
+            type: "words,chars",
+            wordsClass: "sp-split-word",
+          });
+          splits.push(closingSplit);
+
+          gsap.from(closingSplit.chars, {
+            yPercent: 115,
+            rotateZ: 3,
+            opacity: 0,
+            duration: 0.9,
+            ease: "expo.out",
+            stagger: 0.02,
+            scrollTrigger: {
+              trigger: ".sp-closing-title",
+              start: "top 86%",
+              once: true,
+            },
+          });
+        }
+      }, pageRef);
+
+      ScrollTrigger.refresh();
+    };
+
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(runAnimations);
+    } else {
+      runAnimations();
+    }
+
+    return () => {
+      cancelled = true;
+      hoverCleanups.forEach((fn) => fn());
+      splits.forEach((s) => s.revert());
+      ctx?.revert();
+    };
+  }, [service.slug]);
+
   return (
-    <div className="services-page">
+    <div className="services-page" ref={pageRef} key={service.slug}>
       {/* Detail Hero Split */}
       <section className="sp-detail-hero">
         <div className="sp-shell">
@@ -160,7 +417,7 @@ export default function ServiceDetail({ service }) {
         </section>
       )}
 
-      {/* Core Focus & Capabilities Stack (clean editorial 2-column, no cluttered stock photo) */}
+      {/* Core Focus & Capabilities Stack */}
       <section className="sp-detail-band">
         <div className="sp-shell">
           <div className="sp-rule" aria-hidden="true" />
@@ -279,7 +536,7 @@ export default function ServiceDetail({ service }) {
         </section>
       )}
 
-      {/* Related Services (clean typographic cards without stock thumbnails) */}
+      {/* Related Services */}
       {relatedServices.length > 0 && (
         <section className="sp-detail-band">
           <div className="sp-shell">
@@ -335,9 +592,8 @@ export default function ServiceDetail({ service }) {
               Ready to get started?
             </div>
             <h2 className="sp-closing-title">
-              Let’s discuss
-              <br />
-              {service.title}
+              <span className="sp-closing-line">Let’s discuss</span>
+              <span className="sp-closing-line">{service.title}</span>
             </h2>
             <Link className="sp-cta-btn" to="/contact">
               Start a conversation
