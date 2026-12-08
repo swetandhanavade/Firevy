@@ -1,4 +1,3 @@
-
 import React from "react";
 
 import Hero from "../components/sections/Hero";
@@ -13,12 +12,14 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Services />
-      <Work />
-      <About />
-      <Process />
-      <Industries />
-      <Contact />
+      <div className="hm-editorial-tail">
+        <Services />
+        <Work />
+        <About />
+        <Process />
+        <Industries />
+        <Contact />
+      </div>
     </>
   );
 }
