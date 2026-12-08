@@ -34,16 +34,83 @@ export default function Header({ theme, setTheme }) {
   const navRef = useRef(null);
   const contactRef = useRef(null);
 
- const navigation = (headerNavigation || []).filter(
-  (item) => item.name.toLowerCase() !== "company"
-);
+  // =========================================
+  // NAVIGATION
+  // =========================================
+
+  const navigation = (headerNavigation || []).filter(
+    (item) => item.name?.toLowerCase() !== "company"
+  );
+
   const about = aboutNavigation || {
     name: "About",
     basePath: "/about",
     items: [],
   };
 
+  // =========================================
+  // OUR WORK SOLUTIONS
+  // =========================================
+
+  const work = {
+    name: "Our Work",
+    basePath: "/work",
+    items: [
+      [
+        "Health Care App Development",
+        "/solutions/healthcare-app-development",
+      ],
+      [
+        "Education App Development",
+        "/solutions/education-app-development",
+      ],
+      [
+        "Uber Like App Development",
+        "/solutions/uber-like-app-development",
+      ],
+      [
+        "Spotify Like App Development",
+        "/solutions/spotify-like-app-development",
+      ],
+      [
+        "Zomato Like App Development",
+        "/solutions/zomato-like-app-development",
+      ],
+      [
+        "Amazon Like App Development",
+        "/solutions/amazon-like-app-development",
+      ],
+      [
+        "Visitor Management System",
+        "/solutions/visitor-management-system",
+      ],
+      [
+        "Warehouse Management System",
+        "/solutions/warehouse-management-system",
+      ],
+      [
+        "Clover App Development",
+        "/solutions/clover-app-development",
+      ],
+      [
+        "Product Finder App Development",
+        "/solutions/product-finder-app",
+      ],
+      [
+        "Eyelash Appointment Booking App",
+        "/solutions/eyelash-appointment-booking",
+      ],
+      [
+        "Language Learning App",
+        "/solutions/language-learning-app",
+      ],
+    ],
+  };
+
+  // =========================================
   // THEME MANAGEMENT
+  // =========================================
+
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
@@ -66,7 +133,10 @@ export default function Header({ theme, setTheme }) {
     }
   }, [theme]);
 
+  // =========================================
   // SCROLL DETECTION
+  // =========================================
+
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 15);
@@ -83,7 +153,10 @@ export default function Header({ theme, setTheme }) {
     };
   }, []);
 
+  // =========================================
   // FLOATING PILL NAVBAR ANIMATION
+  // =========================================
+
   useEffect(() => {
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -206,13 +279,19 @@ export default function Header({ theme, setTheme }) {
     return () => timeline.kill();
   }, [scrolled, mobileOpen]);
 
+  // =========================================
   // CLOSE MENU WHEN ROUTE CHANGES
+  // =========================================
+
   useEffect(() => {
     setActive(null);
     setMobileOpen(false);
   }, [pathname]);
 
+  // =========================================
   // PREVENT BACKGROUND SCROLL ON MOBILE
+  // =========================================
+
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
 
@@ -221,7 +300,10 @@ export default function Header({ theme, setTheme }) {
     };
   }, [mobileOpen]);
 
+  // =========================================
   // CLOSE MENU
+  // =========================================
+
   const closeMenu = (suppressItem = null) => {
     setActive(null);
     setMobileOpen(false);
@@ -231,14 +313,20 @@ export default function Header({ theme, setTheme }) {
     }
   };
 
+  // =========================================
   // THEME TOGGLE
+  // =========================================
+
   const toggleTheme = () => {
     setTheme((current) =>
       current === "dark" ? "light" : "dark"
     );
   };
 
+  // =========================================
   // DROPDOWN TOGGLE
+  // =========================================
+
   const toggleDropdown = (name) => {
     setSuppressed(null);
 
@@ -247,7 +335,10 @@ export default function Header({ theme, setTheme }) {
     );
   };
 
+  // =========================================
   // ACTIVE SECTION
+  // =========================================
+
   const isSectionActive = (basePath) => {
     if (!basePath) return false;
 
@@ -257,7 +348,14 @@ export default function Header({ theme, setTheme }) {
     );
   };
 
+  const isWorkActive =
+    isSectionActive("/work") ||
+    pathname.startsWith("/solutions/");
+
+  // =========================================
   // DESKTOP DROPDOWN
+  // =========================================
+
   const renderDropdownPanel = (item) => (
     <div
       className={`firevy-dropdown ${
@@ -307,6 +405,97 @@ export default function Header({ theme, setTheme }) {
     </div>
   );
 
+  // =========================================
+  // DESKTOP NAVIGATION ITEM
+  // =========================================
+
+  const renderDesktopDropdown = (item, isActive = false) => (
+    <div
+      className={`firevy-nav-item ${
+        active === item.name ? "active" : ""
+      } ${
+        suppressed === item.name ? "dropdown-suppressed" : ""
+      }`}
+      key={`${item.name}-navigation`}
+      onMouseEnter={() => {
+        if (suppressed !== item.name) {
+          setActive(item.name);
+        }
+      }}
+      onMouseLeave={() => {
+        setActive(null);
+        setSuppressed(null);
+      }}
+    >
+      <div className="firevy-nav-trigger">
+        <Link
+          to={item.basePath || "/"}
+          className={`firevy-nav-link ${
+            isActive ? "active" : ""
+          }`}
+          onClick={closeMenu}
+        >
+          {item.name}
+        </Link>
+
+        <button
+          type="button"
+          className="firevy-nav-chevron"
+          onClick={() => toggleDropdown(item.name)}
+          aria-label={`Toggle ${item.name} menu`}
+          aria-expanded={active === item.name}
+        >
+          <ChevronDown size={14} />
+        </button>
+      </div>
+
+      {renderDropdownPanel(item)}
+    </div>
+  );
+
+  // =========================================
+  // MOBILE DROPDOWN
+  // =========================================
+
+  const renderMobileDropdown = (item, index) => (
+    <div className="mobile-nav-group" key={`${item.name}-mobile`}>
+      <button
+        type="button"
+        className="mobile-nav-title"
+        onClick={() => toggleDropdown(item.name)}
+        aria-expanded={active === item.name}
+      >
+        <span className="mobile-nav-index">
+          {String(index).padStart(2, "0")}
+        </span>
+
+        <span>{item.name}</span>
+
+        <ChevronDown
+          size={18}
+          className={active === item.name ? "rotated" : ""}
+        />
+      </button>
+
+      <div
+        className={`mobile-submenu ${
+          active === item.name ? "expanded" : ""
+        }`}
+      >
+        {(item.items || []).map(([label, to]) => (
+          <Link to={to} key={label} onClick={closeMenu}>
+            {label}
+            <ArrowUpRight size={15} />
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+
+  // =========================================
+  // HEADER UI
+  // =========================================
+
   return (
     <>
       <header
@@ -316,8 +505,8 @@ export default function Header({ theme, setTheme }) {
         } ${mobileOpen ? "menu-open" : ""}`}
       >
         <div className="firevy-navbar" ref={navbarRef}>
-
           {/* LOGO */}
+
           <Link
             to="/"
             ref={logoRef}
@@ -329,120 +518,36 @@ export default function Header({ theme, setTheme }) {
           </Link>
 
           {/* DESKTOP NAVIGATION */}
+
           <nav
             className="firevy-desktop-nav"
             aria-label="Main navigation"
             ref={navRef}
           >
-            {navigation.map((item) => (
-              <div
-                className={`firevy-nav-item ${
-                  active === item.name ? "active" : ""
-                } ${
-                  suppressed === item.name
-                    ? "dropdown-suppressed"
-                    : ""
-                }`}
-                key={item.name}
-                onMouseEnter={() => {
-                  if (suppressed !== item.name) {
-                    setActive(item.name);
-                  }
-                }}
-                onMouseLeave={() => {
-                  setActive(null);
-                  setSuppressed(null);
-                }}
-              >
-                <div className="firevy-nav-trigger">
-                  <Link
-                    to={item.basePath || "/"}
-                    className={`firevy-nav-link ${
-                      isSectionActive(item.basePath)
-                        ? "active"
-                        : ""
-                    }`}
-                    onClick={closeMenu}
-                  >
-                    {item.name}
-                  </Link>
-
-                  <button
-                    type="button"
-                    className="firevy-nav-chevron"
-                    onClick={() => toggleDropdown(item.name)}
-                    aria-label={`Toggle ${item.name} menu`}
-                    aria-expanded={active === item.name}
-                  >
-                    <ChevronDown size={14} />
-                  </button>
-                </div>
-
-                {renderDropdownPanel(item)}
-              </div>
-            ))}
+            {navigation.map((item) =>
+              renderDesktopDropdown(
+                item,
+                isSectionActive(item.basePath)
+              )
+            )}
 
             {/* OUR WORK */}
-            <Link
-              to="/work"
-              className={`firevy-nav-link direct-link ${
-                isSectionActive("/work") ? "active" : ""
-              }`}
-              onClick={closeMenu}
-            >
-              Our Work
-            </Link>
+
+            {renderDesktopDropdown(work, isWorkActive)}
 
             {/* ABOUT */}
-            <div
-              className={`firevy-nav-item ${
-                active === about.name ? "active" : ""
-              } ${
-                suppressed === about.name
-                  ? "dropdown-suppressed"
-                  : ""
-              }`}
-              key="about-navigation"
-              onMouseEnter={() => {
-                if (suppressed !== about.name) {
-                  setActive(about.name);
-                }
-              }}
-              onMouseLeave={() => {
-                setActive(null);
-                setSuppressed(null);
-              }}
-            >
-              <div className="firevy-nav-trigger">
-                <Link
-                  to={about.basePath || "/about"}
-                  className={`firevy-nav-link ${
-                    isSectionActive("/about") ? "active" : ""
-                  }`}
-                  onClick={closeMenu}
-                >
-                  {about.name}
-                </Link>
 
-                <button
-                  type="button"
-                  className="firevy-nav-chevron"
-                  onClick={() => toggleDropdown(about.name)}
-                  aria-label="Toggle About menu"
-                  aria-expanded={active === about.name}
-                >
-                  <ChevronDown size={14} />
-                </button>
-              </div>
-
-              {renderDropdownPanel(about)}
-            </div>
+            {renderDesktopDropdown(
+              about,
+              isSectionActive("/about")
+            )}
           </nav>
 
           {/* HEADER ACTIONS */}
-          <div className="firevy-header-actions">
 
+          <div className="firevy-header-actions">
             {/* THEME */}
+
             <button
               type="button"
               className="firevy-theme-toggle"
@@ -460,6 +565,7 @@ export default function Header({ theme, setTheme }) {
             </button>
 
             {/* CONTACT */}
+
             <Link
               ref={contactRef}
               to="/contact"
@@ -474,15 +580,12 @@ export default function Header({ theme, setTheme }) {
             </Link>
 
             {/* MOBILE MENU BUTTON */}
+
             <button
               type="button"
               className="firevy-menu-btn"
-              onClick={() =>
-                setMobileOpen((open) => !open)
-              }
-              aria-label={
-                mobileOpen ? "Close menu" : "Open menu"
-              }
+              onClick={() => setMobileOpen((open) => !open)}
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
             >
               {mobileOpen ? (
@@ -495,118 +598,40 @@ export default function Header({ theme, setTheme }) {
         </div>
 
         {/* MOBILE NAVIGATION */}
+
         <div
           className={`firevy-mobile-nav ${
             mobileOpen ? "show" : ""
           }`}
         >
           <div className="mobile-nav-inner">
-
             <div className="mobile-nav-caption">
               <span>MENU</span>
               <span>EXPLORE FIREVY</span>
             </div>
 
-            {navigation.map((item, index) => (
-              <div
-                className="mobile-nav-group"
-                key={item.name}
-              >
-                <button
-                  type="button"
-                  className="mobile-nav-title"
-                  onClick={() => toggleDropdown(item.name)}
-                  aria-expanded={active === item.name}
-                >
-                  <span className="mobile-nav-index">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+            {/* MAIN NAVIGATION */}
 
-                  <span>{item.name}</span>
-
-                  <ChevronDown
-                    size={18}
-                    className={
-                      active === item.name ? "rotated" : ""
-                    }
-                  />
-                </button>
-
-                <div
-                  className={`mobile-submenu ${
-                    active === item.name ? "expanded" : ""
-                  }`}
-                >
-                  {(item.items || []).map(([label, to]) => (
-                    <Link
-                      to={to}
-                      key={label}
-                      onClick={closeMenu}
-                    >
-                      {label}
-                      <ArrowUpRight size={15} />
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            ))}
+            {navigation.map((item, index) =>
+              renderMobileDropdown(item, index + 1)
+            )}
 
             {/* OUR WORK */}
-            <Link
-              to="/work"
-              className="mobile-direct-link"
-              onClick={closeMenu}
-            >
-              <span className="mobile-nav-index">
-                {String(navigation.length + 1).padStart(2, "0")}
-              </span>
 
-              Our Work
-
-              <ArrowUpRight size={18} />
-            </Link>
+            {renderMobileDropdown(
+              work,
+              navigation.length + 1
+            )}
 
             {/* ABOUT */}
-            <div className="mobile-nav-group">
-              <button
-                type="button"
-                className="mobile-nav-title"
-                onClick={() => toggleDropdown(about.name)}
-                aria-expanded={active === about.name}
-              >
-                <span className="mobile-nav-index">
-                  {String(navigation.length + 2).padStart(2, "0")}
-                </span>
 
-                <span>{about.name}</span>
-
-                <ChevronDown
-                  size={18}
-                  className={
-                    active === about.name ? "rotated" : ""
-                  }
-                />
-              </button>
-
-              <div
-                className={`mobile-submenu ${
-                  active === about.name ? "expanded" : ""
-                }`}
-              >
-                {(about.items || []).map(([label, to]) => (
-                  <Link
-                    to={to}
-                    key={label}
-                    onClick={closeMenu}
-                  >
-                    {label}
-                    <ArrowUpRight size={15} />
-                  </Link>
-                ))}
-              </div>
-            </div>
+            {renderMobileDropdown(
+              about,
+              navigation.length + 2
+            )}
 
             {/* MOBILE CONTACT */}
+
             <Link
               to="/contact"
               className="mobile-contact-btn"
@@ -617,6 +642,7 @@ export default function Header({ theme, setTheme }) {
             </Link>
 
             {/* MOBILE THEME */}
+
             <button
               type="button"
               className="mobile-theme-button"
@@ -645,6 +671,7 @@ export default function Header({ theme, setTheme }) {
       </header>
 
       {/* MOBILE BACKDROP */}
+
       {mobileOpen && (
         <button
           type="button"
