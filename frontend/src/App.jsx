@@ -18,6 +18,7 @@ import ResourcesPage from "./pages/ResourcesPage";
 import CompanyPage from "./pages/CompanyPage";
 import ContactPage from "./pages/ContactPage";
 import Portfolio from "./pages/Portfolio";
+import SolutionDetailPage from "./pages/SolutionDetailPage";
 
 export default function App() {
   return (
@@ -36,19 +37,9 @@ export default function App() {
           <Route path="/work" element={<WorkPage />} />
           <Route path="/work/:slug" element={<WorkPage />} />
 
-          {/* PORTFOLIO MAIN PAGE */}
-          <Route
-            path="/portfolio"
-            element={<Portfolio />}
-          />
-
-          {/* PORTFOLIO CATEGORY PAGES */}
-          <Route
-            path="/portfolio/:category"
-            element={<Portfolio />}
-          />
-
-          {/* INDIVIDUAL PROJECT DETAILS */}
+          {/* PORTFOLIO */}
+          <Route path="/portfolio" element={<Portfolio />} />
+          <Route path="/portfolio/:category" element={<Portfolio />} />
           <Route
             path="/portfolio/:category/:projectSlug"
             element={<Portfolio />}
@@ -63,12 +54,22 @@ export default function App() {
           {/* RESOURCES */}
           <Route path="/resources" element={<ResourcesPage />} />
           <Route path="/resources/:slug" element={<ResourcesPage />} />
+
           {/* COMPANY */}
-          <Route path="/company" element={<Navigate to="/company/about-firevy" replace />} />
+          <Route
+            path="/company"
+            element={<Navigate to="/company/about-firevy" replace />}
+          />
           <Route path="/company/:slug" element={<CompanyPage />} />
 
           {/* CONTACT */}
           <Route path="/contact" element={<ContactPage />} />
+
+          {/* SOLUTION DETAILS */}
+          <Route
+            path="/solutions/:slug"
+            element={<SolutionDetailPage />}
+          />
 
           {/* 404 */}
           <Route path="*" element={<Navigate to="/" replace />} />
