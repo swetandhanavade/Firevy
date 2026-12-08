@@ -22,6 +22,7 @@ import "../../styles/Header.css";
 
 export default function Header({ theme, setTheme }) {
   const [active, setActive] = useState(null);
+  const [suppressed, setSuppressed] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -34,6 +35,7 @@ export default function Header({ theme, setTheme }) {
   const contactRef = useRef(null);
 
   const navigation = headerNavigation || [];
+
   const about = aboutNavigation || {
     name: "About",
     basePath: "/about",
@@ -218,23 +220,33 @@ export default function Header({ theme, setTheme }) {
     };
   }, [mobileOpen]);
 
-  const closeMenu = () => {
+  // CLOSE MENU
+  const closeMenu = (suppressItem = null) => {
     setActive(null);
     setMobileOpen(false);
+
+    if (typeof suppressItem === "string") {
+      setSuppressed(suppressItem);
+    }
   };
 
+  // THEME TOGGLE
   const toggleTheme = () => {
     setTheme((current) =>
       current === "dark" ? "light" : "dark"
     );
   };
 
+  // DROPDOWN TOGGLE
   const toggleDropdown = (name) => {
+    setSuppressed(null);
+
     setActive((current) =>
       current === name ? null : name
     );
   };
 
+  // ACTIVE SECTION
   const isSectionActive = (basePath) => {
     if (!basePath) return false;
 
@@ -266,7 +278,7 @@ export default function Header({ theme, setTheme }) {
 
         <Link
           to={item.basePath || "/"}
-          onClick={closeMenu}
+          onClick={() => closeMenu(item.name)}
         >
           Explore section
           <ArrowUpRight size={15} />
@@ -279,7 +291,7 @@ export default function Header({ theme, setTheme }) {
             to={to}
             key={label}
             style={{ "--item-index": index }}
-            onClick={closeMenu}
+            onClick={() => closeMenu(item.name)}
           >
             <span className="dropdown-item-number">
               {String(index + 1).padStart(2, "0")}
@@ -303,6 +315,7 @@ export default function Header({ theme, setTheme }) {
         } ${mobileOpen ? "menu-open" : ""}`}
       >
         <div className="firevy-navbar" ref={navbarRef}>
+
           {/* LOGO */}
           <Link
             to="/"
@@ -324,10 +337,21 @@ export default function Header({ theme, setTheme }) {
               <div
                 className={`firevy-nav-item ${
                   active === item.name ? "active" : ""
+                } ${
+                  suppressed === item.name
+                    ? "dropdown-suppressed"
+                    : ""
                 }`}
                 key={item.name}
-                onMouseEnter={() => setActive(item.name)}
-                onMouseLeave={() => setActive(null)}
+                onMouseEnter={() => {
+                  if (suppressed !== item.name) {
+                    setActive(item.name);
+                  }
+                }}
+                onMouseLeave={() => {
+                  setActive(null);
+                  setSuppressed(null);
+                }}
               >
                 <div className="firevy-nav-trigger">
                   <Link
@@ -372,10 +396,21 @@ export default function Header({ theme, setTheme }) {
             <div
               className={`firevy-nav-item ${
                 active === about.name ? "active" : ""
+              } ${
+                suppressed === about.name
+                  ? "dropdown-suppressed"
+                  : ""
               }`}
               key="about-navigation"
-              onMouseEnter={() => setActive(about.name)}
-              onMouseLeave={() => setActive(null)}
+              onMouseEnter={() => {
+                if (suppressed !== about.name) {
+                  setActive(about.name);
+                }
+              }}
+              onMouseLeave={() => {
+                setActive(null);
+                setSuppressed(null);
+              }}
             >
               <div className="firevy-nav-trigger">
                 <Link
@@ -405,6 +440,8 @@ export default function Header({ theme, setTheme }) {
 
           {/* HEADER ACTIONS */}
           <div className="firevy-header-actions">
+
+            {/* THEME */}
             <button
               type="button"
               className="firevy-theme-toggle"
@@ -421,6 +458,7 @@ export default function Header({ theme, setTheme }) {
               )}
             </button>
 
+            {/* CONTACT */}
             <Link
               ref={contactRef}
               to="/contact"
@@ -462,6 +500,7 @@ export default function Header({ theme, setTheme }) {
           }`}
         >
           <div className="mobile-nav-inner">
+
             <div className="mobile-nav-caption">
               <span>MENU</span>
               <span>EXPLORE FIREVY</span>
