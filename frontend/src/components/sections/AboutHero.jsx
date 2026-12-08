@@ -16,19 +16,13 @@ export default function AboutHero() {
           {aboutHeroContent.label}
         </div>
 
-        <motion.h1
-          className="ab-hero-title"
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {aboutHeroContent.titleLines.map((line, index) => (
-            <span key={line}>
+        <h1 className="ab-hero-title">
+          {aboutHeroContent.titleLines.map((line) => (
+            <span className="ab-hero-line" key={line}>
               {line}
-              {index < aboutHeroContent.titleLines.length - 1 && <br />}
             </span>
           ))}
-        </motion.h1>
+        </h1>
 
         <div className="ab-hero-split">
           <div className="ab-hero-principles" aria-label="Core principles">
@@ -41,12 +35,7 @@ export default function AboutHero() {
             ))}
           </div>
 
-          <motion.div
-            className="ab-hero-lead-col"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          >
+          <div className="ab-hero-lead-col">
             <p className="ab-hero-lead">{aboutHeroContent.lead}</p>
             <p className="ab-hero-body">{aboutHeroContent.body}</p>
             <a className="ab-pill-btn" href={aboutHeroContent.ctaHref}>
@@ -55,7 +44,7 @@ export default function AboutHero() {
                 <ArrowDownRight size={15} />
               </span>
             </a>
-          </motion.div>
+          </div>
         </div>
 
         <motion.div

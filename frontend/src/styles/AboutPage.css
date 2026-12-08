@@ -75,6 +75,15 @@
   flex-shrink: 0;
 }
 
+.about-page [class*="-mask"] {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.about-page .ab-split-word {
+  white-space: nowrap;
+}
+
 .ab-label {
   display: inline-flex;
   align-items: center;
@@ -175,11 +184,21 @@
   margin: 0;
   font-size: clamp(46px, 8.2vw, 114px);
   font-weight: 400;
-  line-height: 0.9;
+  line-height: 0.96;
   letter-spacing: -0.045em;
   text-wrap: balance;
-  text-indent: clamp(0px, 8vw, 128px);
   color: var(--ab-ink);
+}
+
+.ab-hero-line {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.ab-hero-line:first-child {
+  padding-left: clamp(0px, 8vw, 128px);
 }
 
 .ab-hero-split {
@@ -543,9 +562,10 @@
   text-align: right;
   font-size: clamp(58px, 16.5vw, 232px);
   font-weight: 400;
-  line-height: 0.84;
+  line-height: 0.9;
   letter-spacing: -0.055em;
   color: var(--ab-ink);
+  will-change: transform;
 }
 
 .ab-approach-body {
@@ -1209,9 +1229,16 @@
   margin: 0 0 36px;
   font-size: clamp(44px, 7.2vw, 98px);
   font-weight: 400;
-  line-height: 0.9;
+  line-height: 0.96;
   letter-spacing: -0.045em;
   color: var(--ab-ink);
+}
+
+.ab-closing-line {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
 }
 
 .ab-closing-actions {
@@ -1612,8 +1639,8 @@
     padding: 84px 0 64px;
   }
 
-  .ab-hero-title {
-    text-indent: 0;
+  .ab-hero-line:first-child {
+    padding-left: 0;
   }
 
   .ab-rule {

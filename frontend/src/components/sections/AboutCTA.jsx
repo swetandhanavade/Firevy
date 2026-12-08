@@ -17,10 +17,9 @@ export default function AboutCTA() {
         </div>
 
         <h2 className="ab-closing-title">
-          {aboutCtaContent.titleLines.map((line, index) => (
-            <span key={line}>
+          {aboutCtaContent.titleLines.map((line) => (
+            <span className="ab-closing-line" key={line}>
               {line}
-              {index < aboutCtaContent.titleLines.length - 1 && <br />}
             </span>
           ))}
         </h2>
