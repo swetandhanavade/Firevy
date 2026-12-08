@@ -1,7 +1,8 @@
 import React from "react";
 import { Link, useParams } from "react-router";
-import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import ServicesHero from "../components/services/ServicesHero";
+import ServicesMarquee from "../components/services/ServicesMarquee";
 import ServicesExpertise from "../components/services/ServicesExpertise";
 import StudioSlider from "../components/services/StudioSlider";
 import { expertiseIndex } from "../data/servicesPage";
@@ -35,23 +36,6 @@ export default function ServicesPage() {
               <p className="sp-hero-lead">{service.desc}</p>
             </div>
 
-            <ul className="sp-detail-points">
-              {service.highlights.map((point) => (
-                <li key={point}>
-                  <span className="sp-check" aria-hidden="true">
-                    <Check size={13} />
-                  </span>
-                  {point}
-                </li>
-              ))}
-            </ul>
-
-            <div className="sp-detail-tags">
-              {service.tags.map((tag) => (
-                <span key={tag}>{tag}</span>
-              ))}
-            </div>
-
             <Link className="sp-cta-btn" to="/contact">
               Discuss this service
               <span className="sp-cta-icon" aria-hidden="true">
@@ -67,6 +51,7 @@ export default function ServicesPage() {
   return (
     <div className="services-page">
       <ServicesHero />
+      <ServicesMarquee />
       <ServicesExpertise />
       <StudioSlider />
     </div>
