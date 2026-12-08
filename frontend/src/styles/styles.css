@@ -1157,6 +1157,10 @@ p {
   color: var(--blue);
 }
 
+.ab-hero-line--blue {
+  color: var(--blue);
+}
+
 .contact-hero-arrow {
   display: inline-flex;
   align-items: center;
