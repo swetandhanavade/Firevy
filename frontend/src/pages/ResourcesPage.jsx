@@ -1114,7 +1114,7 @@ function ResourcesOverview() {
                   onClick={prevFaq}
                   aria-label="Previous question"
                 >
-                  <ArrowUpRight size={16} className="rs-arrow-flip" />
+                  <ArrowLeft size={16} />
                 </button>
                 <span className="rs-testimonial-counter">
                   {String(activeFaq + 1).padStart(2, "0")} /{" "}
@@ -1126,7 +1126,7 @@ function ResourcesOverview() {
                   onClick={nextFaq}
                   aria-label="Next question"
                 >
-                  <ArrowUpRight size={16} />
+                  <ArrowRight size={16} />
                 </button>
               </div>
             </div>

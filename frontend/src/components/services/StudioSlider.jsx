@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { studioPosts } from "../../data/servicesPage";
 
 /**
@@ -52,7 +52,7 @@ export default function StudioSlider() {
               disabled={atStart}
               aria-label="Previous slide"
             >
-              <ArrowUpRight size={16} className="sp-arrow-flip" />
+              <ArrowLeft size={16} />
             </button>
             <button
               type="button"
@@ -61,7 +61,7 @@ export default function StudioSlider() {
               disabled={atEnd}
               aria-label="Next slide"
             >
-              <ArrowUpRight size={16} />
+              <ArrowRight size={16} />
             </button>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ArrowUpRight, Quote } from "lucide-react";
+import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
 import { motion } from "framer-motion";
 import { testimonials } from "../../data/aboutData";
 
@@ -42,7 +42,7 @@ export default function Testimonials() {
                   onClick={prev}
                   aria-label="Previous testimonial"
                 >
-                  <ArrowUpRight size={16} className="ab-arrow-flip" />
+                  <ArrowLeft size={16} />
                 </button>
                 <span className="ab-testimonial-counter">
                   {String(active + 1).padStart(2, "0")} /{" "}
@@ -54,7 +54,7 @@ export default function Testimonials() {
                   onClick={next}
                   aria-label="Next testimonial"
                 >
-                  <ArrowUpRight size={16} />
+                  <ArrowRight size={16} />
                 </button>
               </div>
             )}
