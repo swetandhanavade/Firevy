@@ -1,5 +1,17 @@
 import React, { useState } from "react";
-import { ArrowRight, ArrowUpRight, Check, Mail, MapPin } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Github,
+  Instagram,
+  Linkedin,
+  Mail,
+  MapPin,
+} from "lucide-react";
+import studioOfficeImg from "../../assets/studio-office.jpg";
+import { faqs } from "../../data/faqs";
 import SectionHead from "../common/SectionHead";
 import { services } from "../../data/services";
 
@@ -8,6 +20,7 @@ import { services } from "../../data/services";
  */
 export default function Contact() {
   const [sent, setSent] = useState(false);
+  const [openFaq, setOpenFaq] = useState(null);
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -154,7 +167,7 @@ export default function Contact() {
                   <small className="form-privacy">
                     We&apos;ll only use these details to respond to your enquiry.
                   </small>
-                  <button className="btn btn-primary form-submit" type="submit">
+                  <button className="btn form-submit" type="submit">
                     <span>Send enquiry</span>
                     <span className="form-submit-icon" aria-hidden="true">
                       <ArrowUpRight size={17} />
@@ -164,6 +177,156 @@ export default function Contact() {
               </>
             )}
           </form>
+        </div>
+
+        <div className="studio-card">
+          <div className="studio-copy">
+            <h2 className="studio-title">Our Creative Studio</h2>
+            <p className="studio-desc">
+              We partner with ambitious teams across locations and time zones to
+              design, build, and scale modern digital products with clarity and
+              craft.
+            </p>
+
+            <div className="studio-meta">
+              <div className="studio-meta-block">
+                <small>STUDIO DETAILS</small>
+                <div className="studio-address">
+                  <MapPin size={16} />
+                  <div>
+                    <strong>2nd Floor , Opp. Vishal Nagar Society , Katargam, Surat - 395004</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div className="studio-meta-block">
+                <small>FOLLOW US</small>
+                <div className="studio-socials">
+                  <a
+                    href="https://linkedin.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Firevy on LinkedIn"
+                  >
+                    <Linkedin size={16} />
+                  </a>
+                  <a
+                    href="https://github.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Firevy on GitHub"
+                  >
+                    <Github size={16} />
+                  </a>
+                  <a
+                    href="https://instagram.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Firevy on Instagram"
+                  >
+                    <Instagram size={16} />
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <a href="mailto:contact@firevy.co" className="btn studio-btn">
+              <Mail size={16} />
+              <span>Email our team</span>
+              <span className="studio-btn-icon" aria-hidden="true">
+                <ArrowUpRight size={16} />
+              </span>
+            </a>
+          </div>
+
+          <div className="studio-media">
+            <img
+              src={studioOfficeImg}
+              alt="Firevy creative studio workspace"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div className="faq-section" id="faq">
+          <div className="faq-copy">
+            <div className="faq-eyebrow">
+              <span className="faq-eyebrow-dot" aria-hidden="true" />
+              <span>ANYTHING ELSE?</span>
+            </div>
+            <h2 className="faq-title">The answers to your questions.</h2>
+            <p className="faq-desc">
+              Find quick answers to common questions about our process,
+              timelines, pricing, and how we work with teams.
+            </p>
+            <a href="#faq-list" className="btn faq-cta">
+              <span>View All FAQs</span>
+              <span className="faq-cta-icon" aria-hidden="true">
+                <ArrowUpRight size={16} />
+              </span>
+            </a>
+          </div>
+
+          <div className="faq-list" id="faq-list">
+            {faqs.map((item, idx) => {
+              const isOpen = openFaq === idx;
+              const panelId = `faq-panel-${item.id}`;
+              return (
+                <div
+                  key={item.id}
+                  className={`faq-item${isOpen ? " is-open" : ""}`}
+                  style={{ animationDelay: `${0.12 + idx * 0.06}s` }}
+                >
+                  <button
+                    type="button"
+                    className="faq-trigger"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                  >
+                    <span className="faq-question">{item.question}</span>
+                    <span className="faq-arrow" aria-hidden="true">
+                      <ArrowDown size={16} />
+                    </span>
+                  </button>
+                  <div
+                    id={panelId}
+                    className="faq-panel"
+                    role="region"
+                    aria-hidden={!isOpen}
+                  >
+                    <div className="faq-panel-inner">
+                      {item.paragraphs?.map((text, pIdx) => {
+                        if (item.emailLink && text.includes(item.emailLink)) {
+                          const [before, after] = text.split(item.emailLink);
+                          return (
+                            <p key={pIdx}>
+                              {before}
+                              <a href={`mailto:${item.emailLink}`}>
+                                {item.emailLink}
+                              </a>
+                              {after}
+                            </p>
+                          );
+                        }
+                        return <p key={pIdx}>{text}</p>;
+                      })}
+                      {item.bullets && (
+                        <ul>
+                          {item.bullets.map((bullet, bIdx) => (
+                            <li key={bIdx}>{bullet}</li>
+                          ))}
+                        </ul>
+                      )}
+                      {item.afterBullets?.map((text, aIdx) => (
+                        <p key={aIdx}>{text}</p>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
