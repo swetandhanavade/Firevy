@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router";
 import { ArrowUpRight } from "lucide-react";
 import SectionHead from "../common/SectionHead";
+import ServiceCursor from "../common/ServiceCursor";
 import { services } from "../../data/services";
 
 /**
@@ -10,6 +11,7 @@ import { services } from "../../data/services";
 export default function Services() {
   return (
     <section className="section services-section" id="services">
+      <ServiceCursor />
       <div className="container">
         <SectionHead
           eyebrow="WHAT WE DO"
