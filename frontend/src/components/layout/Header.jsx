@@ -34,14 +34,7 @@ export default function Header({ theme, setTheme }) {
   const navRef = useRef(null);
   const contactRef = useRef(null);
 
-<<<<<<< HEAD
- const navigation = (headerNavigation || []).filter(
-  (item) => item.name.toLowerCase() !== "company"
-);
-=======
   const navigation = headerNavigation || [];
-
->>>>>>> ef02cbcbfd48b4b77ae82ca803439c5e496a9586
   const about = aboutNavigation || {
     name: "About",
     basePath: "/about",
