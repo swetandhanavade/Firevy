@@ -23,6 +23,7 @@ export default function Header() {
   const [suppressed, setSuppressed] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
 
   const { pathname } = useLocation();
 
@@ -31,6 +32,12 @@ export default function Header() {
   const logoRef = useRef(null);
   const navRef = useRef(null);
   const contactRef = useRef(null);
+  const lastScrollYRef = useRef(0);
+  const activeRef = useRef(null);
+  const mobileOpenRef = useRef(false);
+
+  activeRef.current = active;
+  mobileOpenRef.current = mobileOpen;
 
   // =========================================
   // NAVIGATION
@@ -126,12 +133,27 @@ export default function Header() {
   }, []);
 
   // =========================================
-  // SCROLL DETECTION
+  // MADEBYSHAPE SCROLL DIRECTION + PILL HEADER
   // =========================================
 
   useEffect(() => {
+    lastScrollYRef.current = window.scrollY || 0;
+
     const handleScroll = () => {
-      setScrolled(window.scrollY > 15);
+      const y = window.scrollY || 0;
+      const prevY = lastScrollYRef.current;
+
+      setScrolled(y > 24);
+
+      if (activeRef.current || mobileOpenRef.current || y <= 320) {
+        setHidden(false);
+      } else if (y > prevY + 4) {
+        setHidden(true);
+      } else if (y < prevY - 4) {
+        setHidden(false);
+      }
+
+      lastScrollYRef.current = y;
     };
 
     handleScroll();
@@ -146,130 +168,26 @@ export default function Header() {
   }, []);
 
   // =========================================
-  // FLOATING PILL NAVBAR ANIMATION
+  // INITIAL MOUNT ENTRANCE
   // =========================================
 
   useEffect(() => {
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+    if (reducedMotion || !headerRef.current) return undefined;
 
-    const timeline = gsap.timeline({
-      defaults: {
-        duration: reducedMotion ? 0 : 0.55,
-        ease: "power3.out",
-        overwrite: "auto",
-      },
-    });
+    const ctx = gsap.context(() => {
+      gsap.from(headerRef.current, {
+        y: -22,
+        opacity: 0,
+        duration: 0.7,
+        ease: "expo.out",
+      });
+    }, headerRef);
 
-    const expandedHeight =
-      window.innerWidth <= 480
-        ? 70
-        : window.innerWidth <= 900
-          ? 76
-          : 88;
-
-    const navbarPadding =
-      window.innerWidth <= 900
-        ? "0 5%"
-        : window.innerWidth <= 1100
-          ? "0 4%"
-          : "0 6%";
-
-    if (scrolled) {
-      timeline
-        .to(
-          headerRef.current,
-          {
-            width: window.innerWidth <= 600 ? "92%" : "94%",
-            top: 12,
-            borderRadius: mobileOpen ? 24 : 999,
-            backdropFilter: "blur(16px)",
-            boxShadow: "0 10px 32px rgba(4, 15, 29, 0.18)",
-          },
-          0
-        )
-        .to(
-          navbarRef.current,
-          {
-            minHeight: window.innerWidth <= 480 ? 62 : 66,
-            padding: navbarPadding,
-          },
-          0
-        )
-        .to(
-          logoRef.current,
-          {
-            scale: 0.9,
-            transformOrigin: "left center",
-          },
-          0
-        )
-        .to(
-          navRef.current,
-          {
-            y: -2,
-            scale: 0.97,
-            transformOrigin: "center",
-          },
-          0
-        )
-        .to(
-          contactRef.current,
-          {
-            scale: 0.92,
-            transformOrigin: "center",
-          },
-          0
-        );
-    } else {
-      timeline
-        .to(
-          headerRef.current,
-          {
-            width: "100%",
-            top: 0,
-            borderRadius: 0,
-            backdropFilter: "blur(0px)",
-            boxShadow: "0 0 0 rgba(4, 15, 29, 0)",
-          },
-          0
-        )
-        .to(
-          navbarRef.current,
-          {
-            minHeight: expandedHeight,
-            padding: navbarPadding,
-          },
-          0
-        )
-        .to(
-          logoRef.current,
-          {
-            scale: 1,
-            transformOrigin: "left center",
-          },
-          0
-        )
-        .to(
-          navRef.current,
-          {
-            y: 0,
-            scale: 1,
-          },
-          0
-        )
-        .to(
-          contactRef.current,
-          {
-            scale: 1,
-          },
-          0
-        );
-    }
-
-    return () => timeline.kill();
-  }, [scrolled, mobileOpen]);
+    return () => ctx.revert();
+  }, []);
 
   // =========================================
   // CLOSE MENU WHEN ROUTE CHANGES
@@ -417,7 +335,12 @@ export default function Header() {
           }`}
           onClick={closeMenu}
         >
-          {item.name}
+          <span className="nav-label-viewport">
+            <span className="nav-label-text">{item.name}</span>
+            <span className="nav-label-text is-clone" aria-hidden="true">
+              {item.name}
+            </span>
+          </span>
         </Link>
 
         <button
@@ -484,20 +407,20 @@ export default function Header() {
         ref={headerRef}
         className={`firevy-header ${
           scrolled ? "scrolled" : ""
-        } ${mobileOpen ? "menu-open" : ""}`}
+        } ${hidden ? "header-hidden" : ""} ${
+          mobileOpen ? "menu-open" : ""
+        }`}
       >
         <div className="firevy-navbar" ref={navbarRef}>
           {/* LOGO */}
 
-          <Link
-            to="/"
+          <div
             ref={logoRef}
             className="firevy-brand"
             onClick={closeMenu}
-            aria-label="Firevy home"
           >
             <Logo theme="light" />
-          </Link>
+          </div>
 
           {/* DESKTOP NAVIGATION */}
 
@@ -536,10 +459,11 @@ export default function Header() {
               className="firevy-contact-btn"
               onClick={closeMenu}
             >
-              Let's Talk
+              Let&apos;s Talk
 
-              <span>
-                <ArrowUpRight size={17} />
+              <span className="firevy-contact-icon" aria-hidden="true">
+                <ArrowUpRight size={16} className="arrow-primary" />
+                <ArrowUpRight size={16} className="arrow-secondary" />
               </span>
             </Link>
 

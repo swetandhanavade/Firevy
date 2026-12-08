@@ -1,6 +1,7 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import {
+  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   BrainCircuit,
@@ -197,6 +198,15 @@ export default function Hero() {
 
   const [activeReview, setActiveReview] = useState(0);
   const [activePromptId, setActivePromptId] = useState(STUDIO_PROMPTS[0].id);
+  const [expAtStart, setExpAtStart] = useState(true);
+  const [expAtEnd, setExpAtEnd] = useState(false);
+
+  const syncExpertiseEdges = () => {
+    const track = expertiseTrackRef.current;
+    if (!track) return;
+    setExpAtStart(track.scrollLeft <= 4);
+    setExpAtEnd(track.scrollLeft + track.clientWidth >= track.scrollWidth - 4);
+  };
 
   const scrollExpertise = (dir) => {
     const track = expertiseTrackRef.current;
@@ -205,6 +215,18 @@ export default function Hero() {
     const step = card ? card.getBoundingClientRect().width + 20 : 340;
     track.scrollBy({ left: dir * step, behavior: "smooth" });
   };
+
+  useLayoutEffect(() => {
+    syncExpertiseEdges();
+    const track = expertiseTrackRef.current;
+    if (!track) return undefined;
+    track.addEventListener("scroll", syncExpertiseEdges, { passive: true });
+    window.addEventListener("resize", syncExpertiseEdges);
+    return () => {
+      track.removeEventListener("scroll", syncExpertiseEdges);
+      window.removeEventListener("resize", syncExpertiseEdges);
+    };
+  }, []);
 
   const currentReview = testimonials[activeReview];
   const currentPrompt =
@@ -323,14 +345,15 @@ export default function Hero() {
         const expCards = gsap.utils.toArray(".mbs-exp-card", pageRef.current);
         if (expCards.length) {
           gsap.from(expCards, {
-            y: 26,
+            y: 18,
             opacity: 0,
-            duration: 0.65,
+            duration: 0.6,
             ease: "power3.out",
-            stagger: 0.07,
+            stagger: 0.06,
+            clearProps: "transform,opacity",
             scrollTrigger: {
               trigger: ".mbs-exp-track",
-              start: "top 86%",
+              start: "top 90%",
               once: true,
             },
           });
@@ -593,6 +616,7 @@ export default function Hero() {
                       {project.year} • {project.client}
                     </span>
                     <ShapeCorner className="mbs-corner-work-tr" />
+                    <ShapeCorner className="mbs-corner-work-bl" />
                   </div>
 
                   <span className="mbs-work-category">{project.category}</span>
@@ -650,17 +674,19 @@ export default function Hero() {
                       type="button"
                       className="mbs-dark-round-btn"
                       onClick={() => scrollExpertise(-1)}
+                      disabled={expAtStart}
                       aria-label="Scroll services left"
                     >
-                      <ArrowUpRight size={16} className="mbs-flip-left" />
+                      <ArrowLeft size={16} />
                     </button>
                     <button
                       type="button"
                       className="mbs-dark-round-btn"
                       onClick={() => scrollExpertise(1)}
+                      disabled={expAtEnd}
                       aria-label="Scroll services right"
                     >
-                      <ArrowUpRight size={16} />
+                      <ArrowRight size={16} />
                     </button>
                   </div>
                 </div>
