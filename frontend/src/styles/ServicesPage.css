@@ -222,10 +222,7 @@
 }
 
 .sp-slot-wm-ts {
-  top: 35%;
-  left: 34%;
-  transform: rotate(-7deg);
-  opacity: 0.055;
+  display: none;
 }
 
 .sp-slot-wm-docker {
@@ -351,24 +348,24 @@
 }
 
 .sp-slot-flutter {
-  top: 57%;
+  top: 62%;
   left: max(20px, calc(50% - 615px));
   transform: rotate(-9deg);
   opacity: 0.78;
 }
 
 .sp-slot-graphql {
-  top: 26%;
-  left: 43%;
+  top: 25%;
+  right: max(28px, calc(50% - 595px));
   transform: rotate(-10deg);
-  opacity: 0.48;
+  opacity: 0.7;
 }
 
 .sp-slot-postgres {
-  top: 57%;
-  right: max(350px, calc(50% - 20px));
+  top: 58%;
+  right: max(28px, calc(50% - 585px));
   transform: rotate(8deg);
-  opacity: 0.72;
+  opacity: 0.82;
 }
 
 :root[data-theme="dark"] .sp-slot-graphql {
@@ -506,6 +503,7 @@
   position: relative;
   margin: 40px 0 0;
   min-height: clamp(82px, 18.5vw, 272px);
+  overflow: hidden;
 }
 
 .sp-group-name {
@@ -526,76 +524,76 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
+  overflow: hidden;
 }
 
 .sp-group-watermark {
   position: absolute;
-  left: 2%;
+  left: 3%;
   top: 50%;
-  transform: translateY(-50%) rotate(-10deg);
+  transform: translateY(-50%) scale(0.85) rotate(-10deg);
   display: inline-flex;
   color: var(--sp-ink);
-  opacity: 0.085;
+  opacity: 0.055;
 }
 
 :root[data-theme="dark"] .sp-group-watermark {
   color: #88abff;
-  opacity: 0.11;
+  opacity: 0.1;
 }
 
 .sp-group-tile-cluster {
-  position: relative;
-  width: 44%;
-  height: 100%;
+  position: absolute;
+  inset: 0;
 }
 
 .sp-group-g-1 {
-  top: 12%;
-  left: 2%;
+  top: clamp(2px, 12%, 34px);
+  left: 27%;
   transform: rotate(-7deg);
 }
 
 .sp-group-g-2 {
-  top: 46%;
-  left: 16%;
+  bottom: clamp(2px, 15%, 38px);
+  left: 36%;
   transform: rotate(6deg);
 }
 
 .sp-group-g-3 {
-  top: 14%;
-  left: 34%;
+  top: clamp(2px, 9%, 28px);
+  left: 46%;
   transform: rotate(-5deg);
 }
 
 .sp-group-g-4 {
-  top: 50%;
-  left: 52%;
+  bottom: clamp(2px, 18%, 42px);
+  left: 56%;
   transform: rotate(8deg);
 }
 
 .sp-group-g-5 {
-  top: 16%;
-  left: 68%;
+  top: clamp(2px, 12%, 34px);
+  left: 66%;
   transform: rotate(-6deg);
 }
 
 .sp-group-g-6 {
-  top: 52%;
-  left: 84%;
+  bottom: clamp(2px, 16%, 40px);
+  left: 76%;
   transform: rotate(5deg);
   opacity: 0.78;
 }
 
 .sp-group-g-7 {
-  top: 12%;
-  left: 98%;
+  top: clamp(2px, 10%, 30px);
+  left: 84%;
   transform: rotate(-8deg);
   opacity: 0.72;
 }
 
 .sp-group-g-8 {
-  top: 48%;
-  left: 112%;
+  bottom: clamp(2px, 20%, 44px);
+  left: 91%;
   transform: rotate(7deg);
   opacity: 0.68;
 }
@@ -1749,7 +1747,12 @@
   }
 
   .sp-group-tile-cluster {
-    width: 52%;
+    width: 34%;
+  }
+
+  .sp-group-g-4,
+  .sp-group-g-8 {
+    display: none;
   }
 
   .sp-closing-devicons {
@@ -1849,34 +1852,16 @@
 
   .sp-group-watermark {
     left: auto;
-    right: 4%;
-    transform: translateY(-50%) scale(0.55) rotate(-10deg);
+    right: 2%;
+    transform: translateY(-50%) scale(0.5) rotate(-10deg);
+    opacity: 0.045;
+  }
+
+  .sp-group-stage {
+    overflow: hidden;
   }
 
   .sp-group-tile-cluster {
-    width: 46%;
-    margin-left: auto;
-  }
-
-  .sp-group-g-1 {
-    top: 8%;
-    left: auto;
-    right: 48px;
-  }
-
-  .sp-group-g-2 {
-    top: 34%;
-    left: auto;
-    right: 6px;
-  }
-
-  .sp-group-g-3 {
-    top: 56%;
-    left: auto;
-    right: 58px;
-  }
-
-  .sp-group-g-4 {
     display: none;
   }
 

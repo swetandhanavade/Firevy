@@ -31,7 +31,6 @@ import {
 const HERO_WATERMARKS = [
   { key: "wm-figma", Icon: FigmaMono, slot: "wm-figma", size: 196 },
   { key: "wm-react", Icon: ReactMono, slot: "wm-react", size: 240 },
-  { key: "wm-ts", Icon: TypescriptMono, slot: "wm-ts", size: 180 },
   { key: "wm-docker", Icon: DockerMono, slot: "wm-docker", size: 212 },
 ];
 
@@ -76,14 +75,6 @@ const HERO_TILES = [
     hideMd: true,
   },
   {
-    key: "python",
-    Icon: Python,
-    label: "Python",
-    slot: "python",
-    tone: "amber",
-    hideSm: true,
-  },
-  {
     key: "flutter",
     Icon: Flutter,
     label: "Flutter",
@@ -97,7 +88,7 @@ const HERO_TILES = [
     label: "Docker",
     slot: "docker",
     tone: "blue",
-    hideSm: true,
+    hideMd: true,
   },
   {
     key: "aws",
@@ -105,7 +96,7 @@ const HERO_TILES = [
     label: "AWS",
     slot: "aws",
     tone: "mono",
-    hideSm: true,
+    hideMd: true,
   },
   {
     key: "graphql",
@@ -156,8 +147,7 @@ const GROUP_ICONS = {
       { key: "aws", Icon: AwsMono, label: "AWS", slot: "g-2", mono: true },
       { key: "k8s", Icon: Kubernetes, label: "Kubernetes", slot: "g-3" },
       { key: "cloudflare", Icon: CloudflareIcon, label: "Cloudflare", slot: "g-4" },
-      { key: "github", Icon: GithubMono, label: "GitHub", slot: "g-5", mono: true, hideSm: true },
-      { key: "vercel", Icon: VercelMono, label: "Vercel", slot: "g-6", mono: true, hideMd: true },
+      { key: "vercel", Icon: VercelMono, label: "Vercel", slot: "g-5", mono: true, hideMd: true },
     ],
   },
 };
@@ -166,9 +156,8 @@ const CLOSING_TILES = [
   { key: "c-figma", Icon: Figma, label: "Figma", slot: "c-1" },
   { key: "c-react", Icon: ReactIcon, label: "React", slot: "c-2" },
   { key: "c-ts", Icon: TypescriptIcon, label: "TypeScript", slot: "c-3" },
-  { key: "c-next", Icon: NextjsMono, label: "Next.js", slot: "c-4", mono: true, hideSm: true },
-  { key: "c-docker", Icon: DockerIcon, label: "Docker", slot: "c-5", hideSm: true },
-  { key: "c-aws", Icon: AwsMono, label: "AWS", slot: "c-6", mono: true, hideMd: true },
+  { key: "c-docker", Icon: DockerIcon, label: "Docker", slot: "c-4", hideSm: true },
+  { key: "c-aws", Icon: AwsMono, label: "AWS", slot: "c-5", mono: true, hideMd: true },
 ];
 
 /**
