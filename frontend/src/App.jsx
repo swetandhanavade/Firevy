@@ -17,6 +17,7 @@ import ProcessPage from "./pages/ProcessPage";
 import ResourcesPage from "./pages/ResourcesPage";
 import CompanyPage from "./pages/CompanyPage";
 import ContactPage from "./pages/ContactPage";
+import FaqsPage from "./pages/FaqsPage";
 import Portfolio from "./pages/Portfolio";
 import SolutionDetailPage from "./pages/SolutionDetailPage";
 
@@ -64,6 +65,7 @@ export default function App() {
 
           {/* CONTACT */}
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/faqs" element={<FaqsPage />} />
 
           {/* SOLUTION DETAILS */}
           <Route

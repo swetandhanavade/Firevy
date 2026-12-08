@@ -1,4 +1,7 @@
-import React, { useState } from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
+import { Link } from "react-router";
+import gsap from "gsap";
+import { SplitText } from "gsap/SplitText";
 import {
   ArrowDown,
   ArrowRight,
@@ -10,10 +13,12 @@ import {
   Mail,
   MapPin,
 } from "lucide-react";
-import studioOfficeImg from "../../assets/studio-office.jpg";
 import { faqs } from "../../data/faqs";
 import SectionHead from "../common/SectionHead";
 import { services } from "../../data/services";
+import "../../styles/AboutPage.css";
+
+gsap.registerPlugin(SplitText);
 
 /**
  * Contact and project enquiry form section with submission confirmation state.
@@ -21,6 +26,49 @@ import { services } from "../../data/services";
 export default function Contact() {
   const [sent, setSent] = useState(false);
   const [openFaq, setOpenFaq] = useState(null);
+  const sectionRef = useRef(null);
+
+  useLayoutEffect(() => {
+    if (!sectionRef.current) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return undefined;
+    }
+
+    let ctx;
+    const splits = [];
+    document.fonts.ready.then(() => {
+      if (!sectionRef.current) return;
+      ctx = gsap.context(() => {
+        const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+        const label = sectionRef.current.querySelector(
+          ".contact-hero .ab-label",
+        );
+        if (label) tl.from(label, { y: 18, opacity: 0, duration: 0.6 }, 0);
+
+        const lines = gsap.utils.toArray(
+          ".contact-hero .ab-hero-line",
+          sectionRef.current,
+        );
+        if (lines.length) {
+          const split = SplitText.create(lines, {
+            type: "words,chars",
+            wordsClass: "ab-split-word",
+          });
+          splits.push(split);
+          tl.from(
+            split.chars,
+            { yPercent: 115, opacity: 0, duration: 0.8, stagger: 0.015 },
+            0.08,
+          );
+        }
+      }, sectionRef);
+    });
+
+    return () => {
+      splits.forEach((s) => s.revert());
+      if (ctx) ctx.revert();
+    };
+  }, []);
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -35,24 +83,31 @@ export default function Contact() {
   };
 
   return (
-    <section className="section contact-section" id="contact">
+    <section className="section contact-section" id="contact" ref={sectionRef}>
       <div className="container">
         <div className="contact-hero">
-          <div className="contact-eyebrow">
-            <span className="contact-eyebrow-dot" aria-hidden="true" />
-            <span>LET&apos;S TALK</span>
+          <div className="ab-label" style={{ color: "#000" }}>
+            <span
+              className="ab-dot"
+              style={{ background: "#000" }}
+              aria-hidden="true"
+            />
+            LET&apos;S TALK
           </div>
-          <h1 className="contact-hero-title">
-            Have an idea?
-            <br />
-            <span>Let&apos;s make it real.</span>
-            <a
-              href="#contact-content"
-              className="contact-hero-arrow"
-              aria-label="Jump to project enquiry form"
-            >
-              <ArrowUpRight size={24} />
-            </a>
+          <h1 className="ab-hero-title">
+            <span className="ab-hero-line ab-hero-line--blue">
+              Have an idea?
+            </span>
+            <span className="ab-hero-line">
+              Let&apos;s make it real.
+              <a
+                href="#contact-content"
+                className="contact-hero-arrow"
+                aria-label="Jump to project enquiry form"
+              >
+                <ArrowUpRight size={24} />
+              </a>
+            </span>
           </h1>
         </div>
 
@@ -79,17 +134,16 @@ export default function Contact() {
                 </span>
                 <div>
                   <small>WORKING WITH TEAMS</small>
-                  <b>2nd Floor , Opp. Vishal Nagar Society , Katargam, Surat - 395004</b>
+                  <b>
+                    2nd Floor , Opp. Vishal Nagar Society , Katargam, Surat -
+                    395004
+                  </b>
                 </div>
               </div>
             </div>
           </div>
 
-          <form
-            className="contact-form"
-            id="contact-form"
-            onSubmit={submit}
-          >
+          <form className="contact-form" id="contact-form" onSubmit={submit}>
             <div className="form-heading">
               <span>PROJECT ENQUIRY</span>
               <span className="form-dot"></span>
@@ -165,7 +219,8 @@ export default function Contact() {
                 </label>
                 <div className="form-footer">
                   <small className="form-privacy">
-                    We&apos;ll only use these details to respond to your enquiry.
+                    We&apos;ll only use these details to respond to your
+                    enquiry.
                   </small>
                   <button className="btn form-submit" type="submit">
                     <span>Send enquiry</span>
@@ -194,7 +249,10 @@ export default function Contact() {
                 <div className="studio-address">
                   <MapPin size={16} />
                   <div>
-                    <strong>2nd Floor , Opp. Vishal Nagar Society , Katargam, Surat - 395004</strong>
+                    <strong>
+                      2nd Floor , Opp. Vishal Nagar Society , Katargam, Surat -
+                      395004
+                    </strong>
                   </div>
                 </div>
               </div>
@@ -241,17 +299,20 @@ export default function Contact() {
 
           <div className="studio-media">
             <img
-              src={studioOfficeImg}
+              src="/studio-office.jpg"
               alt="Firevy creative studio workspace"
-              loading="lazy"
             />
           </div>
         </div>
 
         <div className="faq-section" id="faq">
           <div className="faq-copy">
-            <div className="faq-eyebrow">
-              <span className="faq-eyebrow-dot" aria-hidden="true" />
+            <div className="faq-eyebrow" style={{ color: "#000" }}>
+              <span
+                className="faq-eyebrow-dot"
+                style={{ background: "#000" }}
+                aria-hidden="true"
+              />
               <span>ANYTHING ELSE?</span>
             </div>
             <h2 className="faq-title">The answers to your questions.</h2>
@@ -259,12 +320,12 @@ export default function Contact() {
               Find quick answers to common questions about our process,
               timelines, pricing, and how we work with teams.
             </p>
-            <a href="#faq-list" className="btn faq-cta">
+            <Link to="/faqs" className="btn faq-cta">
               <span>View All FAQs</span>
               <span className="faq-cta-icon" aria-hidden="true">
                 <ArrowUpRight size={16} />
               </span>
-            </a>
+            </Link>
           </div>
 
           <div className="faq-list" id="faq-list">

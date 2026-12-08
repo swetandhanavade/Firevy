@@ -79,6 +79,7 @@ export default function Footer({ theme }) {
                 {footerNavLabels[label] ?? label}
               </Link>
             ))}
+            <Link to="/faqs">FAQs</Link>
           </div>
 
           {/* CAPABILITIES */}
