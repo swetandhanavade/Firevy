@@ -8,6 +8,7 @@ import {
 } from "react-router";
 
 import Layout from "./components/layout/Layout";
+import CustomCursor from "./components/common/CustomCursor";
 
 import HomePage from "./pages/HomePage";
 import ServicesPage from "./pages/ServicesPage";
@@ -23,61 +24,66 @@ import SolutionDetailPage from "./pages/SolutionDetailPage";
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route element={<Layout />}>
+    <>
+      {/* Custom Cursor */}
+      <CustomCursor />
 
-          {/* HOME */}
-          <Route path="/" element={<HomePage />} />
+      <BrowserRouter>
+        <Routes>
+          <Route element={<Layout />}>
 
-          {/* SERVICES */}
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/services/:slug" element={<ServicesPage />} />
+            {/* HOME */}
+            <Route path="/" element={<HomePage />} />
 
-          {/* WORK */}
-          <Route path="/work" element={<WorkPage />} />
-          <Route path="/work/:slug" element={<WorkPage />} />
+            {/* SERVICES */}
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/services/:slug" element={<ServicesPage />} />
 
-          {/* PORTFOLIO */}
-          <Route path="/portfolio" element={<Portfolio />} />
-          <Route path="/portfolio/:category" element={<Portfolio />} />
-          <Route
-            path="/portfolio/:category/:projectSlug"
-            element={<Portfolio />}
-          />
+            {/* WORK */}
+            <Route path="/work" element={<WorkPage />} />
+            <Route path="/work/:slug" element={<WorkPage />} />
 
-          {/* ABOUT */}
-          <Route path="/about" element={<AboutPage />} />
+            {/* PORTFOLIO */}
+            <Route path="/portfolio" element={<Portfolio />} />
+            <Route path="/portfolio/:category" element={<Portfolio />} />
+            <Route
+              path="/portfolio/:category/:projectSlug"
+              element={<Portfolio />}
+            />
 
-          {/* PROCESS */}
-          <Route path="/process" element={<ProcessPage />} />
+            {/* ABOUT */}
+            <Route path="/about" element={<AboutPage />} />
 
-          {/* RESOURCES */}
-          <Route path="/resources" element={<ResourcesPage />} />
-          <Route path="/resources/:slug" element={<ResourcesPage />} />
+            {/* PROCESS */}
+            <Route path="/process" element={<ProcessPage />} />
 
-          {/* COMPANY */}
-          <Route
-            path="/company"
-            element={<Navigate to="/company/about-firevy" replace />}
-          />
-          <Route path="/company/:slug" element={<CompanyPage />} />
+            {/* RESOURCES */}
+            <Route path="/resources" element={<ResourcesPage />} />
+            <Route path="/resources/:slug" element={<ResourcesPage />} />
 
-          {/* CONTACT */}
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/faqs" element={<FaqsPage />} />
+            {/* COMPANY */}
+            <Route
+              path="/company"
+              element={<Navigate to="/company/about-firevy" replace />}
+            />
+            <Route path="/company/:slug" element={<CompanyPage />} />
 
-          {/* SOLUTION DETAILS */}
-          <Route
-            path="/solutions/:slug"
-            element={<SolutionDetailPage />}
-          />
+            {/* CONTACT */}
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/faqs" element={<FaqsPage />} />
 
-          {/* 404 */}
-          <Route path="*" element={<Navigate to="/" replace />} />
+            {/* SOLUTION DETAILS */}
+            <Route
+              path="/solutions/:slug"
+              element={<SolutionDetailPage />}
+            />
 
-        </Route>
-      </Routes>
-    </BrowserRouter>
+            {/* 404 */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </>
   );
 }

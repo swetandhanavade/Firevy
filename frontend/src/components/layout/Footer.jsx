@@ -6,6 +6,9 @@ import {
   Instagram,
   Github,
   MoveUpRight,
+  Phone,
+  Mail,
+  MapPin,
   ArrowUp,
 } from "lucide-react";
 
@@ -13,129 +16,195 @@ import Logo from "../common/Logo";
 import { services } from "../../data/services";
 import { navLinks } from "../../data/navigation";
 
-export default function Footer({ theme }) {
-  const footerNavLabels = {
-    Services: "Services",
-    Work: "Our work",
-    About: "About Firevy",
-    Process: "Our process",
-  };
+import "../../styles/Footer.css";
 
+export default function Footer({ theme }) {
   const currentYear = new Date().getFullYear();
+
+  const learnLinks = [
+    { label: "About Firevy", to: "/about" },
+    { label: "Our process", to: "/process" },
+    { label: "FAQs", to: "/faqs" },
+    { label: "Blog", to: "/blog" },
+  ];
+
+  const exploreLinks = navLinks.map(({ label, to }) => ({
+    label: label === "Work" ? "Our work" : label,
+    to,
+  }));
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
 
   return (
     <footer className="footer" id="top">
+
+      {/* SOCIAL RAIL */}
+      <div className="footer-social-rail">
+        <a
+          href="https://www.linkedin.com/"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="LinkedIn"
+        >
+          <Linkedin size={17} />
+        </a>
+
+        <a
+          href="https://www.instagram.com/"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Instagram"
+        >
+          <Instagram size={17} />
+        </a>
+
+        <a
+          href="https://github.com/"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="GitHub"
+        >
+          <Github size={17} />
+        </a>
+      </div>
+
       <div className="container footer-container">
+
+        {/* TOP FOOTER */}
         <div className="footer-main">
 
-          {/* BRAND */}
-          <div className="footer-brand">
+          {/* PROJECT CTA */}
+          <div className="footer-project">
+
             <div className="footer-logo">
-              <Logo theme={theme} />
+              <Logo theme="dark" />
             </div>
 
-            <p>
-              Thoughtful technology.
+            <h2>
+              Do you like
               <br />
-              Meaningful progress.
-            </p>
+              what you see?
+            </h2>
 
-            <div className="socials">
-              <a
-                href="https://www.linkedin.com/"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={17} />
-              </a>
+            <div className="footer-project-bottom">
+              <Link to="/contact" className="footer-project-button">
+                Start a project
+                <span>
+                  <MoveUpRight size={18} />
+                </span>
+              </Link>
 
-              <a
-                href="https://www.instagram.com/"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram"
-              >
-                <Instagram size={17} />
-              </a>
-
-              <a
-                href="https://github.com/"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub"
-              >
-                <Github size={17} />
-              </a>
+              <p>
+                Let's create something
+                <br />
+                meaningful together.
+              </p>
             </div>
+
+          </div>
+
+          {/* LEARN */}
+          <div className="footer-link-column">
+            <span className="footer-column-heading">
+              Learn
+            </span>
+
+            {learnLinks.map((item) => (
+              <Link key={item.label} to={item.to}>
+                {item.label}
+              </Link>
+            ))}
           </div>
 
           {/* EXPLORE */}
-          <div className="footer-col">
-            <b>EXPLORE</b>
-
-            {navLinks.map(({ label, to }) => (
-              <Link key={label} to={to}>
-                {footerNavLabels[label] ?? label}
-              </Link>
-            ))}
-            <Link to="/faqs">FAQs</Link>
-          </div>
-
-          {/* CAPABILITIES */}
-          <div className="footer-col">
-            <b>CAPABILITIES</b>
-
-            {services.slice(0, 4).map((service) => (
-              <Link key={service.n} to="/services">
-                {service.title}
-              </Link>
-            ))}
-          </div>
-
-          {/* CTA */}
-          <div className="footer-cta">
-            <span className="footer-eyebrow">
-              HAVE A PROJECT IN MIND?
+          <div className="footer-link-column">
+            <span className="footer-column-heading">
+              Explore
             </span>
 
-            <h3>
-              Let's build
-              <br />
-              what's next.
-            </h3>
+            {exploreLinks.map((item) => (
+              <Link key={item.label} to={item.to}>
+                {item.label}
+              </Link>
+            ))}
 
-            <Link to="/contact" className="footer-cta-link">
-              Start a conversation
-              <MoveUpRight size={17} />
+            <Link to="/services">Services</Link>
+          </div>
+
+          {/* CONTACT */}
+          <div className="footer-contact">
+            <span className="footer-column-heading">
+              Get in touch
+            </span>
+
+            <a href="tel:+919876543210" className="footer-contact-item">
+              <Phone size={15} />
+              <span>+91 98765 43210</span>
+            </a>
+
+            <a
+              href="mailto:hello@firevy.com"
+              className="footer-contact-item"
+            >
+              <Mail size={15} />
+              <span>hello@firevy.com</span>
+            </a>
+
+            <div className="footer-address">
+              <MapPin size={16} />
+
+              <p>
+                Firevy
+                <br />
+                Surat, Gujarat
+                <br />
+                India
+              </p>
+            </div>
+
+            <Link to="/contact" className="footer-contact-link">
+              Let's talk about your project
+              <MoveUpRight size={15} />
             </Link>
           </div>
+
         </div>
 
-        {/* BOTTOM */}
+        {/* HUGE FOOTER TEXT */}
+        <div className="footer-big-text">
+          Crafting digital experiences
+        </div>
+
+        {/* BOTTOM FOOTER */}
         <div className="footer-bottom">
-          <span>
-            © {currentYear} Firevy. All rights reserved.
-          </span>
 
-          <span className="footer-made">
-            Made with purpose.
-          </span>
+          <div className="footer-bottom-left">
+            <strong>Firevy.</strong>
+            <span>© {currentYear} Firevy</span>
+            <span className="footer-separator">|</span>
+            <span>Thoughtful technology. Meaningful progress.</span>
+          </div>
 
-          <button
-            type="button"
-            className="footer-back-top"
-            onClick={() =>
-              window.scrollTo({
-                top: 0,
-                behavior: "smooth",
-              })
-            }
-          >
-            Back to top
-            <ArrowUp size={14} />
-          </button>
+          <div className="footer-bottom-right">
+            <span>Digital experiences, built with purpose.</span>
+
+            <button
+              type="button"
+              className="footer-back-top"
+              onClick={scrollToTop}
+            >
+              Back to top
+              <ArrowUp size={15} />
+            </button>
+          </div>
+
         </div>
+
       </div>
     </footer>
   );

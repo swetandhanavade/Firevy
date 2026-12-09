@@ -1,13 +1,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router";
-import {
-  Menu,
-  X,
-  ChevronDown,
-  ArrowUpRight,
-  Sparkles,
-} from "lucide-react";
+import { Menu, X } from "lucide-react";
 import gsap from "gsap";
 
 import {
@@ -20,7 +14,6 @@ import "../../styles/Header.css";
 
 export default function Header() {
   const [active, setActive] = useState(null);
-  const [suppressed, setSuppressed] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -28,31 +21,13 @@ export default function Header() {
   const { pathname } = useLocation();
 
   const headerRef = useRef(null);
-  const navbarRef = useRef(null);
-  const logoRef = useRef(null);
-  const navRef = useRef(null);
-  const contactRef = useRef(null);
   const lastScrollYRef = useRef(0);
-  const activeRef = useRef(null);
-  const mobileOpenRef = useRef(false);
-
-  activeRef.current = active;
-  mobileOpenRef.current = mobileOpen;
-
-  // =========================================
-  // NAVIGATION
-  // =========================================
 
   const navigation = (headerNavigation || [])
-    .filter(
-      (item) => item.name?.toLowerCase() !== "company"
-    )
+    .filter((item) => item.name?.toLowerCase() !== "company")
     .map((item) =>
-      item.name?.toLowerCase() === "portfolio"
-        ? {
-            ...item,
-            name: "Our Work",
-          }
+      item.name?.toLowerCase().includes("portfol")
+        ? { ...item, name: "Our Work" }
         : item
     );
 
@@ -62,10 +37,7 @@ export default function Header() {
     items: [],
   };
 
-  // =========================================
-  // PERMANENT LIGHT THEME
-  // =========================================
-
+  // Permanent light theme
   useEffect(() => {
     delete document.documentElement.dataset.theme;
     document.documentElement.style.colorScheme = "light";
@@ -73,7 +45,7 @@ export default function Header() {
     try {
       localStorage.removeItem("firevy-theme");
     } catch {
-      // Ignore storage errors when browser storage is restricted.
+      // Ignore storage errors.
     }
 
     const themeColor = document.querySelector(
@@ -85,28 +57,21 @@ export default function Header() {
     }
   }, []);
 
-  // =========================================
-  // SCROLL DIRECTION + PILL HEADER
-  // =========================================
-
+  // Scroll direction and floating navbar
   useEffect(() => {
     lastScrollYRef.current = window.scrollY || 0;
 
     const handleScroll = () => {
       const y = window.scrollY || 0;
-      const prevY = lastScrollYRef.current;
+      const previous = lastScrollYRef.current;
 
       setScrolled(y > 24);
 
-      if (
-        activeRef.current ||
-        mobileOpenRef.current ||
-        y <= 320
-      ) {
+      if (active || mobileOpen || y <= 320) {
         setHidden(false);
-      } else if (y > prevY + 4) {
+      } else if (y > previous + 4) {
         setHidden(true);
-      } else if (y < prevY - 4) {
+      } else if (y < previous - 4) {
         setHidden(false);
       }
 
@@ -122,24 +87,19 @@ export default function Header() {
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
-  }, []);
+  }, [active, mobileOpen]);
 
-  // =========================================
-  // INITIAL MOUNT ENTRANCE
-  // =========================================
-
+  // Entrance animation
   useEffect(() => {
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    if (reducedMotion || !headerRef.current) {
-      return undefined;
-    }
+    if (reducedMotion || !headerRef.current) return;
 
     const ctx = gsap.context(() => {
       gsap.from(headerRef.current, {
-        y: -22,
+        y: -20,
         opacity: 0,
         duration: 0.7,
         ease: "expo.out",
@@ -149,19 +109,13 @@ export default function Header() {
     return () => ctx.revert();
   }, []);
 
-  // =========================================
-  // CLOSE MENU WHEN ROUTE CHANGES
-  // =========================================
-
+  // Close menus when route changes
   useEffect(() => {
     setActive(null);
     setMobileOpen(false);
   }, [pathname]);
 
-  // =========================================
-  // PREVENT BACKGROUND SCROLL ON MOBILE
-  // =========================================
-
+  // Prevent background scrolling on mobile
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
 
@@ -170,34 +124,14 @@ export default function Header() {
     };
   }, [mobileOpen]);
 
-  // =========================================
-  // CLOSE MENU
-  // =========================================
-
-  const closeMenu = (suppressItem = null) => {
+  const closeMenu = () => {
     setActive(null);
     setMobileOpen(false);
-
-    if (typeof suppressItem === "string") {
-      setSuppressed(suppressItem);
-    }
   };
-
-  // =========================================
-  // DROPDOWN TOGGLE
-  // =========================================
 
   const toggleDropdown = (name) => {
-    setSuppressed(null);
-
-    setActive((current) =>
-      current === name ? null : name
-    );
+    setActive((current) => (current === name ? null : name));
   };
-
-  // =========================================
-  // ACTIVE SECTION
-  // =========================================
 
   const isSectionActive = (basePath) => {
     if (!basePath) return false;
@@ -208,127 +142,106 @@ export default function Header() {
     );
   };
 
-  // =========================================
-  // DESKTOP DROPDOWN
-  // =========================================
-
+  // Desktop mega menu
   const renderDropdownPanel = (item) => (
-    <div
-      className={`firevy-dropdown ${
-        item.alignRight ? "dropdown-align-right" : ""
-      }`}
-    >
-      <div className="dropdown-intro">
-        <div className="dropdown-label">
-          <Sparkles size={13} />
-          EXPLORE FIREVY
+    <div className="firevy-dropdown">
+      <div className="mega-menu-left">
+        <div className="mega-menu-heading">
+          <span className="mega-eyebrow">
+            EXPLORE FIREVY
+          </span>
+
+          <h3>{item.name}</h3>
+
+          <p>
+            Discover creative ideas, digital solutions and
+            experiences built to move your business forward.
+          </p>
         </div>
 
-        <h3>{item.name}</h3>
+        <div className="mega-menu-links">
+          {(item.items || []).map(([label, to], index) => (
+            <Link
+              to={to}
+              key={label}
+              className="mega-menu-link"
+              style={{ "--item-index": index }}
+              onClick={closeMenu}
+            >
+              <span className="mega-link-number">
+                {String(index + 1).padStart(2, "0")}
+              </span>
 
-        <p>
-          Discover our ideas, capabilities and digital
-          experiences.
-        </p>
+              <span className="mega-link-label">{label}</span>
+            </Link>
+          ))}
+        </div>
 
         <Link
           to={item.basePath || "/"}
-          onClick={() => closeMenu(item.name)}
+          className="mega-view-all"
+          onClick={closeMenu}
         >
-          Explore section
-          <ArrowUpRight size={15} />
+          View all {item.name}
         </Link>
       </div>
 
-      <div className="dropdown-items">
-        {(item.items || []).map(([label, to], index) => (
-          <Link
-            to={to}
-            key={label}
-            style={{ "--item-index": index }}
-            onClick={() => closeMenu(item.name)}
-          >
-            <span className="dropdown-item-number">
-              {String(index + 1).padStart(2, "0")}
-            </span>
+      <div className="mega-menu-feature">
+        <div className="mega-feature-image">
+          <img
+            src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85"
+            alt="Creative digital workspace"
+          />
+        </div>
 
-            <span>{label}</span>
+        <div className="mega-feature-content">
+          <span>LET'S CREATE SOMETHING GREAT</span>
 
-            <ArrowUpRight size={15} />
+          <h4>
+            Ideas that make
+            <br />
+            an impact.
+          </h4>
+
+          <Link to="/contact" onClick={closeMenu}>
+            Start a project
           </Link>
-        ))}
+        </div>
+
+        <span className="mega-feature-number">01 / 04</span>
       </div>
     </div>
   );
 
-  // =========================================
-  // DESKTOP NAVIGATION ITEM
-  // =========================================
-
-  const renderDesktopDropdown = (item, isActive = false) => (
+  // Desktop navigation item
+  const renderDesktopDropdown = (item) => (
     <div
       className={`firevy-nav-item ${
         active === item.name ? "active" : ""
-      } ${
-        suppressed === item.name ? "dropdown-suppressed" : ""
       }`}
       key={`${item.name}-navigation`}
-      onMouseEnter={() => {
-        if (suppressed !== item.name) {
-          setActive(item.name);
-        }
-      }}
-      onMouseLeave={() => {
-        setActive(null);
-        setSuppressed(null);
-      }}
+      onMouseEnter={() => setActive(item.name)}
+      onMouseLeave={() => setActive(null)}
     >
       <div className="firevy-nav-trigger">
         <Link
           to={item.basePath || "/"}
           className={`firevy-nav-link ${
-            isActive ? "active" : ""
+            isSectionActive(item.basePath) ? "active" : ""
           }`}
           onClick={closeMenu}
         >
-          <span className="nav-label-viewport">
-            <span className="nav-label-text">
-              {item.name}
-            </span>
-
-            <span
-              className="nav-label-text is-clone"
-              aria-hidden="true"
-            >
-              {item.name}
-            </span>
-          </span>
+          {item.name}
         </Link>
-
-        <button
-          type="button"
-          className="firevy-nav-chevron"
-          onClick={() => toggleDropdown(item.name)}
-          aria-label={`Toggle ${item.name} menu`}
-          aria-expanded={active === item.name}
-        >
-          <ChevronDown size={14} />
-        </button>
       </div>
 
       {renderDropdownPanel(item)}
     </div>
   );
 
-  // =========================================
-  // MOBILE DROPDOWN
-  // =========================================
-
+  // Mobile navigation item
   const renderMobileDropdown = (item, index) => (
-    <div
-      className="mobile-nav-group"
-      key={`${item.name}-mobile`}
-    >
+    <div className="mobile-nav-group" key={`${item.name}-mobile`}>
       <button
         type="button"
         className="mobile-nav-title"
@@ -340,11 +253,6 @@ export default function Header() {
         </span>
 
         <span>{item.name}</span>
-
-        <ChevronDown
-          size={18}
-          className={active === item.name ? "rotated" : ""}
-        />
       </button>
 
       <div
@@ -355,16 +263,17 @@ export default function Header() {
         {(item.items || []).map(([label, to]) => (
           <Link to={to} key={label} onClick={closeMenu}>
             {label}
-            <ArrowUpRight size={15} />
           </Link>
         ))}
+
+        {item.basePath && (
+          <Link to={item.basePath} onClick={closeMenu}>
+            View all {item.name}
+          </Link>
+        )}
       </div>
     </div>
   );
-
-  // =========================================
-  // HEADER UI
-  // =========================================
 
   return (
     <>
@@ -376,121 +285,63 @@ export default function Header() {
           mobileOpen ? "menu-open" : ""
         }`}
       >
-        <div className="firevy-navbar" ref={navbarRef}>
-
+        <div className="firevy-navbar">
           {/* LOGO */}
-
-          <div
-            ref={logoRef}
-            className="firevy-brand"
-            onClick={closeMenu}
-          >
+          <div className="firevy-brand" onClick={closeMenu}>
             <Logo theme="light" />
           </div>
 
           {/* DESKTOP NAVIGATION */}
-
           <nav
             className="firevy-desktop-nav"
             aria-label="Main navigation"
-            ref={navRef}
           >
-            {navigation.map((item) =>
-              renderDesktopDropdown(
-                item,
-                isSectionActive(item.basePath)
-              )
-            )}
-
-            {/* ABOUT */}
-
-            {renderDesktopDropdown(
-              about,
-              isSectionActive("/about")
-            )}
+            {navigation.map(renderDesktopDropdown)}
+            {renderDesktopDropdown(about)}
           </nav>
 
-          {/* HEADER ACTIONS */}
-
+          {/* HEADER CTA AND MOBILE BUTTON */}
           <div className="firevy-header-actions">
-
-            {/* CONTACT */}
-
             <Link
-              ref={contactRef}
               to="/contact"
               className="firevy-contact-btn"
               onClick={closeMenu}
             >
-              Let's Talk
-
-              <span
-                className="firevy-contact-icon"
-                aria-hidden="true"
-              >
-                <ArrowUpRight
-                  size={16}
-                  className="arrow-primary"
-                />
-
-                <ArrowUpRight
-                  size={16}
-                  className="arrow-secondary"
-                />
-              </span>
+              Start a project
             </Link>
-
-            {/* MOBILE MENU BUTTON */}
 
             <button
               type="button"
               className="firevy-menu-btn"
-              onClick={() =>
-                setMobileOpen((open) => !open)
-              }
-              aria-label={
-                mobileOpen ? "Close menu" : "Open menu"
-              }
+              onClick={() => {
+                setMobileOpen((open) => !open);
+                setActive(null);
+              }}
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
             >
-              {mobileOpen ? (
-                <X size={23} />
-              ) : (
-                <Menu size={23} />
-              )}
+              {mobileOpen ? <X size={23} /> : <Menu size={23} />}
             </button>
-
           </div>
         </div>
 
         {/* MOBILE NAVIGATION */}
-
         <div
           className={`firevy-mobile-nav ${
             mobileOpen ? "show" : ""
           }`}
         >
           <div className="mobile-nav-inner">
-
             <div className="mobile-nav-caption">
               <span>MENU</span>
               <span>EXPLORE FIREVY</span>
             </div>
 
-            {/* MAIN NAVIGATION */}
-
             {navigation.map((item, index) =>
               renderMobileDropdown(item, index + 1)
             )}
 
-            {/* ABOUT */}
-
-            {renderMobileDropdown(
-              about,
-              navigation.length + 1
-            )}
-
-            {/* MOBILE CONTACT */}
+            {renderMobileDropdown(about, navigation.length + 1)}
 
             <Link
               to="/contact"
@@ -498,23 +349,27 @@ export default function Header() {
               onClick={closeMenu}
             >
               Start a project
-              <ArrowUpRight size={19} />
             </Link>
 
             <div className="mobile-nav-footer">
-              <span>
-                CREATIVE THINKING. SMART TECHNOLOGY.
-              </span>
-
+              <span>CREATIVE THINKING. SMART TECHNOLOGY.</span>
               <span>© FIREVY</span>
             </div>
-
           </div>
         </div>
       </header>
 
-      {/* MOBILE BACKDROP */}
+      {/* DESKTOP BACKDROP */}
+      {active && !mobileOpen && (
+        <button
+          type="button"
+          className="firevy-menu-backdrop"
+          onClick={closeMenu}
+          aria-label="Close navigation dropdown"
+        />
+      )}
 
+      {/* MOBILE BACKDROP */}
       {mobileOpen && (
         <button
           type="button"
