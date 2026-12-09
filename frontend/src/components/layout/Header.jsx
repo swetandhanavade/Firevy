@@ -43,73 +43,23 @@ export default function Header() {
   // NAVIGATION
   // =========================================
 
-  const navigation = (headerNavigation || []).filter(
-    (item) => item.name?.toLowerCase() !== "company"
-  );
+  const navigation = (headerNavigation || [])
+    .filter(
+      (item) => item.name?.toLowerCase() !== "company"
+    )
+    .map((item) =>
+      item.name?.toLowerCase() === "portfolio"
+        ? {
+            ...item,
+            name: "Our Work",
+          }
+        : item
+    );
 
   const about = aboutNavigation || {
     name: "About",
     basePath: "/about",
     items: [],
-  };
-
-  // =========================================
-  // OUR WORK SOLUTIONS
-  // =========================================
-
-  const work = {
-    name: "Our Work",
-    basePath: "/work",
-    items: [
-      [
-        "Health Care App Development",
-        "/solutions/healthcare-app-development",
-      ],
-      [
-        "Education App Development",
-        "/solutions/education-app-development",
-      ],
-      [
-        "Uber Like App Development",
-        "/solutions/uber-like-app-development",
-      ],
-      [
-        "Spotify Like App Development",
-        "/solutions/spotify-like-app-development",
-      ],
-      [
-        "Zomato Like App Development",
-        "/solutions/zomato-like-app-development",
-      ],
-      [
-        "Amazon Like App Development",
-        "/solutions/amazon-like-app-development",
-      ],
-      [
-        "Visitor Management System",
-        "/solutions/visitor-management-system",
-      ],
-      [
-        "Warehouse Management System",
-        "/solutions/warehouse-management-system",
-      ],
-      [
-        "Clover App Development",
-        "/solutions/clover-app-development",
-      ],
-      [
-        "Product Finder App Development",
-        "/solutions/product-finder-app",
-      ],
-      [
-        "Eyelash Appointment Booking App",
-        "/solutions/eyelash-appointment-booking",
-      ],
-      [
-        "Language Learning App",
-        "/solutions/language-learning-app",
-      ],
-    ],
   };
 
   // =========================================
@@ -126,14 +76,17 @@ export default function Header() {
       // Ignore storage errors when browser storage is restricted.
     }
 
-    const themeColor = document.querySelector('meta[name="theme-color"]');
+    const themeColor = document.querySelector(
+      'meta[name="theme-color"]'
+    );
+
     if (themeColor) {
       themeColor.setAttribute("content", "#ffffff");
     }
   }, []);
 
   // =========================================
-  // MADEBYSHAPE SCROLL DIRECTION + PILL HEADER
+  // SCROLL DIRECTION + PILL HEADER
   // =========================================
 
   useEffect(() => {
@@ -145,7 +98,11 @@ export default function Header() {
 
       setScrolled(y > 24);
 
-      if (activeRef.current || mobileOpenRef.current || y <= 320) {
+      if (
+        activeRef.current ||
+        mobileOpenRef.current ||
+        y <= 320
+      ) {
         setHidden(false);
       } else if (y > prevY + 4) {
         setHidden(true);
@@ -175,7 +132,10 @@ export default function Header() {
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (reducedMotion || !headerRef.current) return undefined;
+
+    if (reducedMotion || !headerRef.current) {
+      return undefined;
+    }
 
     const ctx = gsap.context(() => {
       gsap.from(headerRef.current, {
@@ -247,10 +207,6 @@ export default function Header() {
       pathname.startsWith(`${basePath}/`)
     );
   };
-
-  const isWorkActive =
-    isSectionActive("/work") ||
-    pathname.startsWith("/solutions/");
 
   // =========================================
   // DESKTOP DROPDOWN
@@ -336,8 +292,14 @@ export default function Header() {
           onClick={closeMenu}
         >
           <span className="nav-label-viewport">
-            <span className="nav-label-text">{item.name}</span>
-            <span className="nav-label-text is-clone" aria-hidden="true">
+            <span className="nav-label-text">
+              {item.name}
+            </span>
+
+            <span
+              className="nav-label-text is-clone"
+              aria-hidden="true"
+            >
               {item.name}
             </span>
           </span>
@@ -363,7 +325,10 @@ export default function Header() {
   // =========================================
 
   const renderMobileDropdown = (item, index) => (
-    <div className="mobile-nav-group" key={`${item.name}-mobile`}>
+    <div
+      className="mobile-nav-group"
+      key={`${item.name}-mobile`}
+    >
       <button
         type="button"
         className="mobile-nav-title"
@@ -412,6 +377,7 @@ export default function Header() {
         }`}
       >
         <div className="firevy-navbar" ref={navbarRef}>
+
           {/* LOGO */}
 
           <div
@@ -436,10 +402,6 @@ export default function Header() {
               )
             )}
 
-            {/* OUR WORK */}
-
-            {renderDesktopDropdown(work, isWorkActive)}
-
             {/* ABOUT */}
 
             {renderDesktopDropdown(
@@ -451,6 +413,7 @@ export default function Header() {
           {/* HEADER ACTIONS */}
 
           <div className="firevy-header-actions">
+
             {/* CONTACT */}
 
             <Link
@@ -459,11 +422,21 @@ export default function Header() {
               className="firevy-contact-btn"
               onClick={closeMenu}
             >
-              Let&apos;s Talk
+              Let's Talk
 
-              <span className="firevy-contact-icon" aria-hidden="true">
-                <ArrowUpRight size={16} className="arrow-primary" />
-                <ArrowUpRight size={16} className="arrow-secondary" />
+              <span
+                className="firevy-contact-icon"
+                aria-hidden="true"
+              >
+                <ArrowUpRight
+                  size={16}
+                  className="arrow-primary"
+                />
+
+                <ArrowUpRight
+                  size={16}
+                  className="arrow-secondary"
+                />
               </span>
             </Link>
 
@@ -472,8 +445,12 @@ export default function Header() {
             <button
               type="button"
               className="firevy-menu-btn"
-              onClick={() => setMobileOpen((open) => !open)}
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              onClick={() =>
+                setMobileOpen((open) => !open)
+              }
+              aria-label={
+                mobileOpen ? "Close menu" : "Open menu"
+              }
               aria-expanded={mobileOpen}
             >
               {mobileOpen ? (
@@ -482,6 +459,7 @@ export default function Header() {
                 <Menu size={23} />
               )}
             </button>
+
           </div>
         </div>
 
@@ -493,6 +471,7 @@ export default function Header() {
           }`}
         >
           <div className="mobile-nav-inner">
+
             <div className="mobile-nav-caption">
               <span>MENU</span>
               <span>EXPLORE FIREVY</span>
@@ -504,18 +483,11 @@ export default function Header() {
               renderMobileDropdown(item, index + 1)
             )}
 
-            {/* OUR WORK */}
-
-            {renderMobileDropdown(
-              work,
-              navigation.length + 1
-            )}
-
             {/* ABOUT */}
 
             {renderMobileDropdown(
               about,
-              navigation.length + 2
+              navigation.length + 1
             )}
 
             {/* MOBILE CONTACT */}
@@ -536,6 +508,7 @@ export default function Header() {
 
               <span>© FIREVY</span>
             </div>
+
           </div>
         </div>
       </header>
