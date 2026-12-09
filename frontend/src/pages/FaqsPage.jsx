@@ -28,7 +28,14 @@ export default function FaqsPage() {
       ctx = gsap.context(() => {
         const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
         const label = pageRef.current.querySelector(".contact-hero .ab-label");
-        if (label) tl.from(label, { y: 18, opacity: 0, duration: 0.6 }, 0);
+        if (label) {
+          tl.fromTo(
+            label,
+            { y: 18, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.6, clearProps: "transform" },
+            0
+          );
+        }
 
         const lines = gsap.utils.toArray(".contact-hero .ab-hero-line", pageRef.current);
         if (lines.length) {

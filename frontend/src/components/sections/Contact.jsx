@@ -43,7 +43,14 @@ export default function Contact() {
         const label = sectionRef.current.querySelector(
           ".contact-hero .ab-label",
         );
-        if (label) tl.from(label, { y: 18, opacity: 0, duration: 0.6 }, 0);
+        if (label) {
+          tl.fromTo(
+            label,
+            { y: 18, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.6, clearProps: "transform" },
+            0
+          );
+        }
 
         const lines = gsap.utils.toArray(
           ".contact-hero .ab-hero-line",
@@ -307,9 +314,9 @@ export default function Contact() {
 
         <div className="faq-section" id="faq">
           <div className="faq-copy">
-            <div className="faq-eyebrow" style={{ color: "#000" }}>
+            <div className="ab-label" style={{ color: "#000" }}>
               <span
-                className="faq-eyebrow-dot"
+                className="ab-dot"
                 style={{ background: "#000" }}
                 aria-hidden="true"
               />

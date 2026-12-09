@@ -1106,6 +1106,21 @@ p {
   padding: 96px 0 112px;
 }
 
+.contact-section h1,
+.contact-section h2,
+.contact-section h3,
+.contact-section b,
+.contact-section strong,
+.contact-section small,
+.contact-section label,
+.contact-section button,
+.contact-section a,
+.contact-section .faq-question,
+.contact-section .ab-label,
+.contact-section .form-heading {
+  font-weight: 400 !important;
+}
+
 .contact-hero {
   padding-bottom: 56px;
   border-bottom: 1px solid var(--line);
